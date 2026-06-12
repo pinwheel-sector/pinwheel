@@ -1,16 +1,14 @@
 using Content.Shared.Popups;
-using Content.Shared.Actions;
-using Content.Shared.Actions.Events;
 using Content.Shared.Alert;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.IdentityManagement;
-using Content.Shared.Maps;
 using Content.Shared.Paper;
 using Content.Shared.Physics;
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Content.Shared.Speech.Muting;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Abilities.Mime;
@@ -20,11 +18,8 @@ public sealed partial class MimePowersSystem : EntitySystem
     public static readonly EntProtoId MutedEffect = "StatusEffectMimeMuted";
 
     [Dependency] private SharedPopupSystem _popupSystem = default!;
-    [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private AlertsSystem _alertsSystem = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private TurfSystem _turf = default!;
-    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
@@ -32,8 +27,6 @@ public sealed partial class MimePowersSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<MimePowersComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<MimePowersComponent, ComponentShutdown>(OnComponentShutdown);
-        SubscribeLocalEvent<MimePowersComponent, InvisibleWallActionEvent>(OnInvisibleWall);
 
         SubscribeLocalEvent<MimePowersComponent, BreakVowAlertEvent>(OnBreakVowAlert);
         SubscribeLocalEvent<MimePowersComponent, RetakeVowAlertEvent>(OnRetakeVowAlert);
@@ -70,50 +63,6 @@ public sealed partial class MimePowersSystem : EntitySystem
             illiterateComponent.FailWriteMessage = ent.Comp.FailWriteMessage;
             Dirty(ent, illiterateComponent);
         }
-
-        _actionsSystem.AddAction(ent, ref ent.Comp.InvisibleWallActionEntity, ent.Comp.InvisibleWallAction);
-    }
-
-    private void OnComponentShutdown(Entity<MimePowersComponent> ent, ref ComponentShutdown args)
-    {
-        _statusEffects.TryRemoveStatusEffect(ent, MutedEffect);
-        _actionsSystem.RemoveAction(ent.Owner, ent.Comp.InvisibleWallActionEntity);
-    }
-
-    /// <summary>
-    /// Creates an invisible wall in a free space after some checks.
-    /// </summary>
-    private void OnInvisibleWall(Entity<MimePowersComponent> ent, ref InvisibleWallActionEvent args)
-    {
-        if (!ent.Comp.Enabled)
-            return;
-
-        if (_container.IsEntityOrParentInContainer(ent))
-            return;
-
-        var xform = Transform(ent);
-        // Get the tile in front of the mime
-        var offsetValue = xform.LocalRotation.ToWorldVec();
-        var coords = xform.Coordinates.Offset(offsetValue).SnapToGrid(EntityManager);
-        var tile = _turf.GetTileRef(coords);
-        if (tile == null)
-            return;
-
-        // Check if the tile is blocked by a wall or mob, and don't create the wall if so
-        if (_turf.IsTileBlocked(tile.Value, CollisionGroup.Impassable | CollisionGroup.Opaque))
-        {
-            _popupSystem.PopupEntity(Loc.GetString("mime-invisible-wall-failed"), ent, ent);
-            return;
-        }
-
-        var messageSelf = Loc.GetString("mime-invisible-wall-popup-self", ("mime", Identity.Entity(ent.Owner, EntityManager)));
-        var messageOthers = Loc.GetString("mime-invisible-wall-popup-others", ("mime", Identity.Entity(ent.Owner, EntityManager)));
-        _popupSystem.PopupEntity(messageSelf, messageOthers, ent, ent);
-
-        // Make sure we set the invisible wall to despawn properly
-        PredictedSpawnAtPosition(ent.Comp.WallPrototype, _turf.GetTileCenter(tile.Value));
-        // Handle args so cooldown works
-        args.Handled = true;
     }
 
     private void OnBreakVowAlert(Entity<MimePowersComponent> ent, ref BreakVowAlertEvent args)
@@ -154,7 +103,7 @@ public sealed partial class MimePowersSystem : EntitySystem
             RemComp<BlockWritingComponent>(uid);
 
         _alertsSystem.ShowAlert(uid, mimePowers.VowBrokenAlert);
-        _actionsSystem.RemoveAction(uid, mimePowers.InvisibleWallActionEntity);
+        // _actionsSystem.RemoveAction(uid, mimePowers.InvisibleWallActionEntity); // Pinwheel - magic isn't real, idiot.
     }
 
     /// <summary>
@@ -184,6 +133,5 @@ public sealed partial class MimePowersSystem : EntitySystem
         }
 
         _alertsSystem.ClearAlert(uid, mimePowers.VowBrokenAlert);
-        _actionsSystem.AddAction(uid, ref mimePowers.InvisibleWallActionEntity, mimePowers.InvisibleWallAction, uid);
     }
 }
