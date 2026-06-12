@@ -4,6 +4,7 @@ using Content.Shared.DeviceNetwork.Systems;
 using Content.Shared.Medical.CrewMonitoring;
 using Content.Shared.Medical.SuitSensors;
 using Robust.Shared.Timing;
+using Robust.Shared.Containers; // Pinwheel - server sabotage
 
 namespace Content.Server.Medical.CrewMonitoring;
 
@@ -21,6 +22,8 @@ public sealed partial class CrewMonitoringServerSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<CrewMonitoringServerComponent, ComponentRemove>(OnRemove);
         SubscribeLocalEvent<CrewMonitoringServerComponent, DeviceNetServerDisconnectedEvent>(OnDisconnected);
+        SubscribeLocalEvent<CrewMonitoringServerComponent, EntInsertedIntoContainerMessage>(OnContainerInserted); // Pinwheel - server sabotage
+        SubscribeLocalEvent<CrewMonitoringServerComponent, EntRemovedFromContainerMessage>(OnContainerRemoved); // Pinwheel - server sabotage
     }
 
     public override void Update(float frameTime)
@@ -53,6 +56,7 @@ public sealed partial class CrewMonitoringServerSystem : EntitySystem
     {
         var sensorData = args.Data.Data;
         sensorData.Timestamp = _gameTiming.CurTime;
+        sensorData.Sabotaged = !ent.Comp.HasDisk; // Pinwheel
         ent.Comp.SensorStatus[args.SenderAddress] = sensorData;
     }
 
@@ -103,4 +107,16 @@ public sealed partial class CrewMonitoringServerSystem : EntitySystem
     {
         component.SensorStatus.Clear();
     }
+
+    // Pinwheel-stt - server sabotage
+    public void OnContainerInserted(Entity<CrewMonitoringServerComponent> ent, ref EntInsertedIntoContainerMessage args)
+    {
+            ent.Comp.HasDisk = true;
+    }
+
+    public void OnContainerRemoved(Entity<CrewMonitoringServerComponent> ent, ref EntRemovedFromContainerMessage args)
+    {
+            ent.Comp.HasDisk = false;
+    }
+    // Pinwheel-end - server sabotage
 }

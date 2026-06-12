@@ -237,7 +237,8 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
                 specifier = new SpriteSpecifier.Rsi(new ResPath("Interface/Alerts/human_crew_monitoring.rsi"), "dead");
             }
 
-            else if (sensor.DamagePercentage != null)
+            else if (sensor.DamagePercentage != null
+                && !sensor.Sabotaged) // Pinwheel
             {
                 var index = MathF.Round(4f * sensor.DamagePercentage.Value);
 
