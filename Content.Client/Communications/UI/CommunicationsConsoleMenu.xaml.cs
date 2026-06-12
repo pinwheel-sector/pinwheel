@@ -29,9 +29,6 @@ public sealed partial class CommunicationsConsoleMenu : FancyWindow
         MessagingControls.OnScreenBroadcast += message => OnScreenBroadcast?.Invoke(message);
 
         AlertLevelControls.OnAlertLevelChanged += newLevel => OnAlertLevelChanged?.Invoke(newLevel);
-
-        ShuttleControls.OnShuttleCalled += () => OnShuttleCalled?.Invoke();
-        ShuttleControls.OnShuttleRecalled += () => OnShuttleRecalled?.Invoke();
     }
 
     /// <summary>
@@ -56,7 +53,5 @@ public sealed partial class CommunicationsConsoleMenu : FancyWindow
 
         var alertLevelSelectable = selectableAlertLevels != null && canChangeAlertLevel;
         AlertLevelControls.UpdateAlertLevels(selectableAlertLevels, currentAlertLevel, alertLevelSelectable);
-
-        ShuttleControls.UpdateState(commsState.CanCall, commsState.CountdownStarted, commsState.ExpectedCountdownEnd);
     }
 }
