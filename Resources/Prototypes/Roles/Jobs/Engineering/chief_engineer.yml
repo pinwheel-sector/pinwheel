@@ -5,14 +5,8 @@
   playTimeTracker: JobChiefEngineer
   requirements:
     - !type:RoleTimeRequirement
-      role: JobAtmosphericTechnician
-      time: 2.5h
-    - !type:RoleTimeRequirement
       role: JobStationEngineer
-      time: 5h
-    - !type:DepartmentTimeRequirement
-      department: Engineering
-      time: 10h
+      time: 1h # Pinwheel - easy unlocks
   startingGear: ChiefEngineerGear
   icon: "JobIconChiefEngineer"
   supervisors: job-supervisors-captain

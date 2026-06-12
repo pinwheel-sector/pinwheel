@@ -6,10 +6,7 @@
   requirements:
   - !type:RoleTimeRequirement
     role: JobScientist
-    time: 5h
-  - !type:DepartmentTimeRequirement
-    department: Science
-    time: 10h
+    time: 1h # Pinwheel - easy unlocks
   startingGear: ResearchDirectorGear
   icon: "JobIconResearchDirector"
   supervisors: job-supervisors-captain
