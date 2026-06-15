@@ -138,6 +138,19 @@
           32:
             sprite: Mobs/Species/Vulpkanin/displacement.rsi
             state: belt
+  # Pinwheel-stt - inhand displacements
+  - type: Hands
+    leftHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _Pinwheel/Mobs/Species/Vulpkanin/displacement.rsi
+          state: hand_l
+    rightHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _Pinwheel/Mobs/Species/Vulpkanin/displacement.rsi
+          state: hand_r
+  # Pinwheel-end - inhand displacements
 
 - type: entity
   parent:
@@ -163,8 +176,6 @@
     proto: vulpkanin
   - type: Vocal
     emoteSounds: MaleVulpkanin
-  - type: Damageable
-    damageModifierSet: Vulpkanin
   - type: MeleeWeapon
     soundHit:
       path: /Audio/Weapons/pierce.ogg
@@ -215,7 +226,7 @@
   abstract: true
   components:
   - type: Metabolizer
-    metabolizerTypes: [ Animal ]
+    metabolizerTypes: [ Carnivore ]
 
 - type: entity
   parent: OrganVulpkanin

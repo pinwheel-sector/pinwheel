@@ -86,6 +86,19 @@
           32:
             sprite: Mobs/Species/Reptilian/displacement.rsi
             state: mask
+  # Pinwheel-stt - inhand displacements
+  - type: Hands
+    leftHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _Pinwheel/Mobs/Species/Reptilian/displacement.rsi
+          state: hand_l
+    rightHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _Pinwheel/Mobs/Species/Reptilian/displacement.rsi
+          state: hand_r
+  # Pinwheel-end - inhand displacements
   - type: InitialBody
     organs:
       Torso: OrganReptilianTorso
@@ -139,8 +152,6 @@
     emoteSounds: MaleReptilian
   - type: BodyEmotes
     soundsId: ReptilianBodyEmotes
-  - type: Damageable
-    damageModifierSet: Scale
   - type: MeleeWeapon
     soundHit:
       collection: AlienClaw
@@ -176,7 +187,7 @@
   abstract: true
   components:
   - type: Metabolizer
-    metabolizerTypes: [ Animal ]
+    metabolizerTypes: [ Carnivore ] # Pinwheel - species standards
 
 - type: entity
   parent: OrganReptilian

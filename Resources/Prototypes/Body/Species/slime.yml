@@ -57,6 +57,19 @@
           32:
             sprite: Mobs/Species/Human/displacement.rsi
             state: jumpsuit-female
+  # Pinwheel-stt - inhand displacements
+  - type: Hands
+    leftHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _Pinwheel/Mobs/Species/Slime/displacement.rsi
+          state: hand_l
+    rightHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _Pinwheel/Mobs/Species/Slime/displacement.rsi
+          state: hand_r
+  # Pinwheel-end - inhand displacements
   - type: InitialBody
     organs:
       Torso: OrganSlimePersonTorso
@@ -111,8 +124,6 @@
     proto: slime
   - type: Vocal
     emoteSounds: MaleSlime
-  - type: Damageable
-    damageModifierSet: Slime
   - type: PassiveDamage # Around 8 damage a minute healed
     intervalHaltOnDamageTaken: 5s
     allowedStates:
