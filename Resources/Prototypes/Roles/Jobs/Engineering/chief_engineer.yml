@@ -6,7 +6,7 @@
   requirements:
     - !type:RoleTimeRequirement
       role: JobStationEngineer
-      time: 1h # Pinwheel - easy unlocks
+      time: 1h # Pinwheel
   startingGear: ChiefEngineerGear
   icon: "JobIconChiefEngineer"
   supervisors: job-supervisors-captain

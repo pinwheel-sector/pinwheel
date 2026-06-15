@@ -41,11 +41,9 @@
             # Service (1)
             Chaplain: [ 0, 1 ]
             # Engineering (6)
-            AtmosphericTechnician: [ 1, 2 ]
             StationEngineer: [ 1, 2 ]
             TechnicalAssistant: [ 0, 2 ]
             # Medical (6)
-            Chemist: [ 1, 1 ]
             MedicalDoctor: [ 1, 2 ]
             Paramedic: [ 0, 1 ]
             MedicalIntern: [ 0, 2 ]

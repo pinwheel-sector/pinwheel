@@ -5,8 +5,11 @@
   playTimeTracker: JobChiefMedicalOfficer
   requirements:
     - !type:RoleTimeRequirement
+      role: JobParamedic # Pinwheel
+      time: 1h # Pinwheel
+    - !type:RoleTimeRequirement
       role: JobMedicalDoctor
-      time: 1h # Pinwheel - easy unlocks
+      time: 1h # Pinwheel
   startingGear: CMOGear
   icon: "JobIconChiefMedicalOfficer"
   supervisors: job-supervisors-captain

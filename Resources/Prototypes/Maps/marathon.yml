@@ -34,11 +34,9 @@
             Librarian: [ 0, 1 ]
             ServiceWorker: [ 0, 2 ]
             # Engineering (8)
-            AtmosphericTechnician: [ 1, 2 ]
             StationEngineer: [ 2, 4 ]
             TechnicalAssistant: [ 0, 2 ]
             # Medical (9)
-            Chemist: [ 1, 2 ]
             MedicalDoctor: [ 2, 3 ]
             Paramedic: [ 0, 1 ]
             MedicalIntern: [ 0, 2 ]
