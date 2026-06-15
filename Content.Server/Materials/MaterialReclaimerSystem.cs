@@ -20,6 +20,11 @@ using Content.Shared.Stacks;
 using Robust.Server.GameObjects;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
+//using System.Linq;
+//using Content.Shared.Gibbing;
+//using Content.Shared.Humanoid;
+using Content.Shared.Damage.Components; // Pinwheel - survivable recycler
+using Content.Shared.Damage.Systems; // Pinwheel - survivable recycler
 
 namespace Content.Server.Materials;
 
@@ -150,30 +155,29 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
         if (component.ReclaimMaterials)
             SpawnMaterialsFromComposition(uid, item, completion * component.Efficiency, xform: xform);
 
-        if (CanDamageAndGib(uid, item, component))
+        // Pinwheel-stt
+        bool deleteItem = true;
+
+        if (CanDamageAndGib(uid, item, component)
+            && component.DamageOnEmag != null)
         {
-            var didBloody = component.DamageOnEmag is not null && _damage.TryChangeDamage(item, component.DamageOnEmag); // It shouldn't ignore resistance
-
-            if (_destructible.CanDestroy(item) && component.GibOnEmag)
-            {
-                var logImpact = HasComp<HumanoidProfileComponent>(item) ? LogImpact.Extreme : LogImpact.Medium;
-                _adminLogger.Add(LogType.Gib, logImpact, $"{ToPrettyString(item):victim} was gibbed by {ToPrettyString(uid):entity}");
-
-                _gibbing.Gib(item);
-
-                didBloody = true;
-            }
-
-            if (didBloody)
-                _appearance.SetData(uid, RecyclerVisuals.Bloody, true);
-
-            return;
+            var logImpact = HasComp<HumanoidProfileComponent>(item) ? LogImpact.Extreme : LogImpact.Medium;
+            _adminLogger.Add(LogType.Gib, logImpact, $"{ToPrettyString(item):victim} was minced by {ToPrettyString(uid):entity} ");
+            _damage.TryChangeDamage(item, component.DamageOnEmag);
+            _appearance.SetData(uid, RecyclerVisuals.Bloody, true);
+            deleteItem = false;
+        }
+        // Pinwheel-end
+        else
+        {
+            if (component.ReclaimSolutions)
+                SpawnChemicalsFromComposition(uid, item, completion, true, component, xform);
         }
 
-        if (_destructible.CanDestroy(item) && component.ReclaimSolutions)
-            SpawnChemicalsFromComposition(uid, item, completion, true, component, xform);
-
-        _destructible.DestroyEntity(item);
+        // Pinwheel-stt
+        if (deleteItem)
+            QueueDel(item);
+        // Pinwheel-end
     }
 
     private void SpawnMaterialsFromComposition(EntityUid reclaimer,

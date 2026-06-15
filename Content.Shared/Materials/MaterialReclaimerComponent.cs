@@ -8,6 +8,7 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
+using Content.Shared.Damage; // Pinwheel - survivable recycler
 
 namespace Content.Shared.Materials;
 
@@ -153,12 +154,6 @@ public sealed partial class MaterialReclaimerComponent : Component
             ["Slash"] = 35.0,
         },
     };
-
-    /// <summary>
-    /// If it should gib creatures when they enter and the machine is emagged
-    /// </summary>
-    [DataField]
-    public bool GibOnEmag = true;
 
     /// <summary>
     /// Should it reclaim things on interaction
