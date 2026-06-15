@@ -560,7 +560,7 @@
   name: practice disabler
   parent: BaseWeaponBatterySmall
   id: WeaponDisablerPractice
-  description: A self-defense weapon that exhausts organic targets, weakening them until they collapse. This one has been undertuned for cadets making it mostly harmless.
+  description: A practice model with a massively undertuned energy output and capacity; making for a faster recharge between firing, in turn being practicaly useless. # Pinwheel - disabler nerf
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/practice_disabler.rsi
@@ -585,7 +585,7 @@
   - type: StaticPrice
     price: 100
   - type: Gun
-    fireRate: 2
+    fireRate: 3 # Pinwheel - disabler nerf
     projectileSpeed: 35 # any higher and this causes issues in lag
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
@@ -594,7 +594,7 @@
     startingCharge: 800 # Charges in a 20W recharger at 40 seconds
   - type: BatteryAmmoProvider
     proto: BulletDisablerPractice
-    fireCost: 25 # 32 shots, 2 stamcrits, +3 miss buffer per stamcrit (256 stam damage total)
+    fireCost: 80 # Pinwheel
   - type: Tag
     tags:
     - Taser
@@ -605,7 +605,7 @@
   name: disabler
   parent: [WeaponDisablerPractice, BaseSecurityCommandContraband]
   id: WeaponDisabler
-  description: A self-defense weapon that exhausts organic targets, weakening them until they collapse.
+  description: A battery weapon firing bolts of energy that exhaust muscles on impact, helping control the distance between you and a target. # Pinwheel - disabler nerf
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/disabler.rsi
@@ -622,12 +622,18 @@
       - suitStorage
       - Belt
   - type: BatteryAmmoProvider
-    proto: BulletDisabler
+    proto: BulletDisablerSmgStunning # Pinwheel
+    fireCost: 100 # Pinwheel
   - type: GuideHelp
     guides:
     - Security
     - Antagonists
   - type: PacifismAllowedGun
+  # Pinwheel-stt
+  - type: Battery
+    maxCharge: 1000
+    startingCharge: 1000
+  # Pinwheel-end
 
 - type: entity
   name: disabler SMG
