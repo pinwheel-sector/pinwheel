@@ -145,10 +145,7 @@
       params:
         volume: 5
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
-    layers:
-    - state: omnilaser
-      shader: unshaded
+    sprite: _Pinwheel/Projectiles/disabler_practice.rsi
   - type: Physics
   - type: Fixtures
     fixtures:
@@ -166,7 +163,7 @@
   - type: StaminaDamageOnCollide
     damage: 1
   - type: Projectile
-    impactEffect: BulletImpactEffectDisabler
+    impactEffect: BulletImpactEffectDisablerPractice # Pinwheel
     damage:
       types:
         Heat: 0
