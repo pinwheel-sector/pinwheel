@@ -9,9 +9,5 @@
   id: ClothingOuterSuitIan
   graph: ClothingOuterSuitIan
   targetNode: suit
-
-- type: construction
-  parent: BaseItemMisc
-  id: MoproachShoes
-  graph: MoproachShoes
-  targetNode: shoes
+  category: construction-category-misc
+  objectType: Item
