@@ -19,7 +19,7 @@
         - !type:RoundDurationCondition
           max: 1
         children:
-        - id: Traitor
+        - id: MajorAntagTraitors # Pinwheel - traitor remake
           weight: 60
           conditions:
           - !type:HasBudgetCondition
@@ -105,59 +105,6 @@
           - id: SpiderSpawnHorde
           - id: VendorMalfunction
           - id: VentClog
-        - id: SleeperAgents
-          weight: 15
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
-          - !type:RoundDurationCondition
-            min: 1200 # 20 minutes
-        - id: ClosetSkeleton
-          weight: 25
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
-          - !type:RoundDurationCondition
-            min: 1200 # 20 minutes
-        - id: KingRatMigration
-          weight: 25
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
-          - !type:PlayerCountCondition
-            min: 15
-          - !type:RoundDurationCondition
-            min: 1200 # 20 minutes
-        - id: ParadoxCloneSpawn
-          weight: 25
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
-          - !type:RoundDurationCondition
-            min: 1200 # 20 minutes
-        - id: DragonSpawn
-          weight: 15
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
-          - !type:RoundDurationCondition
-            min: 1800 # 30 minutes
-        - id: NinjaSpawn
-          weight: 20
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
-          - !type:RoundDurationCondition
-            min: 1800 # 30 minutes
-        - id: SpaceChangelingSpawn
-          weight: 25
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
-          - !type:PlayerCountCondition
-            min: 15
-          - !type:RoundDurationCondition
-            min: 1800 # 30 minutes
         - !type:NestedSelector
           tableId: DerelictBorgEventTable
           weight: 25

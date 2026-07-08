@@ -35,7 +35,7 @@
   showInVote: false
   rules:
     - Nukeops
-    - Traitor
+    - MajorAntagTraitors # Pinwheel - traitor remake
     - Revolutionary
     - Zombie
     - Wizard
@@ -58,7 +58,7 @@
   showInVote: false #Please god dont do this
   rules:
     - Nukeops
-    - Traitor
+    - MajorAntagTraitors # Pinwheel - traitor remake
     - Revolutionary
     - Zombie
     - Wizard
@@ -146,7 +146,7 @@
   showInVote: false
   rules:
   - DummyNonAntagChance
-  - Traitor
+  - MajorAntagTraitors # Pinwheel - traitor remake
   - SubGamemodesRuleNoWizard
   - BasicStationEventScheduler
   - MeteorSwarmScheduler

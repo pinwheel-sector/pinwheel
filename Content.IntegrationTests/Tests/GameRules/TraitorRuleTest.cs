@@ -21,8 +21,8 @@ namespace Content.IntegrationTests.Tests.GameRules;
 
 public sealed class TraitorRuleTest : GameTest
 {
-    private static readonly EntProtoId TraitorGameRuleProtoId = "Traitor";
-    private const string TraitorAntagRoleName = "Traitor";
+    private static readonly EntProtoId TraitorGameRuleProtoId = "MajorAntagTraitors"; // Pinwheel
+    private const string TraitorAntagRoleName = "AntagTraitor"; // Pinwheel
     private static readonly ProtoId<NpcFactionPrototype> SyndicateFaction = "Syndicate";
     private static readonly ProtoId<NpcFactionPrototype> NanotrasenFaction = "NanoTrasen";
 

@@ -909,8 +909,6 @@
           amount: 2, 5
         - id: MobGoat
           amount: 1, 3
-        - id: MobMonkeySyndicateAgent #so lucky
-          prob: 0.03
 
 - type: entity
   parent: BaseXenoArtifactEffect
