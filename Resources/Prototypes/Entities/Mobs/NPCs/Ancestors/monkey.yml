@@ -53,14 +53,6 @@
 
 - type: entity
   parent: MobBaseSyndicateMonkey
-  id: MobMonkeySyndicateAgent
-  suffix: syndicate agent
-  components: # make the player a traitor once its taken
-  - type: AutoTraitor
-    profile: TraitorReinforcement
-
-- type: entity
-  parent: MobBaseSyndicateMonkey
   id: MobMonkeySyndicateAgentNukeops # Reinforcement exclusive to nukeops uplink
   suffix: NukeOps
   components:

@@ -64,9 +64,6 @@
     tags:
     - CannotSuicide
     - VimPilot
-  - type: StealTarget
-    stealGroup:
-    - AnimalIan
 
 - type: entity
   parent: [ MobCorgiIan, BaseSlicingRefinableButchering ]
@@ -174,9 +171,6 @@
     - id: FoodMeatCorgi
       amount: 2
     - id: MaterialHideCorgi
-  - type: StealTarget
-    stealGroup:
-    - AnimalIan
 
 - type: entity
   parent: [ BaseUniquePet, MobCat ]
@@ -198,9 +192,6 @@
     tags:
     - CannotSuicide
     - VimPilot
-  - type: StealTarget
-    stealGroup:
-    - AnimalNamedCat
   - type: SpeakOnException
     speechCooldown: 3m
     chanceSpeakNoAccent: 0.01
@@ -225,9 +216,6 @@
     tags:
     - CannotSuicide
     - VimPilot
-  - type: StealTarget
-    stealGroup:
-    - AnimalNamedCat
 
 - type: entity
   parent: [ BaseUniquePet, MobCatCaracal ]
@@ -253,9 +241,6 @@
     tags:
     - CannotSuicide
     - VimPilot
-  - type: StealTarget
-    stealGroup:
-    - AnimalNamedCat
 
 - type: entity
   parent: [ BaseUniquePet, MobFerret ]
@@ -326,9 +311,6 @@
     tags:
     - CannotSuicide
     - VimPilot
-  - type: StealTarget
-    stealGroup:
-    - AnimalNamedCat
 
 - type: entity
   parent: [ BaseUniquePet, SimpleMobBase, StripableInventoryBase, BaseSlicingRefinableButchering , BaseMobDestructible ]
@@ -402,9 +384,6 @@
     tags:
     - CannotSuicide
     - VimPilot
-  - type: StealTarget
-    stealGroup:
-    - AnimalMcGriff
   - type: MessyDrinker
 
 - type: entity
@@ -497,9 +476,6 @@
     tags:
     - CannotSuicide
     - VimPilot
-  - type: StealTarget
-    stealGroup:
-    - AnimalWalter
   - type: Speech
     speechVerb: Canine
     speechSounds: Dog
@@ -526,9 +502,6 @@
     tags:
     - CannotSuicide
     - VimPilot
-  - type: StealTarget
-    stealGroup:
-    - AnimalMorty
 
 - type: entity
   parent: MobPossumMorty
@@ -643,9 +616,6 @@
     tags:
     - CannotSuicide
     - VimPilot
-  - type: StealTarget
-    stealGroup:
-    - AnimalRenault
 
 - type: entity
   parent: [ BaseUniquePet, MobHamster, BaseSlicingRefinableButchering ]
@@ -781,9 +751,6 @@
     - VimPilot
     - DoorBumpOpener
     - FootstepSound
-  - type: StealTarget
-    stealGroup:
-    - AnimalShiva
 
 - type: entity
   parent: [ BaseUniquePet, MobKangaroo ]
@@ -956,9 +923,6 @@
       proper: true
       gender: male
 #  - type: AlwaysRevolutionaryConvertible
-  - type: StealTarget
-    stealGroup:
-    - AnimalTropico
 
 - type: entity
   parent: [ BaseUniquePet, MobParrotBase ]

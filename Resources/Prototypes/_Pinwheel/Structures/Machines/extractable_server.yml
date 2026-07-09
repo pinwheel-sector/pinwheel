@@ -260,3 +260,17 @@
       color: "#92f"
   - type: StealTarget
     stealGroup: [ ServerDiskResearch ]
+
+- type: stealTargetGroup
+  id: ServerDiskCrewMonitor
+  name: steal-target-groups-serverdisk-crewmonitor
+  sprite:
+    sprite: _Pinwheel/Devices/serverdisk.rsi
+    state: icon
+
+- type: stealTargetGroup
+  id: ServerDiskResearch
+  name: steal-target-groups-serverdisk-crewmonitor
+  sprite:
+    sprite: _Pinwheel/Devices/serverdisk.rsi
+    state: icon

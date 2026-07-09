@@ -79,9 +79,6 @@
           MaterialCloth1:
             min: 1
             max: 3
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalBreak
 
 # Prototypes
 
@@ -96,9 +93,6 @@
   - type: Icon
     sprite: Structures/Furniture/Altars/Gods/nanotrasen.rsi
     state: nanotrasen
-  - type: StealTarget
-    stealGroup:
-    - AltarNanotrasen
 
 - type: entity
   parent: AltarBaseSteel

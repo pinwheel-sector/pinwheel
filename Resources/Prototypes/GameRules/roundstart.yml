@@ -35,8 +35,6 @@
   components:
   - type: SubGamemodes
     rules:
-    - id: Thief
-      prob: 0.5
     - id: SubWizard
       prob: 0.05
     - id: SubXenoborgs
@@ -50,8 +48,6 @@
   components:
   - type: SubGamemodes
     rules:
-    - id: Thief
-      prob: 0.5
     - id: SubXenoborgs
       prob: 0.05
     - id: Changeling
@@ -63,21 +59,8 @@
   components:
   - type: SubGamemodes
     rules:
-    - id: Thief
-      prob: 0.5
     - id: SubWizard
       prob: 0.05
-    - id: Changeling
-      prob: 0.25
-
-- type: entity
-  parent: BaseGameRule
-  id: SubGamemodesRuleNoWizardNoXenoborg
-  components:
-  - type: SubGamemodes
-    rules:
-    - id: Thief
-      prob: 0.5
     - id: Changeling
       prob: 0.25
 
@@ -312,7 +295,6 @@
   prefRoles: # Only Station bound roles.
   - InitialInfected
   - AntagTraitor # Pinwheel - traitor remake
-  - Thief
   - HeadRev
 
 # event schedulers

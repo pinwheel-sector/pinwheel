@@ -28,7 +28,7 @@ public sealed partial class AdminVerbSystem
     [Dependency] private EntityQuery<MindContainerComponent> _mindContainerQuery;
 
     private static readonly EntProtoId TraitorRule = "MajorAntagTraitors";
-    private static readonly ProtoId<AntagSpecifierPrototype> TraitorSpec = "Traitor";
+    private static readonly ProtoId<AntagSpecifierPrototype> TraitorSpec = "AntagSpecifierTraitor";
     private static readonly EntProtoId InitialInfectedRule = "Zombie";
     private static readonly ProtoId<AntagSpecifierPrototype> InitialInfectedSpec = "InitialInfected";
     private static readonly EntProtoId RevsRule = "Revolutionary";
