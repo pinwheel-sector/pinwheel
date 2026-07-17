@@ -54,27 +54,6 @@
   mindRoles:
   - MindRoleChangeling
 
-# for the mid round space-spawned changeling
-- type: antagSpecifier
-  parent: RestrictedAntag
-  id: SpaceChangeling
-  spawnerPrototype: SpawnPointGhostSpaceChangeling
-  pickPlayer: false
-  briefing:
-    text: space-changeling-role-greeting
-    color: Red
-    sound: /Audio/Ambience/Antag/changeling_start.ogg
-  mindRoles:
-  - MindRoleChangeling
-  components:
-  # meteor!
-  - type: PolymorphOnTrigger
-    polymorph: ChangelingMeteor
-    keysIn:
-    - poly
-  - type: TriggerOnSpawn
-    keyOut: poly
-
 - type: entity
   name: strange meteor
   description: This meteor looks more akin to a fossil than to an aggregate of minerals.

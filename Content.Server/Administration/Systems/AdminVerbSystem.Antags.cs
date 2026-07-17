@@ -152,7 +152,7 @@ public sealed partial class AdminVerbSystem
                 Impact = LogImpact.High,
                 Message = string.Join(": ", paradoxCloneName, Loc.GetString("admin-verb-make-paradox-clone")),
             };
-
+        if (HasComp<HumanoidProfileComponent>(args.Target)) // only humanoids can be cloned
             args.Verbs.Add(paradox);
         }
     }

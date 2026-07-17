@@ -155,7 +155,6 @@
   - type: MultipleAntagsRequirement
     antags:
     - Changeling
-    - SpaceChangeling
 
 - type: entity
   parent: BaseChangelingObjective
@@ -172,4 +171,3 @@
   - type: MultipleAntagsRequirement
     antags:
     - Changeling
-    - SpaceChangeling

@@ -11,10 +11,6 @@
   name: objective-issuer-syndicate
 
 - type: objectiveIssuer
-  id: SpiderClan
-  name: objective-issuer-spiderclan
-
-- type: objectiveIssuer
   id: Changeling
   name: objective-issuer-changeling
 

@@ -1,6 +1,3 @@
-alerts-adrenaline-name = [color=red]Adrenaline[/color]
-alerts-adrenaline-desc = You're full of adrenaline: pain won't slow you down.
-
 alerts-drunk-name = [color=yellow]Drunk[/color]
 alerts-drunk-desc = Recreational poison has made things more difficult for you.
 

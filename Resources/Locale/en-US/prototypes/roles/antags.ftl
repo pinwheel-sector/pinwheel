@@ -30,9 +30,6 @@ roles-antag-nuclear-operative-objective = Board the station, steal the nuclear a
 roles-antag-subverted-silicon-name = Subverted Silicon
 roles-antag-subverted-silicon-objective = Follow your new laws.
 
-roles-antag-space-ninja-name = Space Ninja
-roles-antag-space-ninja-objective = Use ancient technique and high-tech equipment to infiltrate and sabotage the station.
-
 roles-antag-paradox-clone-name = Paradox Clone
 roles-antag-paradox-clone-objective = Kill and replace your counterpart in this reality.
 
