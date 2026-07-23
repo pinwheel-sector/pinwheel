@@ -330,24 +330,3 @@
           True: { state: base-unshaded }
           False: { state: base-unshaded-off }
   - type: PacifismAllowedGun
-
-# Admeme
-- type: entity
-  parent: WeaponLauncherMultipleRocket
-  id: WeaponLauncherAdmemeMeteorLarge
-  name: meteor launcher
-  suffix: Admeme
-  description: It fires large meteors.
-  components:
-  - type: BallisticAmmoProvider
-    proto: MeteorMedium
-
-- type: entity
-  parent: WeaponLauncherAdmemeMeteorLarge
-  id: WeaponLauncherAdmemeImmovableRodSlow
-  name: immovable rod launcher
-  suffix: Admeme
-  description: It fires slow immovable rods.
-  components:
-  - type: BallisticAmmoProvider
-    proto: ImmovableRodSlow

@@ -49,8 +49,6 @@
       weight: 8
     - id: XenoArtifactChargeBattery
       weight: 10
-    - id: XenoArtifactKnock
-      weight: 4
     - id: XenoArtifactMagnet
       weight: 2
     - id: XenoArtifactMagnetNegative
@@ -710,14 +708,6 @@
   - type: XAETelepathic
     messages:
     - charge-artifact-popup
-
-- type: entity
-  parent: BaseXenoArtifactEffect
-  id: XenoArtifactKnock
-  description: Mild electromagnetic interference
-  components:
-  - type: XAEKnock
-  - type: XAELightFlicker
 
 - type: entity
   parent: BaseOneTimeXenoArtifactEffect

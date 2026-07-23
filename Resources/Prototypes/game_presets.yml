@@ -38,7 +38,6 @@
     - MajorAntagTraitors # Pinwheel - traitor remake
     - Revolutionary
     - Zombie
-    - Wizard
     - Xenoborgs
     - Changeling
     - KesslerSyndromeScheduler
@@ -61,7 +60,6 @@
     - MajorAntagTraitors # Pinwheel - traitor remake
     - Revolutionary
     - Zombie
-    - Wizard
     - Xenoborgs
     - Changeling
     - BasicStationEventScheduler
@@ -147,7 +145,6 @@
   rules:
   - DummyNonAntagChance
   - MajorAntagTraitors # Pinwheel - traitor remake
-  - SubGamemodesRuleNoWizard
   - BasicStationEventScheduler
   - MeteorSwarmScheduler
   - SpaceTrafficControlEventScheduler
@@ -176,7 +173,6 @@
   rules:
   - Nukeops
   - DummyNonAntagChance
-  - SubGamemodesRuleNoWizard
   - BasicStationEventScheduler
   - MeteorSwarmScheduler
   - SpaceTrafficControlEventScheduler
@@ -194,23 +190,6 @@
   rules:
   - DummyNonAntagChance
   - Revolutionary
-  - SubGamemodesRuleNoWizard
-  - BasicStationEventScheduler
-  - MeteorSwarmScheduler
-  - SpaceTrafficControlEventScheduler
-  - BasicRoundstartVariation
-
-- type: gamePreset
-  id: Wizard
-  alias:
-  - wizard
-  name: wizard-title
-  description: wizard-description
-  showInVote: false
-  rules:
-  - Wizard
-  - DummyNonAntagChance
-  - SubGamemodesRuleNoWizard #No Dual Wizards at the start, midround is fine
   - BasicStationEventScheduler
   - MeteorSwarmScheduler
   - SpaceTrafficControlEventScheduler

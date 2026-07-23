@@ -43,13 +43,6 @@
           - !type:MaxRuleOccurenceCondition
           - !type:PlayerCountCondition
             min: 20
-        - id: Wizard
-          weight: 5
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
-          - !type:PlayerCountCondition
-            min: 10
         - id: Xenoborgs
           weight: 5
           conditions:
@@ -119,15 +112,6 @@
             min: 2700 # 45 minutes
         - id: LoneOpsSpawn
           weight: 15
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
-          - !type:PlayerCountCondition
-            min: 20
-          - !type:RoundDurationCondition
-            min: 2700 # 45 minutes
-        - id: WizardSpawn
-          weight: 10
           conditions:
           - !type:HasBudgetCondition
           - !type:MaxRuleOccurenceCondition

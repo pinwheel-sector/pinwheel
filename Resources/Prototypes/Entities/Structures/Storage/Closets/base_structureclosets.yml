@@ -5,7 +5,6 @@
   name: closet
   description: A standard-issue Nanotrasen storage unit.
   components:
-  - type: Animateable
   - type: ResistLocker
   - type: Transform
     noRot: true

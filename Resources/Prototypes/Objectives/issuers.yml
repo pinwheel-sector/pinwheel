@@ -3,10 +3,6 @@
   name: objective-issuer-unknown
 
 - type: objectiveIssuer
-  id: SpaceWizardsFederation
-  name: objective-issuer-swf
-
-- type: objectiveIssuer
   id: TheSyndicate
   name: objective-issuer-syndicate
 
@@ -21,7 +17,3 @@
 - type: objectiveIssuer
   id: SpaceDragon
   name: objective-issuer-dragon
-
-- type: objectiveIssuer
-  id: Thief
-  name: objective-issuer-thief

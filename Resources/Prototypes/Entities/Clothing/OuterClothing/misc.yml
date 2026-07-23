@@ -184,10 +184,8 @@
 
 - type: entity
   abstract: true
-  parent: [ ClothingOuterBase, AllowSuitStorageClothingGasTanks, BaseMagicalContraband ]
+  parent: [ ClothingOuterBase, AllowSuitStorageClothingGasTanks ]
   id: ClothingOuterWizardBase
-  components:
-  - type: WizardClothes
 
 - type: entity
   parent: ClothingOuterWizardBase
@@ -219,7 +217,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingOuterWizardBase
+  parent: ClothingOuterBase # Pinwheel
   id: ClothingOuterWizardRed
   name: red wizard robes
   description: Strange-looking, red, hat-wear that most certainly belongs to a real magic user.

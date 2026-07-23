@@ -533,6 +533,22 @@
       HeadSide : HEAD
 
 - type: entity
+  parent: ClothingHeadBase # Pinwheel
+  id: ClothingHeadHatRedwizard
+  name: red wizard hat
+  description: A strange-looking red hat that most certainly belongs to a powerful magic-user.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hats/redwizard.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Hats/redwizard.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - ClothMade
+    - WhitelistChameleon
+
+- type: entity
   parent: [ClothingHeadBase, BaseFoldable]
   id: ClothingHeadHatSantahat
   name: santa hat
@@ -719,6 +735,22 @@
         color: "#a60b0b"
 
 - type: entity
+  parent: ClothingHeadBase # Pinwheel
+  id: ClothingHeadHatVioletwizard
+  name: violet wizard hat
+  description: A strange-looking violet hat that most certainly belongs to a powerful magic-user.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hats/violetwizard.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Hats/violetwizard.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - ClothMade
+    - WhitelistChameleon
+
+- type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatWarden
   name: warden's cap
@@ -740,7 +772,6 @@
   name: witch hat
   description: A witch hat.
   components:
-  - type: WizardClothes #Yes this will count
   - type: Sprite
     sprite: Clothing/Head/Hats/witch.rsi
   - type: Clothing
@@ -757,10 +788,8 @@
 
 - type: entity
   abstract: true
-  parent: [ ClothingHeadBase, BaseMagicalContraband ]
+  parent: ClothingHeadBase
   id: ClothingHeadHatWizardBase
-  components:
-  - type: WizardClothes
 
 - type: entity
   parent: ClothingHeadHatWizardBase
@@ -814,10 +843,10 @@
       HeadSide : HEAD
 
 - type: entity
-  parent: ClothingHeadHatWizardBase
-  id: ClothingHeadHatWizardRed
-  name: red wizard hat
-  description: A strange-looking red hat that most certainly belongs to a powerful magic-user.
+  parent: ClothingHeadBase # Pinwheel
+  id: ClothingHeadHatWizard
+  name: wizard hat
+  description: A strange-looking blue hat that most certainly belongs to a powerful magic-user.
   components:
   - type: Sprite
     sprite: Clothing/Head/Hats/wizard_red.rsi

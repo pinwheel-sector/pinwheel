@@ -172,7 +172,6 @@
   - JobIconSyndicateCommander
   - JobIconSyndicateCorpsman
   - JobIconSyndicateOperative
-  - JobIconWizard
 
 - type: jobIconGroup
   id: MiscIconGroup # Anything that doesn't fit into any of the above categories

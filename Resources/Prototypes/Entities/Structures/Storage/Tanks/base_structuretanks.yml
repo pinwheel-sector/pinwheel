@@ -5,7 +5,6 @@
   name: storage tank
   description: A liquids storage tank.
   components:
-  - type: Animateable
   - type: Sprite
     noRot: true
   - type: InteractionOutline

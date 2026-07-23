@@ -9,7 +9,6 @@
   placement:
     mode: PlaceFree
   components:
-  - type: Animateable
   - type: Clickable
   - type: InteractionOutline
   - type: Physics
