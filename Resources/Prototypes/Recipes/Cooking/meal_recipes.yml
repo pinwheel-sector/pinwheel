@@ -215,15 +215,6 @@
     FoodChiliPepper: 3
 
 - type: microwaveMealRecipe
-  id: RecipeGhostBurger
-  result: FoodBurgerGhost
-  time: 10
-  group: Savory
-  solids:
-    FoodBreadBun: 1
-    Ectoplasm: 1
-
-- type: microwaveMealRecipe
   id: RecipeHumanBurger
   result: FoodBurgerHuman
   time: 10

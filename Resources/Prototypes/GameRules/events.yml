@@ -31,7 +31,6 @@
     children:
     - id: ClosetSkeleton
     - id: KingRatMigration
-    - id: RevenantSpawn
     - !type:NestedSelector
       tableId: DerelictBorgEventTable
 
@@ -269,21 +268,6 @@
     antags:
     - !type:FixedAntagCount
       proto: ParadoxClone
-  - type: DynamicRuleCost
-    cost: 75
-
-- type: entity
-  parent: BaseGameRule
-  id: RevenantSpawn
-  components:
-  - type: StationEvent
-    weight: 7.5
-    duration: 1
-    occursDuringRoundEnd: false
-    earliestStart: 45
-    minimumPlayers: 20
-  - type: RandomSpawnRule
-    prototype: MobRevenant
   - type: DynamicRuleCost
     cost: 75
 
