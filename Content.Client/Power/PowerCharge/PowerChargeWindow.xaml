@@ -14,28 +14,22 @@
                 Columns="2"
                 VerticalAlignment="Center">
 
-                <!-- Power -->
-                <Label
-                    Text="{Loc 'power-charge-window-power'}"
-                    HorizontalExpand="True"
-                    StyleClasses="highlight" />
-
-                <controls:SwitchButton
-                    Name="PowerSwitch"
-                    MinWidth="120"
-                    SetWidth="160" />
-
-                <Control /> <!-- Empty control to act as a spacer in the grid. -->
-
-                <Label Name="PowerLabel"
-                    Text="0 / 0 W" />
-
                 <!-- Status -->
                 <Label
                     Text="{Loc 'power-charge-window-status'}"
                     StyleClasses="highlight" />
                 <Label Name="StatusLabel"
                     Text="{Loc 'power-charge-window-status-fully-charged'}" />
+
+                <Label
+                    Text="{Loc 'power-charge-window-power'}"
+                    HorizontalExpand="True"
+                    StyleClasses="highlight" />
+
+                <!-- Power -->
+
+                <Label Name="PowerLabel"
+                    Text="0 / 0 W" />
 
                 <!-- ETA -->
                 <Label

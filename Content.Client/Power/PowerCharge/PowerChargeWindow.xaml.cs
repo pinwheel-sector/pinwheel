@@ -18,16 +18,11 @@ public sealed partial class PowerChargeWindow : FancyWindow
     public void UpdateWindow(PowerChargeBoundUserInterface bui, string title)
     {
         Title = title;
-
-        PowerSwitch.OnToggled += args => bui.SetPowerSwitch(args.Pressed);
-
         EntityView.SetEntity(bui.Owner);
     }
 
     public void UpdateState(PowerChargeState state)
     {
-        PowerSwitch.Pressed = state.On;
-
         PowerLabel.Text = Loc.GetString(
             "power-charge-window-power-label",
             ("draw", state.PowerDraw),

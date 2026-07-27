@@ -269,8 +269,8 @@
   name: admin-smite-remove-gravity-name
   description: admin-smite-remove-gravity-description
   icon:
-    sprite: Structures/Machines/gravity_generator.rsi
-    state: off
+    sprite: _Pinwheel/Structures/Machines/gravity_generator.rsi
+    state: base
   effects:
   - !type:AddComponents
     replaceExisting: true
