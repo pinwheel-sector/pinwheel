@@ -38,7 +38,6 @@
   id: ModerateAntagEventsTable
   table: !type:AllSelector # we need to pass a list of rules, since rules have further restrictions to consider via StationEventComp
     children:
-    - id: DragonSpawn
     - id: ParadoxCloneSpawn
     - id: ZombieOutbreak
     - id: LoneOpsSpawn
@@ -214,34 +213,6 @@
     prototype: MobSkeletonCloset
   - type: DynamicRuleCost
     cost: 50
-
-- type: entity
-  parent: BaseAntagGhostRoleRule
-  id: DragonSpawn
-  components:
-  - type: StationEvent
-    weight: 6.5
-    earliestStart: 40
-    reoccurrenceDelay: 20
-    minimumPlayers: 20
-    duration: null
-    occursDuringRoundEnd: false
-  - type: SpaceSpawnRule
-    spawnDistance: 0
-  - type: AntagSpawner
-    prototype: MobDragon
-  - type: DragonRule
-  - type: AntagObjectives
-    objectives:
-    - CarpRiftsObjective
-    - DragonSurviveObjective
-  - type: AntagSelection
-    agentName: dragon-round-end-agent-name
-    antags:
-    - !type:FixedAntagCount
-      proto: Dragon
-  - type: DynamicRuleCost
-    cost: 75
 
 - type: entity
   parent: BaseAntagGhostRoleRule

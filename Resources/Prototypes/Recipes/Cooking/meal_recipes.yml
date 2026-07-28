@@ -2115,16 +2115,6 @@
     FoodOnionSlice: 2
 
 - type: microwaveMealRecipe
-  id: RecipeTacoDragon
-  result: FoodTacoDragon
-  time: 10
-  group: Savory
-  solids:
-    FoodTacoShell: 1
-    FoodMeatDragonCutlet: 2
-    FoodChiliPepper: 1
-
-- type: microwaveMealRecipe
   id: RecipeCroissant
   result: FoodBakedCroissant
   time: 5

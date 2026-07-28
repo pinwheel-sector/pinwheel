@@ -44,20 +44,3 @@
   color: Orange
   maxRange: 50
   radialMenuIconPath: Markers/Waypointers/wreck_waypointer.rsi
-
-- type: waypointer
-  parent: BaseWaypointer
-  id: DragonRiftWaypointer
-  name: waypointer-name-dragon-rift
-  trackedComponents:
-  - type: DragonRift
-    spawn: !type:GroupSelector # This doesn't spawn anything. This is here because dragonRiftComponent requires spawn to be filled.
-      children:
-        - id: MobCarpDragon
-        - id: MobSharkDragon
-          weight: 0.15
-  workOnGrid: true
-  color: Orange
-  maxRange: 50
-  radialMenuIconPath: Markers/Waypointers/rift_waypointer.rsi
-  hideBeyondMaxRange: false

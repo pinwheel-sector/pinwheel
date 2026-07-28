@@ -13,7 +13,3 @@
 - type: objectiveIssuer
   id: Paradox
   name: objective-issuer-paradox
-
-- type: objectiveIssuer
-  id: SpaceDragon
-  name: objective-issuer-dragon

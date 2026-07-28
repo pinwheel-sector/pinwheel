@@ -164,17 +164,6 @@
       30: Dead
 
 - type: entity
-  parent: [ MobDragonBrood, MobCarp ]
-  id: MobCarpDragon
-  name: space carp
-  suffix: DragonBrood
-  components:
-  - type: GhostRole
-    name: ghost-role-information-sentient-carp-name
-    description: ghost-role-information-sentient-carp-description
-    rules: ghost-role-information-space-dragon-summoned-carp-rules
-
-- type: entity
   parent: MobCarp
   id: MobCarpDungeon
   suffix: Dungeon
@@ -258,13 +247,3 @@
     thresholds:
       0: Alive
       82: Dead # Might seem random, but this brings up the hits to kill with a crusher mark to 3
-
-- type: entity
-  parent: [ MobDragonBrood, MobShark ]
-  id: MobSharkDragon
-  suffix: DragonBrood
-  components:
-  - type: GhostRole
-    name: ghost-role-information-sentient-sharkminnow-name
-    description: ghost-role-information-sentient-carp-description
-    rules: ghost-role-information-space-dragon-summoned-carp-rules
