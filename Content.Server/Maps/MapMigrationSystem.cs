@@ -31,7 +31,8 @@ public sealed partial class MapMigrationSystem : EntitySystem
             return;
 
         // Verify that all of the entries map to valid entity prototypes.
-        foreach (var node in mappings.Children.Values)
+        // Pinwheel-stt - migrations
+        foreach (var mapping in mappings)
         {
             foreach (var node in mapping.Values)
             {
@@ -41,6 +42,7 @@ public sealed partial class MapMigrationSystem : EntitySystem
                         $"{newId} is not an entity prototype.");
             }
         }
+        // Pinwheel-end - migrations
 #endif
     }
 

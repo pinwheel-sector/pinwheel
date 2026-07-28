@@ -156,28 +156,32 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
             SpawnMaterialsFromComposition(uid, item, completion * component.Efficiency, xform: xform);
 
         // Pinwheel-stt
-        bool deleteItem = true;
+        bool destroy = true;
 
         if (CanDamageAndGib(uid, item, component)
             && component.DamageOnEmag != null)
         {
-            var logImpact = HasComp<HumanoidProfileComponent>(item) ? LogImpact.Extreme : LogImpact.Medium;
-            _adminLogger.Add(LogType.Gib, logImpact, $"{ToPrettyString(item):victim} was minced by {ToPrettyString(uid):entity} ");
-            _damage.TryChangeDamage(item, component.DamageOnEmag);
-            _appearance.SetData(uid, RecyclerVisuals.Bloody, true);
-            deleteItem = false;
-        }
-        // Pinwheel-end
-        else
-        {
-            if (component.ReclaimSolutions)
-                SpawnChemicalsFromComposition(uid, item, completion, true, component, xform);
-        }
+            if (_destructible.CanDestroy(item) && component.DamageOnEmag is not null)
+            {
+                var logImpact = HasComp<HumanoidProfileComponent>(item) ? LogImpact.Extreme : LogImpact.Medium;
+                _adminLogger.Add(LogType.Gib, logImpact, $"{ToPrettyString(item):victim} was minced by {ToPrettyString(uid):entity}");
 
-        // Pinwheel-stt
-        if (deleteItem)
-            QueueDel(item);
-        // Pinwheel-end
+                _damage.TryChangeDamage(item, component.DamageOnEmag);
+
+                _appearance.SetData(uid, RecyclerVisuals.Bloody, true);
+
+                destroy = false;
+            }
+        }
+        // Pinhweel-end
+
+        if (_destructible.CanDestroy(item) && component.ReclaimSolutions)
+            SpawnChemicalsFromComposition(uid, item, completion, true, component, xform);
+
+        // Pinhweel-stt
+        if (destroy)
+            _destructible.DestroyEntity(item);
+        // Pinhweel-end
     }
 
     private void SpawnMaterialsFromComposition(EntityUid reclaimer,
