@@ -148,9 +148,6 @@
         type: DisposalUnitBoundUserInterface
       enum.DisposalTaggerUiKey.Key:
         type: DisposalTaggerBoundUserInterface
-  - type: Rummageable
-    table: !type:NestedSelector
-      tableId: RatKingLoot
   - type: RequireProjectileTarget
   - type: DisposalTagger
     tag: waste
