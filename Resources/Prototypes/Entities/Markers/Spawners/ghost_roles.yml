@@ -61,10 +61,10 @@
 
 - type: entity
   categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
   id: SpawnPointGhostNukeOperative
   name: ghost role spawn point
   suffix: nukeops
-  parent: MarkerBase
   components:
   - type: GhostRole
     rules: ghost-role-information-nukeop-rules
@@ -83,25 +83,7 @@
 
 - type: entity
   categories: [ HideSpawnMenu, Spawner ]
-  parent: BaseAntagSpawner
-  id: SpawnPointLoneNukeOperative
-  components:
-  - type: GhostRole
-    name: ghost-role-information-loneop-name
-    description: ghost-role-information-loneop-description
-    rules: ghost-role-information-loneop-rules
-    mindRoles:
-    - MindRoleLoneops
-  - type: Sprite
-    sprite: Markers/jobs.rsi
-    layers:
-      - state: green
-      - sprite: Structures/Wallmounts/signs.rsi
-        state: radiation
-
-- type: entity
-  categories: [ HideSpawnMenu, Spawner ]
-  parent: SpawnPointLoneNukeOperative
+  parent: SpawnPointGhostNukeOperative
   id: SpawnPointNukeopsCommander
   components:
   - type: GhostRole
@@ -113,7 +95,7 @@
 
 - type: entity
   categories: [ HideSpawnMenu, Spawner ]
-  parent: SpawnPointLoneNukeOperative
+  parent: SpawnPointGhostNukeOperative
   id: SpawnPointNukeopsMedic
   components:
   - type: GhostRole
@@ -125,7 +107,7 @@
 
 - type: entity
   categories: [ HideSpawnMenu, Spawner ]
-  parent: SpawnPointLoneNukeOperative
+  parent: SpawnPointGhostNukeOperative
   id: SpawnPointNukeopsOperative
   components:
   - type: GhostRole
