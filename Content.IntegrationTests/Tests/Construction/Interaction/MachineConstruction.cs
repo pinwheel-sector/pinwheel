@@ -8,11 +8,11 @@ public sealed class MachineConstruction : InteractionTest
 {
     private static readonly EntProtoId MachineFrame = "MachineFrame";
     private static readonly EntProtoId Unfinished = "UnfinishedMachineFrame";
-    private static readonly EntProtoId ProtolatheBoard = "ProtolatheMachineCircuitboard";
-    private static readonly EntProtoId Protolathe = "Protolathe";
+    private static readonly EntProtoId ProtolatheBoard = "BoardLatheScience"; // Pinwheel
+    private static readonly EntProtoId Protolathe = "MachineLatheScience"; // Pinwheel
     private static readonly EntProtoId Beaker = "Beaker";
-    private static readonly EntProtoId AutolatheBoard = "AutolatheMachineCircuitboard";
-    private static readonly EntProtoId Autolathe = "Autolathe";
+    private static readonly EntProtoId AutolatheBoard = "BoardLatheEngineering"; // Pinwheel
+    private static readonly EntProtoId Autolathe = "MachineLatheEngineering"; // Pinwheel
 
     [Test]
     public async Task ConstructProtolathe()
@@ -22,7 +22,7 @@ public sealed class MachineConstruction : InteractionTest
         ClientAssertPrototype(Unfinished, Target);
         await Interact(Wrench, Cable);
         AssertPrototype(MachineFrame);
-        await Interact(ProtolatheBoard, Manipulator1, Manipulator1, Manipulator1, Manipulator1, Beaker, Beaker, Screw);
+        await Interact(ProtolatheBoard, Manipulator1, Manipulator1, Manipulator1, Manipulator1, Manipulator1, Steel, Steel, Steel, Steel, Steel, Screw); // Pinwheel
         AssertPrototype(Protolathe);
     }
 
@@ -37,10 +37,9 @@ public sealed class MachineConstruction : InteractionTest
         await Interact(Wrench, Screw);
         AssertDeleted();
         await AssertEntityLookup(
-            (Steel, 5),
+            (Steel, 10),
             (Cable, 1),
-            (Beaker, 2),
-            (Manipulator1, 4),
+            (Manipulator1, 5),
             (ProtolatheBoard, 1));
     }
 

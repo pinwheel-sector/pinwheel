@@ -445,48 +445,6 @@
 
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerResearchAndDevelopment
-  name: R&D computer
-  description: A computer used to interface with R&D tools.
-  components:
-  - type: ComputerVisuals
-    stateScreen: rdcomp
-    stateKeys: rd_key
-  - type: ResearchClient
-  - type: ResearchConsole
-  - type: ActiveRadio
-    channels:
-    - Science
-  - type: TechnologyDatabase
-  - type: ActivatableUI
-    key: enum.ResearchConsoleUiKey.Key
-  - type: UserInterface
-    interfaces:
-      enum.ResearchConsoleUiKey.Key:
-        type: ResearchConsoleBoundUserInterface
-      enum.ResearchClientUiKey.Key:
-        type: ResearchClientBoundUserInterface
-      enum.WiresUiKey.Key:
-        type: WiresBoundUserInterface
-  - type: ApcPowerReceiver
-    powerLoad: 50
-  - type: PowerState
-    idlePowerDraw: 50
-    workingPowerDraw: 1000
-  - type: Computer
-    board: ResearchComputerCircuitboard
-  - type: AccessReader
-    access: [["Research"]]
-  - type: PointLight
-    radius: 1.5
-    energy: 4.0
-    color: "#b53ca1"
-  - type: GuideHelp
-    guides:
-    - Science
-
-- type: entity
-  parent: BaseComputerAiAccess
   id: ComputerAnalysisConsole
   name: analysis console
   description: A computer used to interface with the artifact analyzer.

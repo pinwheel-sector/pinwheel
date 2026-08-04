@@ -43,8 +43,6 @@
     - id: TriggerDeath
     - id: TriggerMagnet
     - id: TriggerConsumeMoney
-    - id: TriggerConsumeKnowledge
-      weight: 0.25
     - id: TriggerConsumeCarbs
     - id: TriggerConsumeMeat
       weight: 0.5
@@ -350,21 +348,6 @@
     whitelist:
       components:
       - Cash
-
-- type: entity
-  parent: BaseXenoArtifactTrigger
-  id: TriggerConsumeKnowledge
-  name: Knowledge intake
-  components:
-  - type: XATInteractWith
-    destroyAfter: true
-    interactionTime: 1.5
-    successTriggerSound: /Audio/Machines/machine_vend.ogg
-    whitelist:
-      components:
-      - TechnologyDisk
-      tags:
-      - Book
 
 - type: entity
   parent: BaseXenoArtifactTrigger
