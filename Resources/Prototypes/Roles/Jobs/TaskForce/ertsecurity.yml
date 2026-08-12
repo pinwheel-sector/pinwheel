@@ -48,7 +48,6 @@
     - TearGasGrenade
     - GrenadeStinger
     - MedkitCombatFilled # End of first line
-    - TelescopicShield
     - HoloprojectorSecurity
     - PowerCellHigh
     belt:
@@ -129,8 +128,6 @@
     - ExGrenade
     - SmokeGrenade
     - EmpGrenade
-    - TelescopicShield
-    - TelescopicShield # End of first line
     - MedkitCombatFilled
     - MagazinePistolSubMachineGunTopMounted
     - MagazinePistolSubMachineGunTopMounted

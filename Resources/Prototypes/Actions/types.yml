@@ -339,11 +339,11 @@
   components:
   - type: Action
   - type: Sprite
-    sprite: Objects/Weapons/Melee/shields.rsi
+    sprite: _Pinwheel/Weapons/Melee/Shields/syndicate_energy.rsi
     layers:
-    - state: teleriot-icon
+    - state: eshield-icon
       map: ["enum.ActionVisuals.Icon"]
-    - state: teleriot-on
+    - state: eshield-on
       map: ["enum.ActionVisuals.IconToggled"]
       visible: false
 
