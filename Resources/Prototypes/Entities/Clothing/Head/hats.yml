@@ -533,22 +533,6 @@
       HeadSide : HEAD
 
 - type: entity
-  parent: ClothingHeadBase # Pinwheel
-  id: ClothingHeadHatRedwizard
-  name: red wizard hat
-  description: A strange-looking red hat that most certainly belongs to a powerful magic-user.
-  components:
-  - type: Sprite
-    sprite: Clothing/Head/Hats/redwizard.rsi
-  - type: Clothing
-    sprite: Clothing/Head/Hats/redwizard.rsi
-  - type: Tag
-    tags:
-    - PetWearable
-    - ClothMade
-    - WhitelistChameleon
-
-- type: entity
   parent: [ClothingHeadBase, BaseFoldable]
   id: ClothingHeadHatSantahat
   name: santa hat
@@ -852,22 +836,6 @@
     sprite: Clothing/Head/Hats/wizard_red.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/wizard_red.rsi
-  - type: Tag
-    tags:
-    - PetWearable
-    - ClothMade
-    - WhitelistChameleon
-
-- type: entity
-  parent: ClothingHeadHatWizardBase
-  id: ClothingHeadHatWizardViolet
-  name: violet wizard hat
-  description: A strange-looking violet hat that most certainly belongs to a powerful magic-user.
-  components:
-  - type: Sprite
-    sprite: Clothing/Head/Hats/wizard_violet.rsi
-  - type: Clothing
-    sprite: Clothing/Head/Hats/wizard_violet.rsi
   - type: Tag
     tags:
     - PetWearable
