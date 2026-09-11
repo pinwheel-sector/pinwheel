@@ -94,3 +94,8 @@ TechnologyDiskRare: null
 VendingMachineMagivend: null
 WizardCommsComputerCircuitBoard: null
 WizardComputerComms: null
+
+## ! other
+BoxEncryptionKeyPassenger: null
+IntercomCommon: Intercom
+TelecomServerFilledCommon: TelecomServer
