@@ -97,5 +97,6 @@ WizardComputerComms: null
 
 ## ! other
 BoxEncryptionKeyPassenger: null
+EncryptionKeyCommon: null
 IntercomCommon: Intercom
 TelecomServerFilledCommon: TelecomServer
