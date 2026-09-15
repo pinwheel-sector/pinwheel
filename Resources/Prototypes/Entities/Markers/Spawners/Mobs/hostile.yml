@@ -43,20 +43,6 @@
 
 - type: entity
   parent: MarkerBase
-  id: SpawnMobHellspawn
-  name: Hellspawn Spawner
-  components:
-  - type: Sprite
-    layers:
-    - state: green
-    - state: hellspawn
-      sprite: Markers/mobs.rsi
-  - type: ConditionalSpawner
-    prototypes:
-    - MobHellspawn
-
-- type: entity
-  parent: MarkerBase
   id: SpawnMobKangaroo
   name: Space Kangaroo Spawner
   components:
