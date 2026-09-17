@@ -124,23 +124,6 @@
   - StationAi
 
 - type: department
-  id: TaskForce
-  name: department-Task-Force
-  description: department-Task-Force-description
-  color: "#0c344d"
-  weight: 110 # Higher weight than Command, but below Central Command
-  editorHidden: true
-  roles:
-  - CBURN
-  - ERTLeader
-  - ERTChaplain
-  - ERTJanitor
-  - ERTMedical
-  - ERTSecurity
-  - ERTEngineer
-  - DeathSquad
-
-- type: department
   id: Specific
   name: department-Specific
   description: department-Specific-description

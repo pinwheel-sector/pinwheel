@@ -145,22 +145,6 @@
   - JobIconNanotrasen
 
 - type: jobIconGroup
-  id: TaskForceIconGroup
-  groupName: job-icon-group-task-force
-  sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
-    state: ERTLeader
-  icons:
-  - JobIconCBURN
-  - JobIconDeathSquad
-  - JobIconERTLeader
-  - JobIconERTChaplain
-  - JobIconERTEngineer
-  - JobIconERTJanitor
-  - JobIconERTMedic
-  - JobIconERTSecurity
-
-- type: jobIconGroup
   id: AntagonistIconGroup
   groupName: job-icon-group-antagonist
   sprite:
