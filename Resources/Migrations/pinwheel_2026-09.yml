@@ -19,21 +19,6 @@ EnergyGateGenpopLeave: TurnstileGenpopLeave
 
 ButtonFrameWhite: ButtonFrameExit # are you fucking kidding me
 
-ClockworkGrille: Grille
-ClockworkGrilleDiagonal: GrilleDiagonal
-
-StatueOrnateClown: null
-
-WallBrass: WallSolid
-WallCult: WallSolid # it doesn't matter whether these are meant to be stronger than solid walls or not
-WallClock: WallSolid # because they're unused
-WallClown: WallSolid
-WallConcrete: WallSolid
-WallDiamond: WallSolid
-WallIce: WallSolid
-WallMarble: WallRiveted # this is actually undoing upstream migrations so it's specified
-WallSandstone: WallSolid # i didn't actually have to remove this one but i did not care enough to fix it
-
 # 2026-09-17
 ClothingBackpackDeathSquad: null
 ClothingBackpackERTChaplain: null
@@ -72,3 +57,55 @@ ERTJanitorPDA: null
 ERTLeaderPDA: null
 ERTMedicPDA: null
 ERTSecurityPDA: null
+
+CratePermaEscapeSpawner: null
+CratePermaEscapeDigging: null
+CratePermaEscapeEVA: null
+CratePermaEscapeGun: null
+CratePermaEscapeBureacracy: null
+CratePermaEscapeLights: null
+CratePermaEscapeMats: null
+CratePermaEscapeGiftsFromSyndicate: null
+CratePermaEscapeMerc: null
+CratePermaEscapeComs: null
+CratePermaEscapeTowercap: null
+
+SpawnMobShark: null
+SalvageHumanCorpseSpawner: null
+SpawnMobBear: null
+SpawnMobHellspawn: null
+SpawnMobKangaroo: null
+SpawnMobSheepRainbow: null
+SpawnMobSheepSpace: null
+SpawnMobSyndicateFootsoldier: null
+SpawnMobSyndicateFootsoldierPilot: null
+SpawnMobXenoLonePraetorian: null
+RandomCargoCorpseSpawner: null
+RandomCommandCorpseSpawner: null
+RandomEngineerCorpseSpawner: null
+RandomMedicCorpseSpawner: null
+RandomScienceCorpseSpawner: null
+RandomSecurityCorpseSpawner: null
+RandomServiceCorpseSpawner: null
+
+CommandVisitorSpawner: null
+CossackSpawner: null
+VisitorCargoTechnicianSpawner: null
+VisitorClownSpawner: null
+SyndieVisitorSpawner: null
+SyndieSoldierSpawner: null
+SyndieSoldierTeamLeaderSpawner: null
+
+ComputerSalvageJobBoard: null
+SalvageJobBoardComputerCircuitboard: null
+ComputerSalvageExpedition: null
+SalvageExpeditionsComputerCircuitboard: null
+
+SalvageLocator: null
+SalvageMagnet: null
+SalvageMagnetMachineCiruitboard: null
+
+BiomassReclaimer: null
+CloningPod: null
+ComputerCloningConsole: null
+MedicalScanner: null

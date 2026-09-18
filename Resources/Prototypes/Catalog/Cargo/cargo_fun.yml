@@ -162,31 +162,11 @@
   group: market
 
 - type: cargoProduct
-  id: HydratedScurret
-  icon:
-    sprite: Structures/Wallmounts/posters.rsi
-    state: poster55_legit
-  product: CrateFunScurret
-  cost: 25000 # You will surely not regret buying this
-  category: cargoproduct-category-name-fun
-  group: market
-
-- type: cargoProduct
   id: FunPlants
   icon:
     sprite: Structures/Furniture/potted_plants.rsi
     state: random
   product: CratePlants
   cost: 1000
-  category: cargoproduct-category-name-fun
-  group: market
-
-- type: cargoProduct
-  id: VirtualSingerOutfits
-  icon:
-    sprite: Clothing/Uniforms/Jumpskirts/Service/virtual_singer.rsi
-    state: icon
-  product: CrateVirtualSingerOutfits
-  cost: 25000
   category: cargoproduct-category-name-fun
   group: market
