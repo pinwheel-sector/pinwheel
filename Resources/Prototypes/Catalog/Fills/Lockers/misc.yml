@@ -46,7 +46,7 @@
       children:
       - id: ClothingUniformJumpsuitOperative
       - id: ClothingUniformJumpskirtOperative
-    - id: ClothingBackpackDuffelSyndicate
+    - id: ClothingBackpackSyndicateDuffel
     - id: CyberPen
     - id: CigPackSyndicate
     - id: ClothingBackpackDuffelSyndicatePyjamaBundle
