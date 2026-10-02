@@ -180,8 +180,6 @@
           - id: ClothingMaskMime
           - id: ClothingBeltSuspendersRed
           - id: ClothingBeltSuspendersBlack
-        - !type:NestedSelector
-          tableId: RandomVirtualSingerOutfitTable
 
 - type: entity
   parent: CrateGenericSteel

@@ -28,7 +28,7 @@
   id: SyndicateReinforcementClothing
   equipment:
     jumpsuit: ClothingUniformJumpsuitOperative
-    back: ClothingBackpackDuffel
+    back: ClothingBackpackSyndicateDuffel
     shoes: ClothingShoesBootsSyndieFilled
     gloves: ClothingHandsGlovesColorBlack
     ears: ClothingHeadsetSyndicateCovert
