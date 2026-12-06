@@ -54,7 +54,7 @@ public sealed class MachineConstruction : InteractionTest
         // Change it into an autolathe
         await InteractUsing(AutolatheBoard);
         AssertPrototype(MachineFrame);
-        await Interact(Manipulator1, Manipulator1, Manipulator1, Manipulator1, Glass, Screw);
+        await Interact(Manipulator1, Manipulator1, Manipulator1, Manipulator1, Manipulator1, Steel, Steel, Steel, Steel, Steel, Screw);
         AssertPrototype(Autolathe);
     }
 }

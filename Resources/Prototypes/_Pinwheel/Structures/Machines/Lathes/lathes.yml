@@ -374,3 +374,5 @@
   - type: EmagLatheRecipes
     emagStaticPacks:
     - ClothingSyndie
+  - type: Transform # TODO: remove when: MapLoader doesn't crash on rotated NoRot entities OR all upstream maps are gone
+    noRot: false # because upstream maps are serialized w/ rotated printers which crashes the game & tests

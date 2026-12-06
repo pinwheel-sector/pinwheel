@@ -20,11 +20,7 @@ using Content.Shared.Stacks;
 using Robust.Server.GameObjects;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
-//using System.Linq;
-//using Content.Shared.Gibbing;
-//using Content.Shared.Humanoid;
-using Content.Shared.Damage.Components; // Pinwheel - survivable recycler
-using Content.Shared.Damage.Systems; // Pinwheel - survivable recycler
+using Content.Shared.Damage.Components; // Pinwheel
 
 namespace Content.Server.Materials;
 

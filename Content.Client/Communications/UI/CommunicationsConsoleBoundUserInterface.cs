@@ -38,8 +38,6 @@ public sealed partial class CommunicationsConsoleBoundUserInterface(EntityUid ow
         _menu.OnRadioAnnounce += RadioAnnounceButtonPressed;
         _menu.OnScreenBroadcast += ScreenBroadcastButtonPressed;
         _menu.OnAlertLevelChanged += AlertLevelSelected;
-        _menu.OnShuttleCalled += CallShuttle;
-        _menu.OnShuttleRecalled += RecallShuttle;
 
         if (EntMan.TryGetComponent<CommunicationsConsoleComponent>(Owner, out var console))
             _menu.SetBroadcastDisplayEntity(console.ScreenDisplayId);
