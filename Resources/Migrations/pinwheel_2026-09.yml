@@ -8,17 +8,6 @@
 # WallSolid: Window
 # Table: null
 
-# 2026-09-05
-IronstoneDoor: null
-EncrustedIronstoneDoor: null
-
-EnergyGate: Turnstile
-EnergyGateAirtight: Turnstile # why is this even a thing????
-EnergyGateGenpopEnter: TurnstileGenpopEnter
-EnergyGateGenpopLeave: TurnstileGenpopLeave
-
-ButtonFrameWhite: ButtonFrameExit # are you fucking kidding me
-
 # 2026-09-16
 ClothingBackpack: ClothingBackpackGeneric
 ClothingBackpackAtmospherics: ClothingBackpackEngineering
