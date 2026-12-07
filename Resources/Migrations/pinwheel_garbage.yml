@@ -1,0 +1,91 @@
+## cargo
+CrateCargoGambling: null
+
+## salvage
+BookHowToRockAndStone: null
+BlueprintFulton: null
+BlueprintSeismicCharge: null
+
+CrateSalvageEquipment: null
+CrateSalvageHardsuit: null
+
+SalvageCanisterSpawner: null
+SalvageFleshSpawner: null
+SalvageHumanCorpseSpawner: null
+SalvageLivingLightSpawner: null
+SalvageLootSpawner: null
+SalvageMaterialCrateSpawner: null
+
+SalvageMobSpawner: null
+SalvageMobSpawner75: null
+
+SalvageSpawnerEquipment: null
+SalvageSpawnerEquipmentValuable: null
+SalvageSpawnerMobMagnet: null
+SalvageSpawnerMobMagnet100: null
+SalvageSpawnerMobMiningAsteroid: null
+SalvageSpawnerMobShark: null
+SalvageSpawnerScrapCommon: null
+SalvageSpawnerScrapCommon75: null
+SalvageSpawnerScrapValuable: null
+SalvageSpawnerScrapValuable75: null
+SalvageSpawnerStructuresVarious: null
+SalvageSpawnerTreasure: null
+SalvageSpawnerTreasureValuable: null
+
+SpawnMobShark: null
+SpawnMobBear: null
+SpawnMobHellspawn: null
+SpawnMobKangaroo: null
+SpawnMobSheepRainbow: null
+SpawnMobSheepSpace: null
+SpawnMobSyndicateFootsoldier: null
+SpawnMobSyndicateFootsoldierPilot: null
+SpawnMobXenoLonePraetorian: null
+RandomCargoCorpseSpawner: null
+RandomCommandCorpseSpawner: null
+RandomEngineerCorpseSpawner: null
+RandomMedicCorpseSpawner: null
+RandomScienceCorpseSpawner: null
+RandomSecurityCorpseSpawner: null
+RandomServiceCorpseSpawner: null
+
+SpaceTickSpawner: null
+SpawnMobBearSalvage: null
+SpawnMobCobraSalvage: null
+SpawnMobKangarooSalvage: null
+SpawnMobSpiderSalvage: null
+
+
+## wizard
+RubberStampWizard: null
+SpawnPointWizard: null
+PonderingOrb: null
+PonderingOrbWizard: null
+
+## ! other
+AlertEssenceSpriteView: null # this should not have been serializable in the first place
+MoproachShoes: null
+ToyWeaponSpawner90: null
+
+CratePermaEscapeSpawner: null
+CratePermaEscapeDigging: null
+CratePermaEscapeEVA: null
+CratePermaEscapeGun: null
+CratePermaEscapeBureacracy: null
+CratePermaEscapeLights: null
+CratePermaEscapeMats: null
+CratePermaEscapeGiftsFromSyndicate: null
+CratePermaEscapeMerc: null
+CratePermaEscapeComs: null
+CratePermaEscapeTowercap: null
+
+CommandVisitorSpawner: null
+CossackSpawner: null
+VisitorCargoTechnicianSpawner: null
+VisitorClownSpawner: null
+SyndieVisitorSpawner: null
+SyndieSoldierSpawner: null
+SyndieSoldierTeamLeaderSpawner: null
+
+SpawnMobHonkBot: null
