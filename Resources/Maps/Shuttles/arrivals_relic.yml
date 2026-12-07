@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 06:54:20
+  time: 12/07/2026 00:56:46
   entityCount: 318
 maps: []
 grids:
@@ -69,8 +69,6 @@ entities:
       dampingModifier: 0.25
     - type: DeviceNetwork
       transmitFrequencyId: ArrivalsShuttleTimer
-      deviceLists: []
-      configurators: []
     - type: GridPathfinding
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
@@ -1020,13 +1018,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 2.5,17.5
-- proto: GravityGeneratorMini
-  entities:
-  - uid: 318
-    components:
-    - type: Transform
-      parent: 2
-      pos: 16.5,15.5
 - proto: Grille
   entities:
   - uid: 80
@@ -1214,6 +1205,13 @@ entities:
     - type: Transform
       parent: 2
       pos: 5.5,16.5
+- proto: MachineGravityGeneratorMini
+  entities:
+  - uid: 318
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,15.5
 - proto: PlasmaCanister
   entities:
   - uid: 312

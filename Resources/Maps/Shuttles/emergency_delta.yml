@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 11:37:23
+  time: 12/07/2026 00:56:44
   entityCount: 977
 maps: []
 grids:
@@ -87,8 +87,6 @@ entities:
     - type: DeviceNetwork
       transmitFrequencyId: ShuttleTimer
       deviceNetId: Wireless
-      deviceLists: []
-      configurators: []
     - type: GridAtmosphere
       version: 2
       data:
@@ -3023,7 +3021,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -10.630073,-3.4031057
-- proto: computerBodyScanner
+- proto: ComputerBodyScanner
   entities:
   - uid: 418
     components:
@@ -4252,13 +4250,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -0.5,-19.5
-- proto: GravityGeneratorMini
-  entities:
-  - uid: 162
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5,-21.5
 - proto: Grille
   entities:
   - uid: 60
@@ -4570,6 +4561,13 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -9.5,-16.5
+- proto: MachineGravityGeneratorMini
+  entities:
+  - uid: 162
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,-21.5
 - proto: MagazinePistol
   entities:
   - uid: 784

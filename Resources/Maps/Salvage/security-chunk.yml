@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/22/2026 15:06:46
-  entityCount: 463
+  time: 12/07/2026 00:56:38
+  entityCount: 452
 maps: []
 grids:
 - 16
@@ -2427,52 +2427,6 @@ entities:
     - type: Transform
       parent: 16
       pos: 4.5,7.5
-- proto: SalvageCanisterSpawner
-  entities:
-  - uid: 283
-    components:
-    - type: Transform
-      parent: 16
-      pos: -1.5,6.5
-  - uid: 288
-    components:
-    - type: Transform
-      parent: 16
-      pos: 2.5,4.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 260
-    components:
-    - type: Transform
-      parent: 16
-      pos: 0.5,5.5
-  - uid: 284
-    components:
-    - type: Transform
-      parent: 16
-      pos: -3.5,5.5
-  - uid: 285
-    components:
-    - type: Transform
-      parent: 16
-      pos: -7.5,-3.5
-  - uid: 307
-    components:
-    - type: Transform
-      parent: 16
-      pos: -1.5,4.5
-- proto: SalvageMobSpawner75
-  entities:
-  - uid: 279
-    components:
-    - type: Transform
-      parent: 16
-      pos: -1.5,0.5
-  - uid: 280
-    components:
-    - type: Transform
-      parent: 16
-      pos: 4.5,-1.5
 - proto: SheetPlasma1
   entities:
   - uid: 265
@@ -2586,14 +2540,14 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         179:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         459:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         458:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 464
     components:
     - type: Transform
@@ -2602,14 +2556,14 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         118:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         181:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         180:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 584
     components:
     - type: Transform
@@ -2618,8 +2572,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         675:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
 - proto: SignCargo
   entities:
   - uid: 582
@@ -2746,25 +2700,6 @@ entities:
     - type: Transform
       parent: 16
       pos: 6.5,12.5
-- proto: SpawnMobKangarooSalvage
-  entities:
-  - uid: 176
-    components:
-    - type: Transform
-      parent: 16
-      pos: 1.5,-0.5
-- proto: SpawnMobSpiderSalvage
-  entities:
-  - uid: 140
-    components:
-    - type: Transform
-      parent: 16
-      pos: 5.5,3.5
-  - uid: 256
-    components:
-    - type: Transform
-      parent: 16
-      pos: -6.5,-0.5
 - proto: SubstationWallBasic
   entities:
   - uid: 494

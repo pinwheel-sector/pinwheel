@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 12:31:53
-  entityCount: 2384
+  time: 12/07/2026 00:56:44
+  entityCount: 2380
 maps: []
 grids:
 - 2
@@ -5024,30 +5024,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 32.5,13.5
-- proto: SalvageLootSpawner
-  entities:
-  - uid: 2007
-    components:
-    - type: Transform
-      parent: 2
-      pos: -4.5,58.5
-  - uid: 2158
-    components:
-    - type: Transform
-      parent: 2
-      pos: -11.5,14.5
-  - uid: 2354
-    components:
-    - type: Transform
-      parent: 2
-      pos: 23.5,59.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 2157
-    components:
-    - type: Transform
-      parent: 2
-      pos: -13.5,17.5
 - proto: ScalpelShiv
   entities:
   - uid: 2310

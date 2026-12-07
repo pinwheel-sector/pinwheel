@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 10:22:08
-  entityCount: 3690
+  time: 12/07/2026 00:56:51
+  entityCount: 3670
 maps:
 - 23
 grids:
@@ -14,22 +14,22 @@ grids:
 - 2869
 orphans: []
 nullspace:
+- 749
+- 761
+- 772
+- 801
+- 802
+- 808
+- 1052
+- 1183
+- 1184
+- 1185
+- 1206
+- 1288
+- 1648
+- 1929
 - 2174
 - 2280
-- 2281
-- 2282
-- 2283
-- 3680
-- 3681
-- 3682
-- 3683
-- 3684
-- 3685
-- 3686
-- 3687
-- 3688
-- 3689
-- 3690
 tilemap:
   0: Space
   24: FloorAstroGrass
@@ -956,22 +956,22 @@ entities:
       chunkHistory: {}
     - type: ChunkContainer
       chunkEntities:
+      - 749
+      - 761
+      - 772
+      - 801
+      - 802
+      - 808
+      - 1052
+      - 1183
+      - 1184
+      - 1185
+      - 1206
+      - 1288
+      - 1648
+      - 1929
       - 2174
       - 2280
-      - 2281
-      - 2282
-      - 2283
-      - 3680
-      - 3681
-      - 3682
-      - 3683
-      - 3684
-      - 3685
-      - 3686
-      - 3687
-      - 3688
-      - 3689
-      - 3690
   - uid: 23
     components:
     - type: MetaData
@@ -1272,17 +1272,11 @@ entities:
     - type: Transform
       parent: 1
       pos: 83.5,27.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 1539
   - uid: 1712
     components:
     - type: Transform
       parent: 1
       pos: 96.5,8.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 1680
 - proto: AlwaysPoweredWallLight
   entities:
   - uid: 55
@@ -1488,19 +1482,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 96.5,24.5
-- proto: AmmoTechFab
-  entities:
-  - uid: 1288
-    components:
-    - type: Transform
-      parent: 1
-      pos: 67.5,35.5
-    - type: TechnologyDatabase
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
 - proto: AnomalyLocator
   entities:
   - uid: 862
@@ -3196,13 +3177,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 96.5,14.5
-- proto: Autolathe
-  entities:
-  - uid: 761
-    components:
-    - type: Transform
-      parent: 1
-      pos: 53.5,25.5
 - proto: BannerCargo
   entities:
   - uid: 3468
@@ -3266,20 +3240,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 49.5,37.5
-- proto: Biofabricator
-  entities:
-  - uid: 1052
-    components:
-    - type: Transform
-      parent: 1
-      pos: 30.5,45.5
-- proto: BiomassReclaimer
-  entities:
-  - uid: 1206
-    components:
-    - type: Transform
-      parent: 1
-      pos: 58.5,34.5
 - proto: BlastDoor
   entities:
   - uid: 596
@@ -9021,13 +8981,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 96.5,20.5
-- proto: CargoMailTeleporter
-  entities:
-  - uid: 2477
-    components:
-    - type: Transform
-      parent: 1
-      pos: 73.5,56.5
 - proto: CargoPalletBuy
   entities:
   - uid: 3219
@@ -10130,7 +10083,7 @@ entities:
       pos: 53.5,44.5
 - proto: ChunkEntity
   entities:
-  - uid: 2174
+  - uid: 749
     components:
     - type: ChunkEntity
       root: 1
@@ -10328,7 +10281,7 @@ entities:
           decals:
             161: 36,39
             162: 37,39
-  - uid: 2280
+  - uid: 761
     components:
     - type: ChunkEntity
       root: 1
@@ -10354,7 +10307,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             201: 31,46
-  - uid: 2281
+  - uid: 772
     components:
     - type: ChunkEntity
       root: 1
@@ -10402,7 +10355,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             539: 63,64
-  - uid: 2282
+  - uid: 801
     components:
     - type: ChunkEntity
       root: 1
@@ -10444,7 +10397,7 @@ entities:
           decals:
             540: 64,64
             541: 65,64
-  - uid: 2283
+  - uid: 802
     components:
     - type: ChunkEntity
       root: 1
@@ -10631,7 +10584,7 @@ entities:
           decals:
             546: 64,56
             547: 65,56
-  - uid: 3680
+  - uid: 808
     components:
     - type: ChunkEntity
       root: 1
@@ -10921,7 +10874,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             146: 57,21
-  - uid: 3681
+  - uid: 1052
     components:
     - type: ChunkEntity
       root: 1
@@ -11083,7 +11036,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             545: 63,56
-  - uid: 3682
+  - uid: 1183
     components:
     - type: ChunkEntity
       root: 1
@@ -11413,7 +11366,7 @@ entities:
             210: 54,42
             211: 55,42
             261: 49,41
-  - uid: 3683
+  - uid: 1184
     components:
     - type: ChunkEntity
       root: 1
@@ -11503,7 +11456,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             323: 78,14
-  - uid: 3684
+  - uid: 1185
     components:
     - type: ChunkEntity
       root: 1
@@ -11593,7 +11546,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             336: 71,33
-  - uid: 3685
+  - uid: 1206
     components:
     - type: ChunkEntity
       root: 1
@@ -11727,7 +11680,7 @@ entities:
           decals:
             398: 45,63
             399: 46,63
-  - uid: 3686
+  - uid: 1288
     components:
     - type: ChunkEntity
       root: 1
@@ -11795,7 +11748,7 @@ entities:
           decals:
             429: 30,23
             430: 30,26
-  - uid: 3687
+  - uid: 1648
     components:
     - type: ChunkEntity
       root: 1
@@ -11914,7 +11867,7 @@ entities:
             656: 39,16
             657: 39,17
             658: 39,18
-  - uid: 3688
+  - uid: 1929
     components:
     - type: ChunkEntity
       root: 1
@@ -11936,7 +11889,7 @@ entities:
           decals:
             334: 75,16
             335: 75,17
-  - uid: 3689
+  - uid: 2174
     components:
     - type: ChunkEntity
       root: 1
@@ -11963,7 +11916,7 @@ entities:
             653: 40,15
             654: 41,15
             655: 42,15
-  - uid: 3690
+  - uid: 2280
     components:
     - type: ChunkEntity
       root: 1
@@ -11979,19 +11932,6 @@ entities:
             cleanable: True
           decals:
             368: 39.592293,65.77571
-- proto: CircuitImprinter
-  entities:
-  - uid: 2646
-    components:
-    - type: Transform
-      parent: 1
-      pos: 54.5,25.5
-    - type: TechnologyDatabase
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
 - proto: CleanerGrenade
   entities:
   - uid: 2200
@@ -12001,13 +11941,6 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: CloningPod
-  entities:
-  - uid: 1184
-    components:
-    - type: Transform
-      parent: 1
-      pos: 46.5,40.5
 - proto: ClosetChefFilled
   entities:
   - uid: 944
@@ -12140,18 +12073,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 45.5,53.5
-- proto: ComputerAnalysisConsole
+- proto: ComputerArtifactDestroyer
   entities:
   - uid: 756
     components:
     - type: Transform
       parent: 1
       pos: 58.5,28.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        844:
-        - - ArtifactAnalyzerSender
-          - ArtifactAnalyzerReceiver
   - uid: 2616
     components:
     - type: Transform
@@ -12164,7 +12092,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 46.5,53.5
-- proto: computerBodyScanner
+- proto: ComputerBodyScanner
   entities:
   - uid: 1221
     components:
@@ -12216,11 +12144,11 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         1125:
-        - - OrderSender
-          - OrderReceiver
+        - source: OrderSender
+          sink: OrderReceiver
         3263:
-        - - OrderSender
-          - OrderReceiver
+        - source: OrderSender
+          sink: OrderReceiver
   - uid: 3252
     components:
     - type: Transform
@@ -12265,27 +12193,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 68.5,56.5
-- proto: ComputerCloningConsole
-  entities:
-  - uid: 1183
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 46.5,39.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        1185:
-        - - MedicalScannerSender
-          - MedicalScannerReceiver
-        1184:
-        - - CloningPodSender
-          - CloningPodReceiver
-  - uid: 2620
-    components:
-    - type: Transform
-      parent: 1
-      pos: 47.5,59.5
 - proto: ComputerComms
   entities:
   - uid: 2613
@@ -12394,18 +12301,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 47.5,53.5
-- proto: ComputerResearchAndDevelopment
-  entities:
-  - uid: 749
-    components:
-    - type: Transform
-      parent: 1
-      pos: 51.5,28.5
-  - uid: 2845
-    components:
-    - type: Transform
-      parent: 1
-      pos: 48.5,59.5
 - proto: ComputerRoboticsControl
   entities:
   - uid: 146
@@ -12419,21 +12314,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 50.5,59.5
-- proto: ComputerSalvageExpedition
-  entities:
-  - uid: 2868
-    components:
-    - type: Transform
-      parent: 2709
-      rot: 3.141592653589793 rad
-      pos: -2.5,-1.5
-- proto: ComputerSalvageJobBoard
-  entities:
-  - uid: 1648
-    components:
-    - type: Transform
-      parent: 1
-      pos: 66.5,64.5
 - proto: ComputerShuttle
   entities:
   - uid: 2638
@@ -12499,13 +12379,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 47.5,61.5
-- proto: ComputerTechnologyDiskTerminal
-  entities:
-  - uid: 808
-    components:
-    - type: Transform
-      parent: 1
-      pos: 56.5,24.5
 - proto: ConveyorBelt
   entities:
   - uid: 1650
@@ -12764,25 +12637,6 @@ entities:
       pos: 80.5,37.5
     missingComponents:
     - Destructible
-- proto: CrateArtifactContainer
-  entities:
-  - uid: 801
-    components:
-    - type: Transform
-      parent: 1
-      pos: 58.5,25.5
-    - type: Lock
-      locked: False
-    - type: ContainerContainer
-      containers:
-        entity_storage: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        paper_label: !type:ContainerSlot
-          ent: 802
-          showEnts: False
-          occludes: True
 - proto: CrateFreezer
   entities:
   - uid: 988
@@ -13170,13 +13024,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 57.5,34.5
-- proto: CrewMonitoringServer
-  entities:
-  - uid: 1233
-    components:
-    - type: Transform
-      parent: 1
-      pos: 60.5,35.5
 - proto: CrowbarRed
   entities:
   - uid: 436
@@ -13241,19 +13088,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 42.5,20.5
-- proto: CutterMachine
-  entities:
-  - uid: 851
-    components:
-    - type: Transform
-      parent: 1
-      pos: 37.5,19.5
-    - type: TechnologyDatabase
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
 - proto: DebugGenerator
   entities:
   - uid: 2256
@@ -13321,6 +13155,13 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 61.5,40.5
+- proto: DeviceAlienScanner
+  entities:
+  - uid: 806
+    components:
+    - type: Transform
+      parent: 1
+      pos: 58.5,28.5
 - proto: DisposalBend
   entities:
   - uid: 2474
@@ -13469,13 +13310,6 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: ExosuitFabricator
-  entities:
-  - uid: 831
-    components:
-    - type: Transform
-      parent: 1
-      pos: 49.5,24.5
 - proto: ExtinguisherCabinetFilled
   entities:
   - uid: 805
@@ -13515,14 +13349,14 @@ entities:
     - type: Transform
       parent: 1
       pos: 42.5,17.5
-- proto: filingCabinet
+- proto: FilingCabinet
   entities:
   - uid: 1640
     components:
     - type: Transform
       parent: 1
       pos: 40.5,18.5
-- proto: filingCabinetDrawer
+- proto: FilingCabinetDrawer
   entities:
   - uid: 3317
     components:
@@ -14601,9 +14435,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 51.5,39.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 1270
     - type: AtmosPipeColor
       color: '#FF0000FF'
   - uid: 1269
@@ -14611,9 +14442,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 57.5,39.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 1270
     - type: AtmosPipeColor
       color: '#FF0000FF'
   - uid: 2877
@@ -14644,20 +14472,6 @@ entities:
       pos: 3.5,-2.5
     - type: PowerSupplier
       supplyRate: 12000
-- proto: GravityGenerator
-  entities:
-  - uid: 1329
-    components:
-    - type: Transform
-      parent: 1
-      pos: 77.5,23.5
-- proto: GravityGeneratorMini
-  entities:
-  - uid: 2756
-    components:
-    - type: Transform
-      parent: 2709
-      pos: 1.5,0.5
 - proto: GrenadeBaton
   entities:
   - uid: 2087
@@ -15065,7 +14879,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 33.5,45.5
-- proto: hydroponicsTray
+- proto: HydroponicsTray
   entities:
   - uid: 1031
     components:
@@ -15356,7 +15170,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 50.5,28.5
-- proto: MachineArtifactAnalyzer
+- proto: MachineArtifactDestroyer
   entities:
   - uid: 844
     components:
@@ -15384,6 +15198,96 @@ entities:
     - type: Transform
       parent: 1
       pos: 35.5,16.5
+- proto: MachineGravityGenerator
+  entities:
+  - uid: 1329
+    components:
+    - type: Transform
+      parent: 1
+      pos: 77.5,23.5
+- proto: MachineGravityGeneratorMini
+  entities:
+  - uid: 2756
+    components:
+    - type: Transform
+      parent: 2709
+      pos: 1.5,0.5
+- proto: MachineLatheCutter
+  entities:
+  - uid: 851
+    components:
+    - type: Transform
+      parent: 1
+      pos: 37.5,19.5
+    - type: TechnologyDatabase
+      unlockedTechnologies: []
+      unlockedRecipes: []
+      supportedDisciplines:
+      - Industrial
+      - Arsenal
+      - Experimental
+      - CivilianServices
+      currentTechnologyCards: []
+- proto: MachineLatheMedical
+  entities:
+  - uid: 1212
+    components:
+    - type: Transform
+      parent: 1
+      pos: 58.5,41.5
+- proto: MachineLatheRobotics
+  entities:
+  - uid: 831
+    components:
+    - type: Transform
+      parent: 1
+      pos: 49.5,24.5
+- proto: MachineLatheScience
+  entities:
+  - uid: 762
+    components:
+    - type: Transform
+      parent: 1
+      pos: 53.5,26.5
+- proto: MachineLatheSecurity
+  entities:
+  - uid: 3445
+    components:
+    - type: Transform
+      parent: 1
+      pos: 68.5,35.5
+    - type: TechnologyDatabase
+      unlockedTechnologies: []
+      unlockedRecipes: []
+      supportedDisciplines:
+      - Industrial
+      - Arsenal
+      - Experimental
+      - CivilianServices
+      currentTechnologyCards: []
+- proto: MachineLatheUniform
+  entities:
+  - uid: 1043
+    components:
+    - type: Transform
+      parent: 1
+      pos: 36.5,19.5
+    - type: TechnologyDatabase
+      unlockedTechnologies: []
+      unlockedRecipes: []
+      supportedDisciplines:
+      - Industrial
+      - Arsenal
+      - Experimental
+      - CivilianServices
+      currentTechnologyCards: []
+- proto: MachineMailbox
+  entities:
+  - uid: 2477
+    components:
+    - type: Transform
+      parent: 1
+      pos: 73.5,56.5
 - proto: MachineMaterialSilo
   entities:
   - uid: 2615
@@ -15391,6 +15295,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 54.5,26.5
+- proto: MachineServerCrewmonitor
+  entities:
+  - uid: 1233
+    components:
+    - type: Transform
+      parent: 1
+      pos: 60.5,35.5
 - proto: MagazineBoxLightRifle
   entities:
   - uid: 2071
@@ -16164,20 +16075,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 49.5,37.5
-- proto: MedicalScanner
-  entities:
-  - uid: 1185
-    components:
-    - type: Transform
-      parent: 1
-      pos: 46.5,38.5
-- proto: MedicalTechFab
-  entities:
-  - uid: 1212
-    components:
-    - type: Transform
-      parent: 1
-      pos: 58.5,41.5
 - proto: MeleeDebug100
   entities:
   - uid: 2684
@@ -16267,13 +16164,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 96.5,28.5
-- proto: NodeScanner
-  entities:
-  - uid: 806
-    components:
-    - type: Transform
-      parent: 1
-      pos: 58.5,28.5
 - proto: NuclearGrenade
   entities:
   - uid: 2180
@@ -16340,12 +16230,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 41.4792,16.654684
-  - uid: 802
-    components:
-    - type: Transform
-      parent: 801
-    - type: Physics
-      canCollide: False
 - proto: PaperBin20
   entities:
   - uid: 1372
@@ -16445,7 +16329,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 50.5,22.5
-- proto: PlushieArachind
+- proto: PlushieArachnid
   entities:
   - uid: 3153
     components:
@@ -17366,13 +17250,6 @@ entities:
     - type: Transform
       parent: 2709
       pos: 0.5,4.5
-- proto: Protolathe
-  entities:
-  - uid: 762
-    components:
-    - type: Transform
-      parent: 1
-      pos: 53.5,26.5
 - proto: Rack
   entities:
   - uid: 422
@@ -18054,28 +17931,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 38.5,59.5
-- proto: ResearchAndDevelopmentServer
-  entities:
-  - uid: 772
-    components:
-    - type: Transform
-      parent: 1
-      pos: 51.5,20.5
-- proto: ResearchDiskDebug
-  entities:
-  - uid: 1929
-    components:
-    - type: Transform
-      parent: 1
-      pos: 50.542976,20.508951
-- proto: SalvageMagnet
-  entities:
-  - uid: 2678
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 0.5,18.5
 - proto: ScalpelLaser
   entities:
   - uid: 1267
@@ -18090,19 +17945,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 36.44469,14.437829
-- proto: SecurityTechFab
-  entities:
-  - uid: 3445
-    components:
-    - type: Transform
-      parent: 1
-      pos: 68.5,35.5
-    - type: TechnologyDatabase
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
 - proto: SeedExtractor
   entities:
   - uid: 1037
@@ -18151,19 +17993,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 72,19.502
-- proto: Sheetifier
-  entities:
-  - uid: 2751
-    components:
-    - type: Transform
-      parent: 1
-      pos: 50.5,67.5
-    - type: TechnologyDatabase
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
 - proto: SheetPaper
   entities:
   - uid: 2852
@@ -18489,38 +18318,38 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         585:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         586:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         587:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         588:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         589:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         590:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         591:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         592:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         593:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         584:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         608:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 740
     components:
     - type: MetaData
@@ -18531,38 +18360,38 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         598:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         599:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         607:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         606:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         605:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         604:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         603:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         602:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         601:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         600:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         609:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 753
     components:
     - type: MetaData
@@ -18574,14 +18403,14 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         596:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         852:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         853:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 1593
     components:
     - type: MetaData
@@ -18593,8 +18422,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         1597:
-        - - Pressed
-          - Trigger
+        - source: Pressed
+          sink: Trigger
   - uid: 1594
     components:
     - type: MetaData
@@ -18606,8 +18435,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         1579:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 2794
     components:
     - type: MetaData
@@ -18619,25 +18448,25 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2783:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - Trigger
+        - source: Pressed
+          sink: Toggle
+        - source: Pressed
+          sink: Trigger
         2782:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - Trigger
+        - source: Pressed
+          sink: Toggle
+        - source: Pressed
+          sink: Trigger
         2781:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - Trigger
+        - source: Pressed
+          sink: Toggle
+        - source: Pressed
+          sink: Trigger
         2784:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - Trigger
+        - source: Pressed
+          sink: Toggle
+        - source: Pressed
+          sink: Trigger
   - uid: 2795
     components:
     - type: MetaData
@@ -18649,8 +18478,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2779:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 2796
     components:
     - type: Transform
@@ -18659,10 +18488,10 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2781:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - Trigger
+        - source: Pressed
+          sink: Toggle
+        - source: Pressed
+          sink: Trigger
   - uid: 2797
     components:
     - type: Transform
@@ -18671,10 +18500,10 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2784:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - Trigger
+        - source: Pressed
+          sink: Toggle
+        - source: Pressed
+          sink: Trigger
   - uid: 2798
     components:
     - type: Transform
@@ -18683,10 +18512,10 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2783:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - Trigger
+        - source: Pressed
+          sink: Toggle
+        - source: Pressed
+          sink: Trigger
   - uid: 2799
     components:
     - type: Transform
@@ -18695,10 +18524,10 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2782:
-        - - Pressed
-          - Toggle
-        - - Pressed
-          - Trigger
+        - source: Pressed
+          sink: Toggle
+        - source: Pressed
+          sink: Trigger
 - proto: SignalButtonDirectional
   entities:
   - uid: 2642
@@ -18712,8 +18541,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2641:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
 - proto: SignalTrigger
   entities:
   - uid: 2863
@@ -20039,7 +19868,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 56.579758,38.263474
-- proto: trayScanner
+- proto: TRayScanner
   entities:
   - uid: 442
     components:
@@ -20086,19 +19915,19 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2540:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         2561:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
   - uid: 3312
     components:
     - type: Transform
@@ -20107,89 +19936,89 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         3624:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3633:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3635:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3634:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         1650:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         2536:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3621:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         2535:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3483:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3467:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3632:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         1651:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
   - uid: 3636
     components:
     - type: Transform
@@ -20198,89 +20027,89 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         3313:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3623:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3471:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         1652:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3627:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         1654:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3465:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3626:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         2539:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3625:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         1653:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3466:
-        - - Left
-          - Reverse
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Reverse
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
   - uid: 3679
     components:
     - type: Transform
@@ -20289,116 +20118,103 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         3675:
-        - - Right
-          - Forward
-        - - Middle
-          - Off
-        - - Left
-          - Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
+        - source: Left
+          sink: Forward
         3664:
-        - - Middle
-          - Off
-        - - Right
-          - Forward
-        - - Left
-          - Forward
+        - source: Middle
+          sink: Off
+        - source: Right
+          sink: Forward
+        - source: Left
+          sink: Forward
         3665:
-        - - Left
-          - Forward
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3666:
-        - - Left
-          - Forward
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3667:
-        - - Left
-          - Forward
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3668:
-        - - Left
-          - Forward
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3669:
-        - - Left
-          - Forward
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3670:
-        - - Left
-          - Forward
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3671:
-        - - Left
-          - Forward
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3672:
-        - - Left
-          - Forward
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3673:
-        - - Left
-          - Forward
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3674:
-        - - Left
-          - Forward
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3677:
-        - - Left
-          - Forward
-        - - Right
-          - Forward
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
         3676:
-        - - Left
-          - Forward
-        - - Right
-          - Forward
-        - - Middle
-          - Off
-- proto: UniformPrinter
-  entities:
-  - uid: 1043
-    components:
-    - type: Transform
-      parent: 1
-      pos: 36.5,19.5
-    - type: TechnologyDatabase
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Forward
+        - source: Middle
+          sink: Off
 - proto: UraniumReinforcedWindowDirectional
   entities:
   - uid: 748

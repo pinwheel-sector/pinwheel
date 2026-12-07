@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/22/2026 15:13:55
-  entityCount: 104
+  time: 12/07/2026 00:56:38
+  entityCount: 99
 maps: []
 grids:
 - 1
@@ -707,27 +707,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -0.5,3.5
-- proto: RandomServiceCorpseSpawner
-  entities:
-  - uid: 42
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,8.5
-- proto: SalvageHumanCorpseSpawner
-  entities:
-  - uid: 43
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,9.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 79
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,0.5
 - proto: Shovel
   entities:
   - uid: 50
@@ -735,18 +714,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 0.74745417,8.873986
-- proto: SpaceTickSpawner
-  entities:
-  - uid: 64
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,3.5
-  - uid: 65
-    components:
-    - type: Transform
-      parent: 1
-      pos: 5.5,4.5
 - proto: SpawnMobCarp
   entities:
   - uid: 76

@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 13:33:08
+  time: 12/07/2026 00:56:46
   entityCount: 258
 maps: []
 grids:
@@ -65,8 +65,6 @@ entities:
       dampingModifier: 0.25
     - type: DeviceNetwork
       transmitFrequencyId: ArrivalsShuttleTimer
-      deviceLists: []
-      configurators: []
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
@@ -1100,7 +1098,7 @@ entities:
     missingComponents:
     - Destructible
     - Construction
-- proto: ClothingBackpack
+- proto: ClothingBackpackGeneric
   entities:
   - uid: 266
     components:
@@ -1586,18 +1584,6 @@ entities:
     - type: Transform
       parent: 292
       pos: 1.5,7.5
-- proto: GravityGeneratorMini
-  entities:
-  - uid: 291
-    components:
-    - type: Transform
-      parent: 292
-      pos: -2.5,-5.5
-    - type: Godmode
-    missingComponents:
-    - Destructible
-    - Anchorable
-    - Construction
 - proto: Grille
   entities:
   - uid: 44
@@ -1855,6 +1841,17 @@ entities:
     missingComponents:
     - Construction
     - Destructible
+- proto: MachineGravityGeneratorMini
+  entities:
+  - uid: 291
+    components:
+    - type: Transform
+      parent: 292
+      pos: -2.5,-5.5
+    - type: Godmode
+    missingComponents:
+    - Anchorable
+    - Construction
 - proto: MaintenanceFluffSpawner
   entities:
   - uid: 284

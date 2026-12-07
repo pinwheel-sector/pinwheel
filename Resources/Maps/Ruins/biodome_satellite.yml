@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 12:27:52
-  entityCount: 600
+  time: 12/07/2026 00:56:42
+  entityCount: 598
 maps: []
 grids:
 - 2
@@ -258,8 +258,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         226:
-        - - DoorStatus
-          - DoorBolt
+        - source: DoorStatus
+          sink: DoorBolt
 - proto: AirlockHatch
   entities:
   - uid: 226
@@ -271,8 +271,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         124:
-        - - DoorStatus
-          - DoorBolt
+        - source: DoorStatus
+          sink: DoorBolt
   - uid: 321
     components:
     - type: Transform
@@ -3280,13 +3280,6 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 18.5,3.5
-- proto: RandomServiceCorpseSpawner
-  entities:
-  - uid: 520
-    components:
-    - type: Transform
-      parent: 2
-      pos: 2.5,0.5
 - proto: RandomVendingDrinks
   entities:
   - uid: 120
@@ -3461,13 +3454,6 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 4.5,-1.5
-- proto: SalvageLootSpawner
-  entities:
-  - uid: 41
-    components:
-    - type: Transform
-      parent: 2
-      pos: 20.5,-0.5
 - proto: Screen
   entities:
   - uid: 68

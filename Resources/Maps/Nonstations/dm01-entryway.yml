@@ -1,24 +1,24 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 288.0.1
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/12/2026 22:00:17
-  entityCount: 1080
+  time: 12/07/2026 00:56:40
+  entityCount: 1077
 maps:
 - 1
 grids:
 - 2
 orphans: []
 nullspace:
+- 872
+- 873
+- 957
 - 1074
 - 1075
 - 1076
 - 1077
-- 1078
-- 1079
-- 1080
 tilemap:
   0: Space
   15: FloorAsteroidSand
@@ -289,13 +289,13 @@ entities:
     - type: GridSplitNode
     - type: ChunkContainer
       chunkEntities:
+      - 872
+      - 873
+      - 957
       - 1074
       - 1075
       - 1076
       - 1077
-      - 1078
-      - 1079
-      - 1080
     - type: TileHistory
       chunkHistory: {}
     - type: ImplicitRoof
@@ -356,13 +356,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 17.5,51.5
-- proto: AlertEssenceSpriteView
-  entities:
-  - uid: 957
-    components:
-    - type: Transform
-      parent: 1
-      pos: 14.935286,13.400251
 - proto: AlwaysPoweredWallLight
   entities:
   - uid: 1032
@@ -606,13 +599,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 25.5,43.5
-- proto: AutolatheHyperConvection
-  entities:
-  - uid: 872
-    components:
-    - type: Transform
-      parent: 2
-      pos: 34.5,48.5
 - proto: BannerBlue
   entities:
   - uid: 14
@@ -1749,7 +1735,7 @@ entities:
       pos: 21.5,30.5
 - proto: ChunkEntity
   entities:
-  - uid: 1074
+  - uid: 872
     components:
     - type: ChunkEntity
       root: 2
@@ -1849,7 +1835,7 @@ entities:
             cleanable: True
           decals:
             73: 17.890806,29.343287
-  - uid: 1075
+  - uid: 873
     components:
     - type: ChunkEntity
       root: 2
@@ -1899,7 +1885,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             15: 1.2504587,29.88207
-  - uid: 1076
+  - uid: 957
     components:
     - type: ChunkEntity
       root: 2
@@ -1979,7 +1965,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             34: 28,36
-  - uid: 1077
+  - uid: 1074
     components:
     - type: ChunkEntity
       root: 2
@@ -2010,7 +1996,7 @@ entities:
           decals:
             30: 22,60
             31: 22,59
-  - uid: 1078
+  - uid: 1075
     components:
     - type: ChunkEntity
       root: 2
@@ -2042,7 +2028,7 @@ entities:
           decals:
             109: 33,46
             110: 34,46
-  - uid: 1079
+  - uid: 1076
     components:
     - type: ChunkEntity
       root: 2
@@ -2082,7 +2068,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             83: 15.663422,43.892918
-  - uid: 1080
+  - uid: 1077
     components:
     - type: ChunkEntity
       root: 2
@@ -3562,7 +3548,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 28.5,37.5
-- proto: hydroponicsSoil
+- proto: HydroponicsSoil
   entities:
   - uid: 877
     components:
@@ -3570,24 +3556,28 @@ entities:
       parent: 2
       pos: 7.5,27.5
     - type: PlantHolder
+      mutationLevels: {}
   - uid: 886
     components:
     - type: Transform
       parent: 2
       pos: 9.5,27.5
     - type: PlantHolder
+      mutationLevels: {}
   - uid: 887
     components:
     - type: Transform
       parent: 2
       pos: 9.5,25.5
     - type: PlantHolder
+      mutationLevels: {}
   - uid: 888
     components:
     - type: Transform
       parent: 2
       pos: 7.5,25.5
     - type: PlantHolder
+      mutationLevels: {}
 - proto: LockerBotanist
   entities:
   - uid: 891
@@ -3735,13 +3725,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 27.5,45.5
-- proto: ProtolatheHyperConvection
-  entities:
-  - uid: 873
-    components:
-    - type: Transform
-      parent: 2
-      pos: 34.5,45.5
 - proto: RadiationCollectorNoTank
   entities:
   - uid: 403
@@ -6342,7 +6325,7 @@ entities:
       pos: 26.950459,19.561592
     - type: Physics
       canCollide: False
-- proto: WindoorSecure
+- proto: Windoor
   entities:
   - uid: 854
     components:
@@ -6366,7 +6349,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 29.5,48.5
-- proto: WindoorSecureCommandLocked
+- proto: WindoorCommandLocked
   entities:
   - uid: 870
     components:

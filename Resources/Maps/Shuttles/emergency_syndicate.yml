@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/22/2026 21:38:24
+  time: 12/07/2026 00:56:47
   entityCount: 661
 maps: []
 grids:
@@ -155,8 +155,6 @@ entities:
     - type: DeviceNetwork
       transmitFrequencyId: ShuttleTimer
       deviceNetId: Wireless
-      deviceLists: []
-      configurators: []
     - type: NavMap
     - type: ExplosionAirtightGrid
     - type: TileHistory
@@ -2713,13 +2711,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.5,-21.5
-- proto: GravityGeneratorMini
-  entities:
-  - uid: 638
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,-19.5
 - proto: Grille
   entities:
   - uid: 102
@@ -2920,6 +2911,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.5,-12.5
+- proto: MachineGravityGeneratorMini
+  entities:
+  - uid: 638
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,-19.5
 - proto: MedicalBed
   entities:
   - uid: 134

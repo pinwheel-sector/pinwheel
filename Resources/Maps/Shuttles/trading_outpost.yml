@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 11:49:37
+  time: 12/07/2026 00:56:47
   entityCount: 1108
 maps: []
 grids:
@@ -3465,7 +3465,7 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 5.5,-9.5
-- proto: filingCabinetDrawerRandom
+- proto: FilingCabinetDrawerRandom
   entities:
   - uid: 306
     components:
@@ -3510,36 +3510,24 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 0.5,-3.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 586
   - uid: 582
     components:
     - type: Transform
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 0.5,-5.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 586
   - uid: 583
     components:
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 10.5,-3.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 585
   - uid: 584
     components:
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 10.5,-5.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 585
 - proto: FirelockGlass
   entities:
   - uid: 555
@@ -3548,40 +3536,24 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 5.5,2.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 586
-      - 585
   - uid: 558
     components:
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 5.5,1.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 586
-      - 585
   - uid: 562
     components:
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 5.5,-10.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 586
-      - 585
   - uid: 569
     components:
     - type: Transform
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 5.5,-11.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 586
-      - 585
 - proto: GasMinerNitrogen
   entities:
   - uid: 100
@@ -4634,10 +4606,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 0.5,-8.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 803
-      - 424
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 402
@@ -4646,10 +4614,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 10.5,-0.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 803
-      - 424
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 515
@@ -4658,9 +4622,6 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 4.5,-16.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 1026
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 760
@@ -4677,9 +4638,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 9.5,5.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 805
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 1086
@@ -4688,9 +4646,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 9.5,-24.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 1075
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 1087
@@ -4699,9 +4654,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 9.5,-26.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 1076
     - type: AtmosPipeColor
       color: '#0055CCFF'
 - proto: GasVentScrubber
@@ -4712,9 +4664,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 1.5,-14.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 1026
     - type: AtmosPipeColor
       color: '#990000FF'
   - uid: 410
@@ -4723,10 +4672,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 10.5,-8.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 803
-      - 424
     - type: AtmosPipeColor
       color: '#990000FF'
   - uid: 411
@@ -4735,10 +4680,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 0.5,-0.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 803
-      - 424
     - type: AtmosPipeColor
       color: '#990000FF'
   - uid: 1036
@@ -4747,9 +4688,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 1.5,5.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 805
     - type: AtmosPipeColor
       color: '#990000FF'
   - uid: 1049
@@ -4766,9 +4704,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 5.5,-21.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 1075
     - type: AtmosPipeColor
       color: '#990000FF'
   - uid: 1089
@@ -4777,9 +4712,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 5.5,-29.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 1076
     - type: AtmosPipeColor
       color: '#990000FF'
 - proto: GeneratorBasic15kW
@@ -4794,13 +4726,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 5.5,-23.5
-- proto: GravityGeneratorMini
-  entities:
-  - uid: 725
-    components:
-    - type: Transform
-      parent: 2
-      pos: 9.5,-21.5
 - proto: Grille
   entities:
   - uid: 14
@@ -5468,6 +5393,13 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 2.3383005,-29.524548
+- proto: MachineGravityGeneratorMini
+  entities:
+  - uid: 725
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,-21.5
 - proto: NitrogenCanister
   entities:
   - uid: 775
@@ -5580,7 +5512,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 3.5,-20.5
-- proto: PlushieArachind
+- proto: PlushieArachnid
   entities:
   - uid: 763
     components:
@@ -6119,8 +6051,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         290:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 549
     components:
     - type: Transform
@@ -6130,8 +6062,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         288:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 550
     components:
     - type: Transform
@@ -6141,8 +6073,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         279:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 551
     components:
     - type: Transform
@@ -6152,8 +6084,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         289:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
 - proto: SignAtmos
   entities:
   - uid: 28
@@ -6302,33 +6234,33 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         233:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         206:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         202:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         184:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
   - uid: 263
     components:
     - type: Transform
@@ -6337,33 +6269,33 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         143:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         148:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         146:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         140:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
   - uid: 268
     components:
     - type: Transform
@@ -6372,33 +6304,33 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         141:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         147:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         234:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         151:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
   - uid: 269
     components:
     - type: Transform
@@ -6407,33 +6339,33 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         214:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         213:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         264:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         238:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
 - proto: WallPlastitaniumIndestructible
   entities:
   - uid: 33

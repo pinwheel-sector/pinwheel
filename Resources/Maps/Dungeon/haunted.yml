@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 14:06:49
-  entityCount: 504
+  time: 12/07/2026 00:56:50
+  entityCount: 498
 maps:
 - 1653
 grids:
@@ -731,7 +731,7 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: ClothingBackpackDuffelCargo
+- proto: ClothingBackpackCargo
   entities:
   - uid: 288
     components:
@@ -1993,7 +1993,7 @@ entities:
     - type: Transform
       parent: 1653
       pos: 10.026349,24.557583
-- proto: hydroponicsSoil
+- proto: HydroponicsSoil
   entities:
   - uid: 1
     components:
@@ -2198,18 +2198,6 @@ entities:
     - type: Transform
       parent: 1653
       pos: 29.5,8.5
-- proto: OreProcessor
-  entities:
-  - uid: 269
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 24.5,10.5
-  - uid: 320
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 3.5,46.5
 - proto: OrganHumanAppendix
   entities:
   - uid: 148
@@ -2453,20 +2441,6 @@ entities:
     - type: Transform
       parent: 1653
       pos: 43.5,14.5
-- proto: RandomCargoCorpseSpawner
-  entities:
-  - uid: 274
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 11.5,46.5
-- proto: RandomServiceCorpseSpawner
-  entities:
-  - uid: 400
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 19.5,45.5
 - proto: ReinforcedWindow
   entities:
   - uid: 155
@@ -2484,18 +2458,6 @@ entities:
     - type: Transform
       parent: 1653
       pos: 11.5,47.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 481
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 27.5,8.5
-  - uid: 491
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 30.5,8.5
 - proto: ShadowTree
   entities:
   - uid: 68

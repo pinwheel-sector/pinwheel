@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/22/2026 15:11:52
-  entityCount: 95
+  time: 12/07/2026 00:56:38
+  entityCount: 94
 maps: []
 grids:
 - 1
@@ -562,13 +562,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.5,-0.5
-- proto: SpawnMobBearSalvage
-  entities:
-  - uid: 82
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,-1.5
 - proto: Stool
   entities:
   - uid: 84

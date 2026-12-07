@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/22/2026 14:55:29
-  entityCount: 155
+  time: 12/07/2026 00:56:38
+  entityCount: 147
 maps: []
 grids:
 - 52
@@ -723,45 +723,6 @@ entities:
     - type: Transform
       parent: 52
       pos: -3.5,0.5
-- proto: SalvageHumanCorpseSpawner
-  entities:
-  - uid: 137
-    components:
-    - type: Transform
-      parent: 52
-      pos: 4.5,0.5
-- proto: SalvageMobSpawner75
-  entities:
-  - uid: 138
-    components:
-    - type: Transform
-      parent: 52
-      pos: 4.5,-1.5
-  - uid: 139
-    components:
-    - type: Transform
-      parent: 52
-      pos: 4.5,-2.5
-  - uid: 140
-    components:
-    - type: Transform
-      parent: 52
-      pos: 4.5,-3.5
-  - uid: 141
-    components:
-    - type: Transform
-      parent: 52
-      pos: -2.5,-1.5
-  - uid: 142
-    components:
-    - type: Transform
-      parent: 52
-      pos: -2.5,-2.5
-  - uid: 143
-    components:
-    - type: Transform
-      parent: 52
-      pos: -2.5,-3.5
 - proto: SeashellInstrument
   entities:
   - uid: 20
@@ -798,13 +759,6 @@ entities:
     - type: Transform
       parent: 52
       pos: 0.671875,-2.4375
-- proto: SpawnMobCobraSalvage
-  entities:
-  - uid: 149
-    components:
-    - type: Transform
-      parent: 52
-      pos: 0.5,2.5
 - proto: Stool
   entities:
   - uid: 9

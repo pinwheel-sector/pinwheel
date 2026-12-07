@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 14:12:36
-  entityCount: 1816
+  time: 12/07/2026 00:56:51
+  entityCount: 1808
 maps:
 - 588
 grids:
@@ -8639,7 +8639,7 @@ entities:
       parent: 588
       rot: 1.5707963267948966 rad
       pos: 21.5,46.5
-- proto: computerBodyScanner
+- proto: ComputerBodyScanner
   entities:
   - uid: 1394
     components:
@@ -8773,13 +8773,6 @@ entities:
     - type: Transform
       parent: 588
       pos: 20.294882,15.426926
-- proto: DiseaseDiagnoser
-  entities:
-  - uid: 1424
-    components:
-    - type: Transform
-      parent: 588
-      pos: 14.5,44.5
 - proto: DisposalUnit
   entities:
   - uid: 550
@@ -9251,7 +9244,7 @@ entities:
       parent: 588
       rot: -1.5707963267948966 rad
       pos: 28.5,39.5
-- proto: filingCabinetRandom
+- proto: FilingCabinetRandom
   entities:
   - uid: 320
     components:
@@ -9263,7 +9256,7 @@ entities:
     - type: Transform
       parent: 588
       pos: 20.5,0.5
-- proto: filingCabinetTallRandom
+- proto: FilingCabinetTallRandom
   entities:
   - uid: 1396
     components:
@@ -10060,7 +10053,7 @@ entities:
       parent: 588
       rot: 1.5707963267948966 rad
       pos: 33.42777,20.58681
-- proto: hydroponicsTray
+- proto: HydroponicsTray
   entities:
   - uid: 796
     components:
@@ -11957,14 +11950,14 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         1238:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         1239:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         1237:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 1104
     components:
     - type: Transform
@@ -11999,43 +11992,6 @@ entities:
     - type: Transform
       parent: 588
       pos: 1.5481212,16.543125
-- proto: SalvageCanisterSpawner
-  entities:
-  - uid: 998
-    components:
-    - type: Transform
-      parent: 588
-      pos: 22.5,30.5
-  - uid: 1009
-    components:
-    - type: Transform
-      parent: 588
-      pos: 19.5,30.5
-  - uid: 1025
-    components:
-    - type: Transform
-      parent: 588
-      pos: 21.5,30.5
-  - uid: 1190
-    components:
-    - type: Transform
-      parent: 588
-      pos: 9.5,36.5
-  - uid: 1210
-    components:
-    - type: Transform
-      parent: 588
-      pos: 9.5,48.5
-  - uid: 1413
-    components:
-    - type: Transform
-      parent: 588
-      pos: 13.5,48.5
-  - uid: 1470
-    components:
-    - type: Transform
-      parent: 588
-      pos: 12.5,48.5
 - proto: SawAdvanced
   entities:
   - uid: 1468

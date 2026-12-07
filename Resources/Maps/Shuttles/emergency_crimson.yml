@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 06:40:30
+  time: 12/07/2026 00:56:45
   entityCount: 497
 maps: []
 grids:
@@ -68,8 +68,6 @@ entities:
     - type: DeviceNetwork
       transmitFrequencyId: ShuttleTimer
       deviceNetId: Wireless
-      deviceLists: []
-      configurators: []
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
@@ -356,17 +354,11 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,2.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 2
   - uid: 25
     components:
     - type: Transform
       parent: 1
       pos: -6.5,2.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 5
   - uid: 26
     components:
     - type: Transform
@@ -377,17 +369,11 @@ entities:
     - type: Transform
       parent: 1
       pos: -4.5,11.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 6
   - uid: 28
     components:
     - type: Transform
       parent: 1
       pos: 1.5,2.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 3
 - proto: APCHyperCapacity
   entities:
   - uid: 29
@@ -1950,72 +1936,48 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -3.5,-0.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 2
   - uid: 217
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -1.5,-0.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 2
   - uid: 218
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -5.5,-0.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 5
   - uid: 219
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 0.5,-0.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 3
   - uid: 220
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 0.5,5.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 3
   - uid: 221
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -3.5,5.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 2
   - uid: 222
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -5.5,5.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 5
   - uid: 223
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -1.5,5.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 2
 - proto: GasPassiveVent
   entities:
   - uid: 7
@@ -2642,10 +2604,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 1.5,1.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 3
-      - 2
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 302
@@ -2654,10 +2612,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -2.5,8.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 2
-      - 300
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 303
@@ -2665,9 +2619,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,1.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 2
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 304
@@ -2676,10 +2627,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -6.5,1.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 5
-      - 2
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 305
@@ -2695,9 +2642,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -3.5,11.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 6
     - type: AtmosPipeColor
       color: '#0055CCFF'
 - proto: GasVentScrubber
@@ -2713,9 +2657,6 @@ entities:
       edge: 0
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
-    - type: DeviceNetwork
-      deviceLists:
-      - 2
     - type: AtmosPipeColor
       color: '#990000FF'
   - uid: 308
@@ -2723,10 +2664,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,7.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 2
-      - 300
     - type: Construction
       step: 1
       edge: 0
@@ -2740,10 +2677,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -6.5,3.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 5
-      - 2
     - type: Construction
       step: 1
       edge: 0
@@ -2770,10 +2703,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 1.5,3.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 3
-      - 2
     - type: Construction
       step: 1
       edge: 0
@@ -2786,9 +2715,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -5.5,11.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 6
     - type: Construction
       step: 1
       edge: 0
@@ -2820,13 +2746,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -4.5,-2.5
-- proto: GravityGeneratorMini
-  entities:
-  - uid: 317
-    components:
-    - type: Transform
-      parent: 1
-      pos: -3.5,-4.5
 - proto: Grille
   entities:
   - uid: 318
@@ -3006,6 +2925,13 @@ entities:
     - type: Transform
       parent: 1
       pos: -0.5,11.5
+- proto: MachineGravityGeneratorMini
+  entities:
+  - uid: 317
+    components:
+    - type: Transform
+      parent: 1
+      pos: -3.5,-4.5
 - proto: MedicalBed
   entities:
   - uid: 351

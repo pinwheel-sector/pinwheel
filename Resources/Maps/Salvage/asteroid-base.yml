@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 09/07/2026 17:40:39
-  entityCount: 366
+  time: 12/07/2026 00:56:39
+  entityCount: 362
 maps: []
 grids:
 - 407
@@ -240,14 +240,8 @@ entities:
     - type: Transform
       parent: 407
       pos: -9.5,-6.5
-    - type: Door
-      state: Closed
     - type: Weldable
       isWelded: True
-    - type: Physics
-      canCollide: False
-    - type: Airtight
-      airBlocked: False
 - proto: AirlockScienceGlassLocked
   entities:
   - uid: 381
@@ -1760,13 +1754,6 @@ entities:
     - type: Transform
       parent: 407
       pos: -5.3684726,-6.19252
-- proto: GravityGeneratorMini
-  entities:
-  - uid: 191
-    components:
-    - type: Transform
-      parent: 407
-      pos: 5.5,3.5
 - proto: Grille
   entities:
   - uid: 20
@@ -1866,6 +1853,13 @@ entities:
     - type: Transform
       parent: 407
       pos: -6.5,-10.5
+- proto: MachineGravityGeneratorMini
+  entities:
+  - uid: 191
+    components:
+    - type: Transform
+      parent: 407
+      pos: 5.5,3.5
 - proto: Pickaxe
   entities:
   - uid: 355
@@ -2038,28 +2032,6 @@ entities:
     - type: Transform
       parent: 407
       pos: -3.5,-8.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 198
-    components:
-    - type: Transform
-      parent: 407
-      pos: 4.5,3.5
-  - uid: 203
-    components:
-    - type: Transform
-      parent: 407
-      pos: 7.5,-10.5
-  - uid: 336
-    components:
-    - type: Transform
-      parent: 407
-      pos: 7.5,-4.5
-  - uid: 338
-    components:
-    - type: Transform
-      parent: 407
-      pos: 8.5,-4.5
 - proto: SheetPlasma1
   entities:
   - uid: 384

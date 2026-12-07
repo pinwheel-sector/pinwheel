@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/22/2026 14:56:34
-  entityCount: 141
+  time: 12/07/2026 00:56:38
+  entityCount: 132
 maps: []
 grids:
 - 130
@@ -492,52 +492,6 @@ entities:
       pos: 1.4799528,-6.355282
     - type: Physics
       canCollide: False
-- proto: SalvageCanisterSpawner
-  entities:
-  - uid: 140
-    components:
-    - type: Transform
-      parent: 130
-      pos: -3.5,-4.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 37
-    components:
-    - type: Transform
-      parent: 130
-      pos: 3.5,0.5
-  - uid: 134
-    components:
-    - type: Transform
-      parent: 130
-      pos: -1.5,-4.5
-  - uid: 135
-    components:
-    - type: Transform
-      parent: 130
-      pos: -1.5,-5.5
-  - uid: 136
-    components:
-    - type: Transform
-      parent: 130
-      pos: -1.5,-6.5
-- proto: SalvageMobSpawner
-  entities:
-  - uid: 141
-    components:
-    - type: Transform
-      parent: 130
-      pos: -2.5,-5.5
-  - uid: 142
-    components:
-    - type: Transform
-      parent: 130
-      pos: 1.5,-6.5
-  - uid: 143
-    components:
-    - type: Transform
-      parent: 130
-      pos: 0.5,6.5
 - proto: ShardGlassReinforced
   entities:
   - uid: 42
@@ -621,13 +575,6 @@ entities:
     - type: Transform
       parent: 130
       pos: 4.5,0.5
-- proto: SpawnMobKangarooSalvage
-  entities:
-  - uid: 36
-    components:
-    - type: Transform
-      parent: 130
-      pos: -0.5,0.5
 - proto: StasisBed
   entities:
   - uid: 90

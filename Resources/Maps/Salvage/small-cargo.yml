@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/22/2026 15:13:24
-  entityCount: 97
+  time: 12/07/2026 00:56:38
+  entityCount: 84
 maps: []
 grids:
 - 1
@@ -358,7 +358,7 @@ entities:
             3: 1,0
             4: 1,1
             5: 2,1
-- proto: ClothingBackpackSatchelSalvage
+- proto: ClothingBackpackCargoSatchel
   entities:
   - uid: 30
     components:
@@ -425,14 +425,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 3.5,2.5
-- proto: RandomCargoCorpseSpawner
-  entities:
-  - uid: 22
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 2.5,2.5
 - proto: ReinforcedGirder
   entities:
   - uid: 53
@@ -477,69 +469,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.5,3.5
-- proto: SalvageCanisterSpawner
-  entities:
-  - uid: 21
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-0.5
-  - uid: 60
-    components:
-    - type: Transform
-      parent: 1
-      pos: 4.5,-4.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 23
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,0.5
-  - uid: 24
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,1.5
-  - uid: 57
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,-4.5
-  - uid: 58
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,-4.5
-  - uid: 59
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-5.5
-- proto: SalvageMobSpawner
-  entities:
-  - uid: 26
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,2.5
-  - uid: 27
-    components:
-    - type: Transform
-      parent: 1
-      pos: 6.5,1.5
-- proto: SalvageMobSpawner75
-  entities:
-  - uid: 25
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,0.5
-  - uid: 28
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,-2.5
 - proto: SheetPlasteel
   entities:
   - uid: 63
@@ -558,17 +487,17 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         35:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         40:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         42:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         41:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
 - proto: SignCargoDock
   entities:
   - uid: 32
@@ -591,13 +520,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.0003514,4.4618874
-- proto: SpaceTickSpawner
-  entities:
-  - uid: 29
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,0.5
 - proto: Thruster
   entities:
   - uid: 64
