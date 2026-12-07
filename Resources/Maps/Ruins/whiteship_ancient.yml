@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 12:46:55
-  entityCount: 303
+  time: 12/07/2026 00:56:43
+  entityCount: 302
 maps: []
 grids:
 - 2
@@ -535,13 +535,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 1.5,8.5
-- proto: SalvageLootSpawner
-  entities:
-  - uid: 297
-    components:
-    - type: Transform
-      parent: 2
-      pos: 5.5,-4.5
 - proto: Scalpel
   entities:
   - uid: 281

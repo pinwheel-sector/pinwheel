@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 12:41:41
-  entityCount: 715
+  time: 12/07/2026 00:56:43
+  entityCount: 712
 maps: []
 grids:
 - 1
@@ -1943,27 +1943,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 10.5,16.5
-- proto: ResearchAndDevelopmentServerMachineCircuitboard
-  entities:
-  - uid: 600
-    components:
-    - type: Transform
-      parent: 1
-      pos: 23.5,19.5
-- proto: SalvageCanisterSpawner
-  entities:
-  - uid: 626
-    components:
-    - type: Transform
-      parent: 1
-      pos: 4.5,28.5
-- proto: SalvageLootSpawner
-  entities:
-  - uid: 516
-    components:
-    - type: Transform
-      parent: 1
-      pos: 14.5,25.5
 - proto: SawElectric
   entities:
   - uid: 659

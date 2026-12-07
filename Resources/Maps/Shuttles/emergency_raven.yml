@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 08:58:30
-  entityCount: 2517
+  time: 12/07/2026 00:56:45
+  entityCount: 2510
 maps: []
 grids:
 - 1
@@ -93,8 +93,6 @@ entities:
     - type: DeviceNetwork
       transmitFrequencyId: ShuttleTimer
       deviceNetId: Wireless
-      deviceLists: []
-      configurators: []
     - type: RadiationGridResistance
     - type: GridAtmosphere
       version: 2
@@ -808,13 +806,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 13.5,8.5
-- proto: BiomassReclaimer
-  entities:
-  - uid: 2046
-    components:
-    - type: Transform
-      parent: 1
-      pos: 8.5,-12.5
 - proto: BlastDoorOpen
   entities:
   - uid: 2231
@@ -6749,13 +6740,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 10.461525,20.66554
-- proto: CloningPod
-  entities:
-  - uid: 1907
-    components:
-    - type: Transform
-      parent: 1
-      pos: 5.5,-4.5
 - proto: ClosetEmergencyFilledRandom
   entities:
   - uid: 1849
@@ -6990,13 +6974,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 16.5,-26.5
-- proto: ComputerCloningConsole
-  entities:
-  - uid: 1908
-    components:
-    - type: Transform
-      parent: 1
-      pos: 6.5,-4.5
 - proto: ComputerComms
   entities:
   - uid: 2194
@@ -7059,13 +7036,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 12.5,24.5
-- proto: ComputerResearchAndDevelopment
-  entities:
-  - uid: 2191
-    components:
-    - type: Transform
-      parent: 1
-      pos: 17.5,26.5
 - proto: ComputerStationRecords
   entities:
   - uid: 2203
@@ -7080,18 +7050,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 8.5,27.5
-- proto: CrateArtifactContainer
-  entities:
-  - uid: 1875
-    components:
-    - type: Transform
-      parent: 1
-      pos: 16.5,-12.5
-  - uid: 1876
-    components:
-    - type: Transform
-      parent: 1
-      pos: 17.5,-12.5
 - proto: CrateEmptySpawner
   entities:
   - uid: 1822
@@ -11072,15 +11030,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 7.5,-20.5
-- proto: GravityGeneratorMini
-  entities:
-  - uid: 613
-    components:
-    - type: Transform
-      parent: 1
-      pos: 6.5,-26.5
-    - type: PointLight
-      radius: 175.75
 - proto: Grille
   entities:
   - uid: 5
@@ -11808,6 +11757,15 @@ entities:
     - type: Transform
       parent: 1
       pos: 14.5,-12.5
+- proto: MachineGravityGeneratorMini
+  entities:
+  - uid: 613
+    components:
+    - type: Transform
+      parent: 1
+      pos: 6.5,-26.5
+    - type: PointLight
+      radius: 175.75
 - proto: MaterialBiomass
   entities:
   - uid: 2048
@@ -11852,13 +11810,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 6.5,-13.5
-- proto: MedicalScanner
-  entities:
-  - uid: 1909
-    components:
-    - type: Transform
-      parent: 1
-      pos: 7.5,-4.5
 - proto: MedkitAdvancedFilled
   entities:
   - uid: 2061
@@ -13316,32 +13267,32 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2243:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2244:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2245:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2246:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2247:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2248:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2292:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2291:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2290:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 2275
     components:
     - type: Transform
@@ -13351,80 +13302,80 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2273:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2272:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2271:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2270:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2269:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2268:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2267:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2266:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2265:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2264:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2263:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2262:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2261:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2260:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2259:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2258:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2257:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2256:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2255:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2254:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2253:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2252:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2251:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2250:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2249:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 2276
     components:
     - type: Transform
@@ -13434,47 +13385,47 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2231:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2232:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2233:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2234:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2235:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2236:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2237:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2238:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2239:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2240:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2241:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2242:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2451:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2452:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 2277
     components:
     - type: Transform
@@ -13484,47 +13435,47 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2242:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2241:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2240:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2239:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2238:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2237:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2236:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2235:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2234:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2233:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2232:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2231:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2451:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2452:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 2288
     components:
     - type: Transform
@@ -13533,20 +13484,20 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2283:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2284:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2286:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2285:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2287:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 2289
     components:
     - type: Transform
@@ -13555,20 +13506,20 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2278:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2279:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2280:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2281:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         2282:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
 - proto: SignBar
   entities:
   - uid: 2416

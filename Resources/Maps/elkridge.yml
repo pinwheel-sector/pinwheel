@@ -1,17 +1,46 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 295.0.2
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 11/17/2026 21:04:52
-  entityCount: 18721
+  time: 12/07/2026 00:55:46
+  entityCount: 18692
 maps:
 - 1
 grids:
 - 2
 orphans: []
 nullspace:
+- 1521
+- 1522
+- 1523
+- 1524
+- 1694
+- 1695
+- 7425
+- 7712
+- 7769
+- 7770
+- 7771
+- 7775
+- 7776
+- 7847
+- 7900
+- 8039
+- 11861
+- 11862
+- 13137
+- 13704
+- 13892
+- 14395
+- 14400
+- 15804
+- 15805
+- 15807
+- 15830
+- 18452
+- 18453
 - 18672
 - 18673
 - 18674
@@ -33,35 +62,6 @@ nullspace:
 - 18690
 - 18691
 - 18692
-- 18693
-- 18694
-- 18695
-- 18696
-- 18697
-- 18698
-- 18699
-- 18700
-- 18701
-- 18702
-- 18703
-- 18704
-- 18705
-- 18706
-- 18707
-- 18708
-- 18709
-- 18710
-- 18711
-- 18712
-- 18713
-- 18714
-- 18715
-- 18716
-- 18717
-- 18718
-- 18719
-- 18720
-- 18721
 tilemap:
   0: Space
   44: FloorArcadeBlue
@@ -2167,6 +2167,35 @@ entities:
       chunkHistory: {}
     - type: ChunkContainer
       chunkEntities:
+      - 1521
+      - 1522
+      - 1523
+      - 1524
+      - 1694
+      - 1695
+      - 7425
+      - 7712
+      - 7769
+      - 7770
+      - 7771
+      - 7775
+      - 7776
+      - 7847
+      - 7900
+      - 8039
+      - 11861
+      - 11862
+      - 13137
+      - 13704
+      - 13892
+      - 14395
+      - 14400
+      - 15804
+      - 15805
+      - 15807
+      - 15830
+      - 18452
+      - 18453
       - 18672
       - 18673
       - 18674
@@ -2188,35 +2217,6 @@ entities:
       - 18690
       - 18691
       - 18692
-      - 18693
-      - 18694
-      - 18695
-      - 18696
-      - 18697
-      - 18698
-      - 18699
-      - 18700
-      - 18701
-      - 18702
-      - 18703
-      - 18704
-      - 18705
-      - 18706
-      - 18707
-      - 18708
-      - 18709
-      - 18710
-      - 18711
-      - 18712
-      - 18713
-      - 18714
-      - 18715
-      - 18716
-      - 18717
-      - 18718
-      - 18719
-      - 18720
-      - 18721
 - proto: AcousticGuitarInstrument
   entities:
   - uid: 3
@@ -12078,30 +12078,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 21.5,-37.5
-- proto: Autolathe
-  entities:
-  - uid: 1521
-    components:
-    - type: Transform
-      parent: 2
-      pos: 30.5,-10.5
-  - uid: 1522
-    components:
-    - type: Transform
-      parent: 2
-      pos: 16.5,34.5
-  - uid: 1523
-    components:
-    - type: Transform
-      parent: 2
-      pos: -12.5,26.5
-- proto: AutolatheMachineCircuitboard
-  entities:
-  - uid: 1524
-    components:
-    - type: Transform
-      parent: 2
-      pos: 35.460583,-1.3665128
 - proto: BananaPhoneInstrument
   entities:
   - uid: 1525
@@ -12782,24 +12758,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 7.524176,9.531988
-- proto: Biogenerator
-  entities:
-  - uid: 1640
-    components:
-    - type: Transform
-      parent: 2
-      pos: 11.5,8.5
-  - uid: 1641
-    components:
-    - type: Transform
-      parent: 2
-      pos: -10.5,-27.5
-    - type: TechnologyDatabase
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
 - proto: BlastDoor
   entities:
   - uid: 1642
@@ -13113,18 +13071,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 57.156387,-2.624692
-- proto: BoxDonkSoftBox
-  entities:
-  - uid: 1694
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.557259,-25.289797
-  - uid: 1695
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.430426,-25.380375
 - proto: BoxEnvelope
   entities:
   - uid: 1696
@@ -36191,13 +36137,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -20.5,15.5
-- proto: CargoMailTeleporter
-  entities:
-  - uid: 6285
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.5,25.5
 - proto: CargoTelepad
   entities:
   - uid: 6286
@@ -42218,7 +42157,7 @@ entities:
       pos: 28.5,10.5
 - proto: ChunkEntity
   entities:
-  - uid: 18672
+  - uid: 1521
     components:
     - type: ChunkEntity
       root: 2
@@ -42664,7 +42603,7 @@ entities:
             3525: 10,33
             3527: 8,32
             3530: 2,39
-  - uid: 18673
+  - uid: 1522
     components:
     - type: ChunkEntity
       root: 2
@@ -42994,7 +42933,7 @@ entities:
           decals:
             3595: 35,-25
             3597: 37,-17
-  - uid: 18674
+  - uid: 1523
     components:
     - type: ChunkEntity
       root: 2
@@ -43558,7 +43497,7 @@ entities:
             cleanable: True
           decals:
             5665: -4,5
-  - uid: 18675
+  - uid: 1524
     components:
     - type: ChunkEntity
       root: 2
@@ -44074,7 +44013,7 @@ entities:
             14055: -5,-21
             14056: -3,-27
             14696: -9,-29
-  - uid: 18676
+  - uid: 1694
     components:
     - type: ChunkEntity
       root: 2
@@ -44673,7 +44612,7 @@ entities:
             cleanable: True
           decals:
             3560: -16,-14
-  - uid: 18677
+  - uid: 1695
     components:
     - type: ChunkEntity
       root: 2
@@ -44874,7 +44813,7 @@ entities:
             cleanable: True
           decals:
             12003: 26,-29
-  - uid: 18678
+  - uid: 7425
     components:
     - type: ChunkEntity
       root: 2
@@ -45270,7 +45209,7 @@ entities:
           decals:
             3594: 24,-13
             3600: 30,-4
-  - uid: 18679
+  - uid: 7712
     components:
     - type: ChunkEntity
       root: 2
@@ -45405,7 +45344,7 @@ entities:
             angle: 1.5707963267948966 rad
           decals:
             11297: 30,-46
-  - uid: 18680
+  - uid: 7769
     components:
     - type: ChunkEntity
       root: 2
@@ -45689,7 +45628,7 @@ entities:
           decals:
             3502: 37,-1
             3503: 36,-15
-  - uid: 18681
+  - uid: 7770
     components:
     - type: ChunkEntity
       root: 2
@@ -45906,7 +45845,7 @@ entities:
             12588: 53,-25
             12589: 54,-25
             12599: 51,-24
-  - uid: 18682
+  - uid: 7771
     components:
     - type: ChunkEntity
       root: 2
@@ -46464,7 +46403,7 @@ entities:
             cleanable: True
           decals:
             6483: 4,21
-  - uid: 18683
+  - uid: 7775
     components:
     - type: ChunkEntity
       root: 2
@@ -46722,7 +46661,7 @@ entities:
           decals:
             14309: 22.270153,41.347107
             14310: 21.863903,40.956482
-  - uid: 18684
+  - uid: 7776
     components:
     - type: ChunkEntity
       root: 2
@@ -47084,7 +47023,7 @@ entities:
             cleanable: True
           decals:
             14067: -2,-33
-  - uid: 18685
+  - uid: 7847
     components:
     - type: ChunkEntity
       root: 2
@@ -47270,7 +47209,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             14524: 2,-38
-  - uid: 18686
+  - uid: 7900
     components:
     - type: ChunkEntity
       root: 2
@@ -47803,7 +47742,7 @@ entities:
           decals:
             3558: -25,-6
             6692: -21,-8
-  - uid: 18687
+  - uid: 8039
     components:
     - type: ChunkEntity
       root: 2
@@ -48274,7 +48213,7 @@ entities:
           decals:
             3540: 34,13
             3601: 42,14
-  - uid: 18688
+  - uid: 11861
     components:
     - type: ChunkEntity
       root: 2
@@ -48835,7 +48774,7 @@ entities:
             12098: -15,17
             12099: -14,17
             12757: -9,17
-  - uid: 18689
+  - uid: 11862
     components:
     - type: ChunkEntity
       root: 2
@@ -49313,7 +49252,7 @@ entities:
             cleanable: True
           decals:
             3588: -26,-29
-  - uid: 18690
+  - uid: 13137
     components:
     - type: ChunkEntity
       root: 2
@@ -49675,7 +49614,7 @@ entities:
             cleanable: True
           decals:
             12349: -28,11
-  - uid: 18691
+  - uid: 13704
     components:
     - type: ChunkEntity
       root: 2
@@ -49760,7 +49699,7 @@ entities:
             cleanable: True
           decals:
             13437: -39,15
-  - uid: 18692
+  - uid: 13892
     components:
     - type: ChunkEntity
       root: 2
@@ -49888,7 +49827,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             14811: 58,-1
-  - uid: 18693
+  - uid: 14395
     components:
     - type: ChunkEntity
       root: 2
@@ -50348,7 +50287,7 @@ entities:
             3423: 4,8
             3550: 4,3
             3551: 6,5
-  - uid: 18694
+  - uid: 14400
     components:
     - type: ChunkEntity
       root: 2
@@ -50782,7 +50721,7 @@ entities:
             cleanable: True
           decals:
             14070: 1,-16
-  - uid: 18695
+  - uid: 15804
     components:
     - type: ChunkEntity
       root: 2
@@ -51183,7 +51122,7 @@ entities:
             3562: -34,-12
             3563: -37,-10
             3564: -40,-13
-  - uid: 18696
+  - uid: 15805
     components:
     - type: ChunkEntity
       root: 2
@@ -51468,7 +51407,7 @@ entities:
           decals:
             3520: 32,23
             3523: 45,19
-  - uid: 18697
+  - uid: 15807
     components:
     - type: ChunkEntity
       root: 2
@@ -51883,7 +51822,7 @@ entities:
             cleanable: True
           decals:
             13216: -29,28
-  - uid: 18698
+  - uid: 15830
     components:
     - type: ChunkEntity
       root: 2
@@ -52014,7 +51953,7 @@ entities:
             cleanable: True
           decals:
             13219: -32,32
-  - uid: 18699
+  - uid: 18452
     components:
     - type: ChunkEntity
       root: 2
@@ -52520,7 +52459,7 @@ entities:
             cleanable: True
           decals:
             3571: -18,-44
-  - uid: 18700
+  - uid: 18453
     components:
     - type: ChunkEntity
       root: 2
@@ -52804,7 +52743,7 @@ entities:
             cleanable: True
           decals:
             13209: -34,30
-  - uid: 18701
+  - uid: 18672
     components:
     - type: ChunkEntity
       root: 2
@@ -53098,7 +53037,7 @@ entities:
             cleanable: True
           decals:
             6315: -42,-37
-  - uid: 18702
+  - uid: 18673
     components:
     - type: ChunkEntity
       root: 2
@@ -53388,7 +53327,7 @@ entities:
             cleanable: True
           decals:
             3491: 5,-25
-  - uid: 18703
+  - uid: 18674
     components:
     - type: ChunkEntity
       root: 2
@@ -53526,7 +53465,7 @@ entities:
             cleanable: True
           decals:
             3469: -56,-12
-  - uid: 18704
+  - uid: 18675
     components:
     - type: ChunkEntity
       root: 2
@@ -54046,7 +53985,7 @@ entities:
             angle: 2.5656340004316642 rad
           decals:
             14326: 21.051403,30.893982
-  - uid: 18705
+  - uid: 18676
     components:
     - type: ChunkEntity
       root: 2
@@ -54686,7 +54625,7 @@ entities:
             cleanable: True
           decals:
             3543: 25,4
-  - uid: 18706
+  - uid: 18677
     components:
     - type: ChunkEntity
       root: 2
@@ -54728,7 +54667,7 @@ entities:
             cleanable: True
           decals:
             13208: -33,34
-  - uid: 18707
+  - uid: 18678
     components:
     - type: ChunkEntity
       root: 2
@@ -54942,7 +54881,7 @@ entities:
           decals:
             6353: -11.556236,57.953625
             6354: -10.5999,57.645977
-  - uid: 18708
+  - uid: 18679
     components:
     - type: ChunkEntity
       root: 2
@@ -55309,7 +55248,7 @@ entities:
             angle: 2.251474735072685 rad
           decals:
             10208: -37.270893,-19.01579
-  - uid: 18709
+  - uid: 18680
     components:
     - type: ChunkEntity
       root: 2
@@ -55548,7 +55487,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             14668: -1,39
-  - uid: 18710
+  - uid: 18681
     components:
     - type: ChunkEntity
       root: 2
@@ -55680,7 +55619,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             14810: 49,3
-  - uid: 18711
+  - uid: 18682
     components:
     - type: ChunkEntity
       root: 2
@@ -55762,7 +55701,7 @@ entities:
             color: '#D4D4D496'
           decals:
             10833: -19,55
-  - uid: 18712
+  - uid: 18683
     components:
     - type: ChunkEntity
       root: 2
@@ -55832,7 +55771,7 @@ entities:
           decals:
             3580: -69,-32
             3581: -68,-32
-  - uid: 18713
+  - uid: 18684
     components:
     - type: ChunkEntity
       root: 2
@@ -55970,7 +55909,7 @@ entities:
             angle: 1.5707963267948966 rad
           decals:
             11298: 32,-45
-  - uid: 18714
+  - uid: 18685
     components:
     - type: ChunkEntity
       root: 2
@@ -56005,7 +55944,7 @@ entities:
           decals:
             10738: 50,33
             10739: 52,33
-  - uid: 18715
+  - uid: 18686
     components:
     - type: ChunkEntity
       root: 2
@@ -56123,7 +56062,7 @@ entities:
             10987: -61,-28
             10988: -55,-28
             10989: -53,-28
-  - uid: 18716
+  - uid: 18687
     components:
     - type: ChunkEntity
       root: 2
@@ -56161,7 +56100,7 @@ entities:
             10986: -61,-34
             10990: -53,-34
             10991: -55,-34
-  - uid: 18717
+  - uid: 18688
     components:
     - type: ChunkEntity
       root: 2
@@ -56202,7 +56141,7 @@ entities:
             10729: 48,23
             10731: 50,17
             10734: 48,27
-  - uid: 18718
+  - uid: 18689
     components:
     - type: ChunkEntity
       root: 2
@@ -56224,7 +56163,7 @@ entities:
             cleanable: True
           decals:
             12727: 50,-33
-  - uid: 18719
+  - uid: 18690
     components:
     - type: ChunkEntity
       root: 2
@@ -56308,7 +56247,7 @@ entities:
             13007: -36,-54
             13008: -35,-54
             13009: -34,-54
-  - uid: 18720
+  - uid: 18691
     components:
     - type: ChunkEntity
       root: 2
@@ -56386,7 +56325,7 @@ entities:
           decals:
             13357: -27,-51
             13358: -23,-51
-  - uid: 18721
+  - uid: 18692
     components:
     - type: ChunkEntity
       root: 2
@@ -56609,13 +56548,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 23.487637,-15.65884
-- proto: CircuitImprinter
-  entities:
-  - uid: 7425
-    components:
-    - type: Transform
-      parent: 2
-      pos: -12.5,24.5
 - proto: CleanerDispenser
   entities:
   - uid: 7426
@@ -58268,19 +58200,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -40.5,-5.5
-- proto: ComputerAnalysisConsole
-  entities:
-  - uid: 7712
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: -24.5,11.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        12943:
-        - source: ArtifactAnalyzerSender
-          sink: ArtifactAnalyzerReceiver
 - proto: ComputerAtmosMonitoring
   entities:
   - uid: 7713
@@ -58665,31 +58584,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 22.5,45.5
-- proto: ComputerResearchAndDevelopment
-  entities:
-  - uid: 7769
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: -20.5,23.5
-    - type: TechnologyDatabase
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-  - uid: 7770
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: -35.5,-8.5
-  - uid: 7771
-    components:
-    - type: Transform
-      parent: 2
-      pos: -13.5,27.5
 - proto: ComputerRoboticsControl
   entities:
   - uid: 7772
@@ -58710,21 +58604,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -19.5,24.5
-- proto: ComputerSalvageExpedition
-  entities:
-  - uid: 7775
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: 22.5,46.5
-- proto: ComputerSalvageJobBoard
-  entities:
-  - uid: 7776
-    components:
-    - type: Transform
-      parent: 2
-      pos: 21.5,40.5
 - proto: ComputerShuttleCargo
   entities:
   - uid: 7777
@@ -59132,13 +59011,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 15.86356,4.7994614
-- proto: CrateArtifactContainer
-  entities:
-  - uid: 7847
-    components:
-    - type: Transform
-      parent: 2
-      pos: -29.5,15.5
 - proto: CrateCoffin
   entities:
   - uid: 7848
@@ -59500,13 +59372,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -34.5,-5.5
-- proto: CratePermaEscapeSpawner
-  entities:
-  - uid: 7900
-    components:
-    - type: Transform
-      parent: 2
-      pos: 51.5,11.5
 - proto: CrateSecurityTrackingMindshieldImplants
   entities:
   - uid: 7901
@@ -59581,13 +59446,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -30.5,-21.5
-- proto: CrewMonitoringServer
-  entities:
-  - uid: 7909
-    components:
-    - type: Transform
-      parent: 2
-      pos: 27.5,-1.5
 - proto: CrewsimovCircuitBoard
   entities:
   - uid: 7910
@@ -59774,13 +59632,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -41.5,-36.5
-- proto: CutterMachine
-  entities:
-  - uid: 7940
-    components:
-    - type: Transform
-      parent: 2
-      pos: -3.5,21.5
 - proto: CyborgEndoskeleton
   entities:
   - uid: 7941
@@ -60419,6 +60270,13 @@ entities:
     - type: Transform
       parent: 2
       pos: -11.371139,-8.274216
+- proto: DeviceAlienScanner
+  entities:
+  - uid: 13123
+    components:
+    - type: Transform
+      parent: 2
+      pos: -30.406746,-11.235445
 - proto: DiceBag
   entities:
   - uid: 8038
@@ -60426,13 +60284,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -23.537647,-22.748442
-- proto: DiseaseDiagnoser
-  entities:
-  - uid: 8039
-    components:
-    - type: Transform
-      parent: 2
-      pos: 19.5,23.5
 - proto: DiseaseSwab
   entities:
   - uid: 8040
@@ -66596,13 +66447,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -37.111725,-17.453129
-- proto: ExosuitFabricator
-  entities:
-  - uid: 9084
-    components:
-    - type: Transform
-      parent: 2
-      pos: -16.5,10.5
 - proto: ExplosivesSignMed
   entities:
   - uid: 9085
@@ -87853,25 +87697,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -23.959522,-23.029692
-- proto: GravityGenerator
-  entities:
-  - uid: 11860
-    components:
-    - type: Transform
-      parent: 2
-      pos: 42.5,-3.5
-- proto: GrenadeFoamDart
-  entities:
-  - uid: 11861
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.303592,-25.688347
-  - uid: 11862
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.792807,-25.706463
 - proto: Grille
   entities:
   - uid: 11863
@@ -94227,7 +94052,7 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -24.5,18.5
-- proto: MachineArtifactAnalyzer
+- proto: MachineArtifactDestroyer
   entities:
   - uid: 12943
     components:
@@ -94399,6 +94224,101 @@ entities:
     - type: Transform
       parent: 2
       pos: -31.5,34.5
+- proto: MachineGravityGenerator
+  entities:
+  - uid: 11860
+    components:
+    - type: Transform
+      parent: 2
+      pos: 42.5,-3.5
+- proto: MachineLatheBiogenerator
+  entities:
+  - uid: 1640
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,8.5
+  - uid: 1641
+    components:
+    - type: Transform
+      parent: 2
+      pos: -10.5,-27.5
+    - type: TechnologyDatabase
+      unlockedTechnologies: []
+      unlockedRecipes: []
+      supportedDisciplines:
+      - Industrial
+      - Arsenal
+      - Experimental
+      - CivilianServices
+      currentTechnologyCards: []
+- proto: MachineLatheCutter
+  entities:
+  - uid: 7940
+    components:
+    - type: Transform
+      parent: 2
+      pos: -3.5,21.5
+- proto: MachineLatheMedical
+  entities:
+  - uid: 13075
+    components:
+    - type: Transform
+      parent: 2
+      pos: 40.5,20.5
+- proto: MachineLatheRobotics
+  entities:
+  - uid: 9084
+    components:
+    - type: Transform
+      parent: 2
+      pos: -16.5,10.5
+- proto: MachineLatheScience
+  entities:
+  - uid: 13703
+    components:
+    - type: Transform
+      parent: 2
+      pos: -12.5,25.5
+- proto: MachineLatheSecurity
+  entities:
+  - uid: 14428
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,-29.5
+    - type: TechnologyDatabase
+      unlockedTechnologies: []
+      unlockedRecipes: []
+      supportedDisciplines:
+      - Industrial
+      - Arsenal
+      - Experimental
+      - CivilianServices
+      currentTechnologyCards: []
+- proto: MachineLatheUniform
+  entities:
+  - uid: 15822
+    components:
+    - type: Transform
+      parent: 2
+      pos: -14.5,-7.5
+    - type: TechnologyDatabase
+      unlockedTechnologies: []
+      unlockedRecipes: []
+      supportedDisciplines:
+      - Industrial
+      - Arsenal
+      - Experimental
+      - CivilianServices
+      currentTechnologyCards: []
+- proto: MachineMailbox
+  entities:
+  - uid: 6285
+    components:
+    - type: Transform
+      parent: 2
+      pos: 15.5,25.5
 - proto: MachineMaterialSilo
   entities:
   - uid: 12974
@@ -94406,6 +94326,13 @@ entities:
     - type: Transform
       parent: 2
       pos: -18.5,15.5
+- proto: MachineServerCrewmonitor
+  entities:
+  - uid: 7909
+    components:
+    - type: Transform
+      parent: 2
+      pos: 27.5,-1.5
 - proto: MailCart
   entities:
   - uid: 12975
@@ -95015,13 +94942,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 25.5,26.5
-- proto: MedicalTechFab
-  entities:
-  - uid: 13075
-    components:
-    - type: Transform
-      parent: 2
-      pos: 40.5,20.5
 - proto: MedkitAdvancedFilled
   entities:
   - uid: 13076
@@ -95319,13 +95239,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -12.587535,7.564064
-- proto: NodeScanner
-  entities:
-  - uid: 13123
-    components:
-    - type: Transform
-      parent: 2
-      pos: -30.406746,-11.235445
 - proto: NoticeBoard
   entities:
   - uid: 13124
@@ -95406,13 +95319,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 23.5,41.5
-- proto: OreProcessor
-  entities:
-  - uid: 13137
-    components:
-    - type: Transform
-      parent: 2
-      pos: 17.5,36.5
 - proto: OrganHumanTongue
   entities:
   - uid: 13138
@@ -98687,20 +98593,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 31.5,-19.5
-- proto: Protolathe
-  entities:
-  - uid: 13703
-    components:
-    - type: Transform
-      parent: 2
-      pos: -12.5,25.5
-- proto: ProtolatheMachineCircuitboard
-  entities:
-  - uid: 13704
-    components:
-    - type: Transform
-      parent: 2
-      pos: 35.601208,-1.4915128
 - proto: PsychBed
   entities:
   - uid: 13705
@@ -99753,13 +99645,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 50.5,2.5
-- proto: RandomEngineerCorpseSpawner
-  entities:
-  - uid: 13892
-    components:
-    - type: Transform
-      parent: 2
-      pos: -52.5,21.5
 - proto: RandomFoodBakedSingle
   entities:
   - uid: 13893
@@ -102311,13 +102196,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 27.638123,-26.403055
-- proto: ResearchAndDevelopmentServer
-  entities:
-  - uid: 14395
-    components:
-    - type: Transform
-      parent: 2
-      pos: -17.5,26.5
 - proto: RightArmBorg
   entities:
   - uid: 14396
@@ -102428,14 +102306,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 35.373035,3.6136804
-- proto: SalvageMagnet
-  entities:
-  - uid: 14400
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 23.5,54.5
 - proto: Saw
   entities:
   - uid: 14401
@@ -102599,19 +102469,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -14.238859,26.941244
-- proto: SecurityTechFab
-  entities:
-  - uid: 14428
-    components:
-    - type: Transform
-      parent: 2
-      pos: 3.5,-29.5
-    - type: TechnologyDatabase
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
 - proto: SeedExtractor
   entities:
   - uid: 14429
@@ -111772,20 +111629,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -34.560085,32.633244
-- proto: ToyHammer
-  entities:
-  - uid: 15804
-    components:
-    - type: Transform
-      parent: 2
-      pos: -35.498196,-37.844784
-- proto: ToyNuke
-  entities:
-  - uid: 15805
-    components:
-    - type: Transform
-      parent: 2
-      pos: -3.2022243,56.353428
 - proto: ToyRubberDuck
   entities:
   - uid: 15806
@@ -111793,13 +111636,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -43.505856,-35.69904
-- proto: ToySword
-  entities:
-  - uid: 15807
-    components:
-    - type: Transform
-      parent: 2
-      pos: -2.784753,56.93391
 - proto: TrashBag
   entities:
   - uid: 15808
@@ -112113,19 +111949,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 43.5,32.5
-- proto: UniformPrinter
-  entities:
-  - uid: 15822
-    components:
-    - type: Transform
-      parent: 2
-      pos: -14.5,-7.5
-    - type: TechnologyDatabase
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
 - proto: UniformShortsRed
   entities:
   - uid: 15823
@@ -112169,13 +111992,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -29.522558,-24.31136
-- proto: Vaccinator
-  entities:
-  - uid: 15830
-    components:
-    - type: Transform
-      parent: 2
-      pos: 19.5,22.5
 - proto: VariantCubeBox
   entities:
   - uid: 15831
@@ -125522,18 +125338,6 @@ entities:
       devices:
       - 18448
       - 18447
-- proto: WeaponRifleFoam
-  entities:
-  - uid: 18452
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.502901,-25.561535
-  - uid: 18453
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.412306,-25.452839
 - proto: Welder
   entities:
   - uid: 18454

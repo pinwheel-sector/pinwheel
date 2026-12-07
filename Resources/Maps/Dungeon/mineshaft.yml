@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 14:11:36
-  entityCount: 1111
+  time: 12/07/2026 00:56:50
+  entityCount: 1091
 maps:
 - 2
 grids:
@@ -200,35 +200,6 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 16.5,32.5
-- proto: ArtifactFragment1
-  entities:
-  - uid: 615
-    components:
-    - type: Transform
-      parent: 2
-      pos: 37.25915,14.655882
-  - uid: 630
-    components:
-    - type: Transform
-      parent: 2
-      pos: 35.42342,13.322435
-  - uid: 664
-    components:
-    - type: Transform
-      parent: 2
-      pos: 34.67064,15.487637
-  - uid: 665
-    components:
-    - type: Transform
-      parent: 2
-      pos: 33.138664,14.7483
-- proto: Autolathe
-  entities:
-  - uid: 64
-    components:
-    - type: Transform
-      parent: 2
-      pos: 10.5,2.5
 - proto: BackgammonBoard
   entities:
   - uid: 1103
@@ -2299,13 +2270,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 2.7162292,21.258032
-- proto: ExosuitFabricator
-  entities:
-  - uid: 797
-    components:
-    - type: Transform
-      parent: 2
-      pos: 46.5,21.5
 - proto: FenceMetalBroken
   entities:
   - uid: 1068
@@ -3315,6 +3279,20 @@ entities:
     - type: Transform
       parent: 2
       pos: 47.5,18.5
+- proto: MachineLatheRobotics
+  entities:
+  - uid: 797
+    components:
+    - type: Transform
+      parent: 2
+      pos: 46.5,21.5
+- proto: MachineLatheScience
+  entities:
+  - uid: 49
+    components:
+    - type: Transform
+      parent: 2
+      pos: 6.5,2.5
 - proto: MaintenanceFluffSpawner
   entities:
   - uid: 721
@@ -3467,18 +3445,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 27.48866,15.5502
-- proto: OreProcessor
-  entities:
-  - uid: 43
-    components:
-    - type: Transform
-      parent: 2
-      pos: 8.5,3.5
-  - uid: 958
-    components:
-    - type: Transform
-      parent: 2
-      pos: 2.5,33.5
 - proto: Pickaxe
   entities:
   - uid: 55
@@ -3607,13 +3573,6 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 25.5,13.5
-- proto: Protolathe
-  entities:
-  - uid: 49
-    components:
-    - type: Transform
-      parent: 2
-      pos: 6.5,2.5
 - proto: Rack
   entities:
   - uid: 70
@@ -4383,79 +4342,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: 27.584774,6.677495
-- proto: SalvageCanisterSpawner
-  entities:
-  - uid: 25
-    components:
-    - type: Transform
-      parent: 2
-      pos: 14.5,8.5
-  - uid: 185
-    components:
-    - type: Transform
-      parent: 2
-      pos: 6.5,12.5
-  - uid: 192
-    components:
-    - type: Transform
-      parent: 2
-      pos: 9.5,6.5
-  - uid: 195
-    components:
-    - type: Transform
-      parent: 2
-      pos: 19.5,10.5
-  - uid: 444
-    components:
-    - type: Transform
-      parent: 2
-      pos: 13.5,19.5
-  - uid: 724
-    components:
-    - type: Transform
-      parent: 2
-      pos: 41.5,7.5
-- proto: SalvageHumanCorpseSpawner
-  entities:
-  - uid: 1011
-    components:
-    - type: Transform
-      parent: 2
-      pos: 15.5,32.5
-  - uid: 1012
-    components:
-    - type: Transform
-      parent: 2
-      pos: 17.5,34.5
-  - uid: 1013
-    components:
-    - type: Transform
-      parent: 2
-      pos: 19.5,32.5
-- proto: SalvageLootSpawner
-  entities:
-  - uid: 207
-    components:
-    - type: Transform
-      parent: 2
-      pos: 18.5,7.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 308
-    components:
-    - type: Transform
-      parent: 2
-      pos: 1.5,19.5
-  - uid: 767
-    components:
-    - type: Transform
-      parent: 2
-      pos: 45.5,15.5
-  - uid: 965
-    components:
-    - type: Transform
-      parent: 2
-      pos: 1.5,33.5
 - proto: SeismicCharge
   entities:
   - uid: 271

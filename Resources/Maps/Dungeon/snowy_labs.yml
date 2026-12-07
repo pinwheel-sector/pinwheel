@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 288.1.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/13/2026 13:53:47
-  entityCount: 2227
+  time: 12/07/2026 00:56:50
+  entityCount: 2224
 maps:
 - 1653
 grids:
@@ -8116,13 +8116,6 @@ entities:
             color: '#FFFFFFFF'
           decals:
             1182: 18,48
-- proto: CloningPod
-  entities:
-  - uid: 651
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 27.5,14.5
 - proto: ClosetEmergencyFilledRandom
   entities:
   - uid: 899
@@ -8205,7 +8198,7 @@ entities:
     - type: Transform
       parent: 1653
       pos: 14.5,42.5
-- proto: ClothingBackpackDuffelHydroponics
+- proto: ClothingBackpackHydroponics
   entities:
   - uid: 2023
     components:
@@ -8797,7 +8790,7 @@ entities:
     - type: Transform
       parent: 1653
       pos: 39.5,1.5
-- proto: filingCabinetDrawerRandom
+- proto: FilingCabinetDrawerRandom
   entities:
   - uid: 1279
     components:
@@ -8809,7 +8802,7 @@ entities:
     - type: Transform
       parent: 1653
       pos: 18.5,0.5
-- proto: filingCabinetRandom
+- proto: FilingCabinetRandom
   entities:
   - uid: 1482
     components:
@@ -9201,7 +9194,7 @@ entities:
     - type: Transform
       parent: 1653
       pos: 0.5,22.5
-- proto: hydroponicsSoil
+- proto: HydroponicsSoil
   entities:
   - uid: 654
     components:
@@ -9261,7 +9254,7 @@ entities:
     - type: Transform
       parent: 1653
       pos: 37.663628,7.3749332
-- proto: hydroponicsTray
+- proto: HydroponicsTray
   entities:
   - uid: 159
     components:
@@ -13179,20 +13172,6 @@ entities:
     - type: Transform
       parent: 1653
       pos: 42.607162,12.70194
-- proto: SalvageCanisterSpawner
-  entities:
-  - uid: 802
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 16.5,26.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 2024
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 34.5,27.5
 - proto: Screwdriver
   entities:
   - uid: 727
@@ -13348,14 +13327,14 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         580:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         581:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         582:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
 - proto: SignElectricalMed
   entities:
   - uid: 585
@@ -15305,6 +15284,17 @@ entities:
       parent: 1653
       rot: 1.5707963267948966 rad
       pos: 6.5,36.5
+  - uid: 691
+    components:
+    - type: Transform
+      parent: 1653
+      pos: 32.5,2.5
+  - uid: 809
+    components:
+    - type: Transform
+      parent: 1653
+      rot: -1.5707963267948966 rad
+      pos: 9.5,42.5
   - uid: 1083
     components:
     - type: Transform
@@ -15327,30 +15317,6 @@ entities:
     - type: Transform
       parent: 1653
       pos: 9.5,28.5
-  - uid: 2017
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 29.5,25.5
-  - uid: 2018
-    components:
-    - type: Transform
-      parent: 1653
-      rot: 3.141592653589793 rad
-      pos: 29.5,27.5
-- proto: WindoorSecure
-  entities:
-  - uid: 691
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 32.5,2.5
-  - uid: 809
-    components:
-    - type: Transform
-      parent: 1653
-      rot: -1.5707963267948966 rad
-      pos: 9.5,42.5
   - uid: 1175
     components:
     - type: Transform
@@ -15429,6 +15395,17 @@ entities:
       parent: 1653
       rot: 3.141592653589793 rad
       pos: 45.5,13.5
+  - uid: 2017
+    components:
+    - type: Transform
+      parent: 1653
+      pos: 29.5,25.5
+  - uid: 2018
+    components:
+    - type: Transform
+      parent: 1653
+      rot: 3.141592653589793 rad
+      pos: 29.5,27.5
   - uid: 2126
     components:
     - type: Transform

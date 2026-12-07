@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 14:04:51
-  entityCount: 1640
+  time: 12/07/2026 00:56:50
+  entityCount: 1625
 maps:
 - 1653
 grids:
@@ -381,13 +381,6 @@ entities:
     - type: Transform
       parent: 1653
       pos: 17.5,46.5
-- proto: Autolathe
-  entities:
-  - uid: 1601
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 33.5,16.5
 - proto: Barricade
   entities:
   - uid: 665
@@ -7249,13 +7242,6 @@ entities:
             color: '#FFFFFFFF'
           decals:
             329: 19,48
-- proto: CircuitImprinter
-  entities:
-  - uid: 1600
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 32.5,16.5
 - proto: ClosetBombFilled
   entities:
   - uid: 847
@@ -7517,7 +7503,7 @@ entities:
       parent: 1653
       rot: 1.5707963267948966 rad
       pos: 48.5,0.5
-- proto: ComputerAnalysisConsole
+- proto: ComputerArtifactDestroyer
   entities:
   - uid: 461
     components:
@@ -7525,7 +7511,7 @@ entities:
       parent: 1653
       rot: -1.5707963267948966 rad
       pos: 2.5,43.5
-- proto: computerBodyScanner
+- proto: ComputerBodyScanner
   entities:
   - uid: 1546
     components:
@@ -7559,20 +7545,6 @@ entities:
     - type: Transform
       parent: 1653
       pos: 19.5,22.5
-- proto: ComputerResearchAndDevelopment
-  entities:
-  - uid: 1060
-    components:
-    - type: Transform
-      parent: 1653
-      rot: -1.5707963267948966 rad
-      pos: 31.5,22.5
-  - uid: 1099
-    components:
-    - type: Transform
-      parent: 1653
-      rot: -1.5707963267948966 rad
-      pos: 5.5,13.5
 - proto: CrateFilledSpawner
   entities:
   - uid: 873
@@ -7836,7 +7808,7 @@ entities:
     - type: Transform
       parent: 1653
       pos: 39.5,1.5
-- proto: filingCabinetDrawerRandom
+- proto: FilingCabinetDrawerRandom
   entities:
   - uid: 464
     components:
@@ -7863,7 +7835,7 @@ entities:
     - type: Transform
       parent: 1653
       pos: 35.5,16.5
-- proto: filingCabinetRandom
+- proto: FilingCabinetRandom
   entities:
   - uid: 1482
     components:
@@ -7875,7 +7847,7 @@ entities:
     - type: Transform
       parent: 1653
       pos: 32.5,12.5
-- proto: filingCabinetTallRandom
+- proto: FilingCabinetTallRandom
   entities:
   - uid: 1338
     components:
@@ -8356,7 +8328,7 @@ entities:
     - type: Transform
       parent: 1653
       pos: 18.469873,9.442207
-- proto: hydroponicsTray
+- proto: HydroponicsTray
   entities:
   - uid: 1354
     components:
@@ -8534,6 +8506,13 @@ entities:
     - type: Transform
       parent: 1653
       pos: 32.5,14.5
+- proto: MachineLatheScience
+  entities:
+  - uid: 618
+    components:
+    - type: Transform
+      parent: 1653
+      pos: 20.5,46.5
 - proto: MaintenanceFluffSpawner
   entities:
   - uid: 867
@@ -8611,18 +8590,6 @@ entities:
     - type: Transform
       parent: 1653
       pos: 20.62062,34.599228
-- proto: MedicalScanner
-  entities:
-  - uid: 1548
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 25.5,16.5
-  - uid: 1549
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 29.5,12.5
 - proto: Mirror
   entities:
   - uid: 892
@@ -9516,13 +9483,6 @@ entities:
       pos: 45.5,12.5
     - type: ApcPowerReceiver
       powerLoad: 0
-- proto: Protolathe
-  entities:
-  - uid: 618
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 20.5,46.5
 - proto: Rack
   entities:
   - uid: 659
@@ -9794,37 +9754,6 @@ entities:
     - type: Transform
       parent: 1653
       pos: 42.607162,12.70194
-- proto: ResearchDisk
-  entities:
-  - uid: 1625
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 8.434439,1.4775863
-  - uid: 1626
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 32.469986,0.49321127
-  - uid: 1627
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 24.461615,16.586529
-- proto: ResearchDisk10000
-  entities:
-  - uid: 621
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 18.512283,44.508656
-- proto: ResearchDisk5000
-  entities:
-  - uid: 1624
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 36.524506,15.557037
 - proto: RockGuitarInstrument
   entities:
   - uid: 829
@@ -9832,28 +9761,6 @@ entities:
     - type: Transform
       parent: 1653
       pos: 10.533063,27.58727
-- proto: SalvageCanisterSpawner
-  entities:
-  - uid: 493
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 6.5,48.5
-  - uid: 835
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 16.5,25.5
-  - uid: 1086
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 1.5,12.5
-  - uid: 1098
-    components:
-    - type: Transform
-      parent: 1653
-      pos: 1.5,13.5
 - proto: Screwdriver
   entities:
   - uid: 1111
@@ -9962,14 +9869,14 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         580:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         581:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         582:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
 - proto: SignalTrigger
   entities:
   - uid: 1597

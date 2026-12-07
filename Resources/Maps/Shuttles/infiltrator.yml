@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 11:47:06
+  time: 12/07/2026 00:56:49
   entityCount: 832
 maps: []
 grids:
@@ -222,8 +222,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         9:
-        - - DoorStatus
-          - Close
+        - source: DoorStatus
+          sink: Close
     - type: DeviceLinkSink
       invokeCounter: 1
   - uid: 3
@@ -235,8 +235,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         5:
-        - - DoorStatus
-          - Close
+        - source: DoorStatus
+          sink: Close
     - type: DeviceLinkSink
       invokeCounter: 1
 - proto: AirlockExternalSyndicateLocked
@@ -249,8 +249,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         10:
-        - - DoorStatus
-          - DoorBolt
+        - source: DoorStatus
+          sink: DoorBolt
   - uid: 5
     components:
     - type: Transform
@@ -262,8 +262,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         3:
-        - - DoorStatus
-          - Close
+        - source: DoorStatus
+          sink: Close
   - uid: 6
     components:
     - type: Transform
@@ -272,8 +272,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         8:
-        - - DoorStatus
-          - DoorBolt
+        - source: DoorStatus
+          sink: DoorBolt
   - uid: 7
     components:
     - type: Transform
@@ -282,8 +282,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         11:
-        - - DoorStatus
-          - DoorBolt
+        - source: DoorStatus
+          sink: DoorBolt
   - uid: 8
     components:
     - type: Transform
@@ -292,8 +292,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         6:
-        - - DoorStatus
-          - DoorBolt
+        - source: DoorStatus
+          sink: DoorBolt
   - uid: 9
     components:
     - type: Transform
@@ -305,8 +305,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         2:
-        - - DoorStatus
-          - Close
+        - source: DoorStatus
+          sink: Close
   - uid: 10
     components:
     - type: Transform
@@ -315,8 +315,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         4:
-        - - DoorStatus
-          - DoorBolt
+        - source: DoorStatus
+          sink: DoorBolt
   - uid: 11
     components:
     - type: Transform
@@ -325,8 +325,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         7:
-        - - DoorStatus
-          - DoorBolt
+        - source: DoorStatus
+          sink: DoorBolt
 - proto: AirlockSyndicateGlassLocked
   entities:
   - uid: 12
@@ -2362,7 +2362,7 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 4.5,-4.5
-- proto: computerBodyScanner
+- proto: ComputerBodyScanner
   entities:
   - uid: 309
     components:
@@ -3462,13 +3462,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -6.5,-20.5
-- proto: GravityGeneratorMini
-  entities:
-  - uid: 460
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5,-22.5
 - proto: Grille
   entities:
   - uid: 461
@@ -3722,6 +3715,13 @@ entities:
           ent: null
           showEnts: False
           occludes: True
+- proto: MachineGravityGeneratorMini
+  entities:
+  - uid: 460
+    components:
+    - type: Transform
+      parent: 1
+      pos: -5.5,-22.5
 - proto: MedicalBed
   entities:
   - uid: 496
@@ -4405,11 +4405,11 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         596:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         595:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 606
     components:
     - type: Transform
@@ -4418,8 +4418,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         601:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
 - proto: SignalButtonDirectional
   entities:
   - uid: 607
@@ -4431,11 +4431,11 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         598:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         594:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 608
     components:
     - type: Transform
@@ -4445,26 +4445,26 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         593:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         597:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         604:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         602:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         600:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         603:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         599:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
 - proto: SignDirectionalEvac
   entities:
   - uid: 609

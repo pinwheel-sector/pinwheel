@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/22/2026 14:54:16
-  entityCount: 211
+  time: 12/07/2026 00:56:38
+  entityCount: 205
 maps: []
 grids:
 - 6
@@ -961,13 +961,6 @@ entities:
     - type: Transform
       parent: 6
       pos: 2.5,-0.5
-- proto: RandomServiceCorpseSpawner
-  entities:
-  - uid: 201
-    components:
-    - type: Transform
-      parent: 6
-      pos: -4.5,2.5
 - proto: ReinforcedWindow
   entities:
   - uid: 4
@@ -1025,35 +1018,6 @@ entities:
     - type: Transform
       parent: 6
       pos: 0.5,-5.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 181
-    components:
-    - type: Transform
-      parent: 6
-      pos: 1.5,1.5
-- proto: SalvageMobSpawner75
-  entities:
-  - uid: 174
-    components:
-    - type: Transform
-      parent: 6
-      pos: -2.5,0.5
-  - uid: 175
-    components:
-    - type: Transform
-      parent: 6
-      pos: 1.5,-1.5
-  - uid: 176
-    components:
-    - type: Transform
-      parent: 6
-      pos: 1.5,3.5
-  - uid: 177
-    components:
-    - type: Transform
-      parent: 6
-      pos: -2.5,3.5
 - proto: SheetPlasteel
   entities:
   - uid: 196

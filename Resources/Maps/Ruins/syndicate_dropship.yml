@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 12:45:18
-  entityCount: 167
+  time: 12/07/2026 00:56:43
+  entityCount: 166
 maps: []
 grids:
 - 1
@@ -569,13 +569,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 4.5,0.5
-- proto: GravityGeneratorMini
-  entities:
-  - uid: 72
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,-0.5
 - proto: Grille
   entities:
   - uid: 76
@@ -675,6 +668,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 6.5,-2.5
+- proto: MachineGravityGeneratorMini
+  entities:
+  - uid: 72
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,-0.5
 - proto: MedkitFilled
   entities:
   - uid: 115
@@ -809,42 +809,42 @@ entities:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
-      pos: 12.039636,0.26498932
+      pos: 12.5,0.5
     - type: DeviceLinkSource
       linkedPorts:
         106:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         104:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         107:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         103:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         108:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         109:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         110:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         101:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         111:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         102:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
         112:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 134
     components:
     - type: MetaData
@@ -852,7 +852,7 @@ entities:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
-      pos: 12.476158,0.26498932
+      pos: 12.5,0.5
 - proto: SignalButtonDirectional
   entities:
   - uid: 158
@@ -866,8 +866,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         33:
-        - - Pressed
-          - DoorBolt
+        - source: Pressed
+          sink: DoorBolt
   - uid: 159
     components:
     - type: MetaData
@@ -879,8 +879,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         42:
-        - - Pressed
-          - DoorBolt
+        - source: Pressed
+          sink: DoorBolt
 - proto: SignSpace
   entities:
   - uid: 128
@@ -901,14 +901,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.5,-1.5
-- proto: SpawnMobSyndicateFootsoldierPilot
-  entities:
-  - uid: 143
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 12.5,-1.5
 - proto: SubstationWallBasic
   entities:
   - uid: 162

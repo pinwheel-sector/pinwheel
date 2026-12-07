@@ -1,10 +1,10 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/22/2026 21:16:57
+  time: 12/07/2026 00:56:45
   entityCount: 190
 maps: []
 grids:
@@ -866,13 +866,6 @@ entities:
     - type: Transform
       parent: 173
       pos: -2.5,-3.5
-- proto: GravityGeneratorMini
-  entities:
-  - uid: 146
-    components:
-    - type: Transform
-      parent: 173
-      pos: -1.5,-1.5
 - proto: Grille
   entities:
   - uid: 73
@@ -925,8 +918,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         3:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 183
     components:
     - type: Transform
@@ -936,8 +929,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         56:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 184
     components:
     - type: Transform
@@ -947,8 +940,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         1:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 185
     components:
     - type: Transform
@@ -958,8 +951,15 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         54:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
+- proto: MachineGravityGeneratorMini
+  entities:
+  - uid: 146
+    components:
+    - type: Transform
+      parent: 173
+      pos: -1.5,-1.5
 - proto: PlasticFlapsAirtightClear
   entities:
   - uid: 44
@@ -1131,26 +1131,26 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         43:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         42:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         41:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
   - uid: 35
     components:
     - type: Transform
@@ -1159,26 +1159,26 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         51:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         46:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         167:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
   - uid: 36
     components:
     - type: Transform
@@ -1187,26 +1187,26 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         38:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         39:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         40:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
   - uid: 37
     components:
     - type: Transform
@@ -1215,26 +1215,26 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         49:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         48:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         47:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
 - proto: WallShuttle
   entities:
   - uid: 4

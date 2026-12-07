@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 12:39:56
-  entityCount: 532
+  time: 12/07/2026 00:56:42
+  entityCount: 508
 maps: []
 grids:
 - 1
@@ -2044,7 +2044,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -3.4224727,-3.1169958
-- proto: hydroponicsTray
+- proto: HydroponicsTray
   entities:
   - uid: 54
     components:
@@ -2265,18 +2265,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -12.5,-3.5
-- proto: RandomServiceCorpseSpawner
-  entities:
-  - uid: 325
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,-0.5
-  - uid: 488
-    components:
-    - type: Transform
-      parent: 1
-      pos: -11.5,-4.5
 - proto: ReinforcedGirder
   entities:
   - uid: 39
@@ -2377,135 +2365,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -5.5,-1.5
-- proto: SalvageLootSpawner
-  entities:
-  - uid: 464
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,-2.5
-  - uid: 481
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5,-3.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 449
-    components:
-    - type: Transform
-      parent: 1
-      pos: -10.5,-3.5
-- proto: SalvageSpawnerEquipment
-  entities:
-  - uid: 459
-    components:
-    - type: Transform
-      parent: 1
-      pos: 5.5,-15.5
-  - uid: 460
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,-5.5
-  - uid: 461
-    components:
-    - type: Transform
-      parent: 1
-      pos: -6.5,-12.5
-- proto: SalvageSpawnerEquipmentValuable
-  entities:
-  - uid: 448
-    components:
-    - type: Transform
-      parent: 1
-      pos: -16.5,-5.5
-- proto: SalvageSpawnerScrapCommon75
-  entities:
-  - uid: 25
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 2.5,-15.5
-  - uid: 31
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 0.5,-6.5
-  - uid: 48
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -13.5,-4.5
-  - uid: 453
-    components:
-    - type: Transform
-      parent: 1
-      pos: -4.5,-5.5
-  - uid: 454
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,-4.5
-  - uid: 455
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,-6.5
-  - uid: 456
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-5.5
-  - uid: 457
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,-4.5
-  - uid: 463
-    components:
-    - type: Transform
-      parent: 1
-      pos: -6.5,-2.5
-- proto: SalvageSpawnerScrapValuable
-  entities:
-  - uid: 458
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,-13.5
-- proto: SalvageSpawnerScrapValuable75
-  entities:
-  - uid: 450
-    components:
-    - type: Transform
-      parent: 1
-      pos: -11.5,-6.5
-  - uid: 451
-    components:
-    - type: Transform
-      parent: 1
-      pos: -8.5,-3.5
-  - uid: 499
-    components:
-    - type: Transform
-      parent: 1
-      pos: -17.5,-9.5
-  - uid: 500
-    components:
-    - type: Transform
-      parent: 1
-      pos: -16.5,-2.5
-- proto: SalvageSpawnerTreasureValuable
-  entities:
-  - uid: 462
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5,-5.5
 - proto: SeedExtractor
   entities:
   - uid: 446

@@ -1,17 +1,20 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 09/05/2026 14:50:38
-  entityCount: 2549
+  time: 12/07/2026 00:56:39
+  entityCount: 2547
 maps:
 - 1295
 grids:
 - 104
 orphans: []
 nullspace:
+- 26
+- 221
+- 284
 - 1759
 - 2257
 - 2291
@@ -21,9 +24,6 @@ nullspace:
 - 2525
 - 2527
 - 2528
-- 2529
-- 2530
-- 2531
 tilemap:
   0: Space
   14: FloorBar
@@ -888,6 +888,9 @@ entities:
     - type: GridSplitNode
     - type: ChunkContainer
       chunkEntities:
+      - 26
+      - 221
+      - 284
       - 1759
       - 2257
       - 2291
@@ -897,9 +900,6 @@ entities:
       - 2525
       - 2527
       - 2528
-      - 2529
-      - 2530
-      - 2531
   - uid: 1295
     components:
     - type: MetaData
@@ -9521,7 +9521,7 @@ entities:
       pos: 13.499366,-8.433407
 - proto: ChunkEntity
   entities:
-  - uid: 1759
+  - uid: 26
     components:
     - type: ChunkEntity
       root: 104
@@ -9683,7 +9683,7 @@ entities:
             angle: 4.71238898038469 rad
           decals:
             18: 24,-10
-  - uid: 2257
+  - uid: 221
     components:
     - type: ChunkEntity
       root: 104
@@ -9784,7 +9784,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             293: 24,-18
-  - uid: 2291
+  - uid: 284
     components:
     - type: ChunkEntity
       root: 104
@@ -9870,7 +9870,7 @@ entities:
             color: '#AB0000FF'
           decals:
             371: 20.568506,2.9319348
-  - uid: 2327
+  - uid: 1759
     components:
     - type: ChunkEntity
       root: 104
@@ -10172,7 +10172,7 @@ entities:
             337: 5,-9
             338: 5,-8
             360: 5,-7
-  - uid: 2463
+  - uid: 2257
     components:
     - type: ChunkEntity
       root: 104
@@ -10273,7 +10273,7 @@ entities:
           decals:
             227: 10,-18
             228: 10,-17
-  - uid: 2464
+  - uid: 2291
     components:
     - type: ChunkEntity
       root: 104
@@ -10360,7 +10360,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             24: -3.9999733,-6.081314
-  - uid: 2525
+  - uid: 2327
     components:
     - type: ChunkEntity
       root: 104
@@ -10404,7 +10404,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             23: -3.3477993,-19.991972
-  - uid: 2527
+  - uid: 2463
     components:
     - type: ChunkEntity
       root: 104
@@ -10492,7 +10492,7 @@ entities:
           decals:
             46: -4.0458164,7.6303444
             66: -1.9470882,14.409473
-  - uid: 2528
+  - uid: 2464
     components:
     - type: ChunkEntity
       root: 104
@@ -10609,7 +10609,7 @@ entities:
             37: 9.0946245,2.0440664
             59: 0.45371246,11.270374
             60: 9.166802,10.222887
-  - uid: 2529
+  - uid: 2525
     components:
     - type: ChunkEntity
       root: 104
@@ -10645,7 +10645,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             43: -2.8895664,16.211998
-  - uid: 2530
+  - uid: 2527
     components:
     - type: ChunkEntity
       root: 104
@@ -10686,7 +10686,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             77: 6.122473,18.001226
-  - uid: 2531
+  - uid: 2528
     components:
     - type: ChunkEntity
       root: 104
@@ -10804,7 +10804,7 @@ entities:
       parent: 104
       rot: -1.5707963267948966 rad
       pos: 14.5,-8.5
-- proto: computerBodyScanner
+- proto: ComputerBodyScanner
   entities:
   - uid: 2436
     components:
@@ -10928,14 +10928,14 @@ entities:
     - type: Transform
       parent: 104
       pos: 7.5,-4.5
-- proto: filingCabinetDrawer
+- proto: FilingCabinetDrawer
   entities:
   - uid: 1140
     components:
     - type: Transform
       parent: 104
       pos: -12.5,7.5
-- proto: filingCabinetDrawerRandom
+- proto: FilingCabinetDrawerRandom
   entities:
   - uid: 108
     components:
@@ -11227,13 +11227,6 @@ entities:
     - type: Transform
       parent: 104
       pos: 27.5,-18.5
-- proto: GravityGenerator
-  entities:
-  - uid: 291
-    components:
-    - type: Transform
-      parent: 104
-      pos: 22.5,-15.5
 - proto: Grille
   entities:
   - uid: 95
@@ -11506,12 +11499,6 @@ entities:
       parent: 104
       rot: 3.141592653589793 rad
       pos: -23.5,0.5
-  - uid: 3999
-    components:
-    - type: Transform
-      parent: 104
-      rot: 3.141592653589793 rad
-      pos: -15.5,0.5
   - uid: 1668
     components:
     - type: Transform
@@ -11536,6 +11523,12 @@ entities:
       parent: 104
       rot: 3.141592653589793 rad
       pos: 27.5,4.5
+  - uid: 3999
+    components:
+    - type: Transform
+      parent: 104
+      rot: 3.141592653589793 rad
+      pos: -15.5,0.5
 - proto: LockerSyndicatePersonalFilled
   entities:
   - uid: 178
@@ -11587,6 +11580,13 @@ entities:
     - type: Transform
       parent: 104
       pos: 3.5,-12.5
+- proto: MachineGravityGenerator
+  entities:
+  - uid: 291
+    components:
+    - type: Transform
+      parent: 104
+      pos: 22.5,-15.5
 - proto: MagazinePistolSubMachineGunPractice
   entities:
   - uid: 1648
@@ -14081,18 +14081,6 @@ entities:
     - type: Transform
       parent: 104
       pos: 3.0179763,-2.3124027
-- proto: ToyNuke
-  entities:
-  - uid: 26
-    components:
-    - type: Transform
-      parent: 104
-      pos: 4.4214306,-6.3946886
-  - uid: 284
-    components:
-    - type: Transform
-      parent: 104
-      pos: 12.453509,14.985125
 - proto: VendingMachineBoozeSyndicate
   entities:
   - uid: 1380

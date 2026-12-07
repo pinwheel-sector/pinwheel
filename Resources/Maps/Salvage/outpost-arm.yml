@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/22/2026 15:04:14
-  entityCount: 300
+  time: 12/07/2026 00:56:38
+  entityCount: 281
 maps: []
 grids:
 - 1
@@ -1154,13 +1154,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 1.5,11.5
-- proto: RandomSecurityCorpseSpawner
-  entities:
-  - uid: 109
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,8.5
 - proto: RandomSpawner
   entities:
   - uid: 86
@@ -1266,68 +1259,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 7.5,10.5
-- proto: ResearchDisk10000
-  entities:
-  - uid: 192
-    components:
-    - type: Transform
-      parent: 1
-      pos: 4.408811,14.491741
-- proto: SalvageCanisterSpawner
-  entities:
-  - uid: 82
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,8.5
-  - uid: 121
-    components:
-    - type: Transform
-      parent: 1
-      pos: 6.5,10.5
-- proto: SalvageLootSpawner
-  entities:
-  - uid: 193
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,16.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 80
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,3.5
-  - uid: 81
-    components:
-    - type: Transform
-      parent: 1
-      pos: 6.5,1.5
-  - uid: 120
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,6.5
-- proto: SalvageMobSpawner
-  entities:
-  - uid: 113
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,6.5
-  - uid: 114
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,9.5
-- proto: SalvageMobSpawner75
-  entities:
-  - uid: 115
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,10.5
 - proto: ShuttersNormal
   entities:
   - uid: 47
@@ -1451,54 +1382,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 5.5,5.5
-- proto: SpaceTickSpawner
-  entities:
-  - uid: 117
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5,1.5
-  - uid: 118
-    components:
-    - type: Transform
-      parent: 1
-      pos: 8.5,7.5
-  - uid: 119
-    components:
-    - type: Transform
-      parent: 1
-      pos: 8.5,2.5
-- proto: SpawnMobBearSalvage
-  entities:
-  - uid: 177
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,14.5
-  - uid: 178
-    components:
-    - type: Transform
-      parent: 1
-      pos: 6.5,14.5
-- proto: SpawnMobCobraSalvage
-  entities:
-  - uid: 83
-    components:
-    - type: Transform
-      parent: 1
-      pos: 6.5,7.5
-  - uid: 116
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,10.5
-- proto: SpawnMobShark
-  entities:
-  - uid: 181
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,18.5
 - proto: SteelBench
   entities:
   - uid: 110

@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/23/2026 11:55:28
-  entityCount: 205
+  time: 12/07/2026 00:56:38
+  entityCount: 199
 maps: []
 grids:
 - 1
@@ -1008,27 +1008,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 5.5,-4.5
-- proto: SalvageCanisterSpawner
-  entities:
-  - uid: 195
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,-7.5
-- proto: SalvageMobSpawner
-  entities:
-  - uid: 198
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,-3.5
-- proto: SalvageMobSpawner75
-  entities:
-  - uid: 199
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,-6.5
 - proto: ShuttleWindow
   entities:
   - uid: 53
@@ -1106,27 +1085,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 1.5,-1.5
-- proto: SpawnMobBearSalvage
-  entities:
-  - uid: 200
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,4.5
-- proto: SpawnMobCobraSalvage
-  entities:
-  - uid: 196
-    components:
-    - type: Transform
-      parent: 1
-      pos: 9.5,1.5
-- proto: SpawnMobSpiderSalvage
-  entities:
-  - uid: 197
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,0.5
 - proto: SubstationBasicEmpty
   entities:
   - uid: 113

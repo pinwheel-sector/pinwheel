@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/22/2026 14:55:00
-  entityCount: 278
+  time: 12/07/2026 00:56:39
+  entityCount: 273
 maps: []
 grids:
 - 289
@@ -918,7 +918,7 @@ entities:
     - type: Transform
       parent: 289
       pos: 12.48807,-1.4498396
-- proto: computerBodyScanner
+- proto: ComputerBodyScanner
   entities:
   - uid: 271
     components:
@@ -965,13 +965,6 @@ entities:
     - type: Transform
       parent: 289
       pos: 7.5,-1.5
-- proto: CrewMonitoringServerMachineCircuitboard
-  entities:
-  - uid: 285
-    components:
-    - type: Transform
-      parent: 289
-      pos: 11.494615,-10.515447
 - proto: EmergencyRollerBed
   entities:
   - uid: 280
@@ -1376,13 +1369,6 @@ entities:
     - type: Transform
       parent: 289
       pos: 10.5,-7.5
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 112
-    components:
-    - type: Transform
-      parent: 289
-      pos: 12.5,-11.5
 - proto: SawAdvanced
   entities:
   - uid: 277
@@ -1447,18 +1433,6 @@ entities:
     - type: Transform
       parent: 289
       pos: 1.5093136,-1.1307354
-- proto: SpawnMobBearSalvage
-  entities:
-  - uid: 137
-    components:
-    - type: Transform
-      parent: 289
-      pos: 9.5,-5.5
-  - uid: 141
-    components:
-    - type: Transform
-      parent: 289
-      pos: 4.5,-5.5
 - proto: SpawnMobCatBingus
   entities:
   - uid: 290
@@ -1473,13 +1447,6 @@ entities:
     - type: Transform
       parent: 289
       pos: 5.5,-1.5
-- proto: SpawnMobKangarooSalvage
-  entities:
-  - uid: 292
-    components:
-    - type: Transform
-      parent: 289
-      pos: 8.5,-9.5
 - proto: SpawnMobMedibot
   entities:
   - uid: 213

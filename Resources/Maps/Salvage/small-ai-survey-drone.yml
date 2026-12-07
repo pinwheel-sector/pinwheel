@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 289.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 08/22/2026 15:12:49
-  entityCount: 259
+  time: 12/07/2026 00:56:38
+  entityCount: 258
 maps: []
 grids:
 - 72
@@ -1070,13 +1070,6 @@ entities:
     - type: Transform
       parent: 72
       pos: 2.6812081,-1.7565112
-- proto: SalvageMaterialCrateSpawner
-  entities:
-  - uid: 253
-    components:
-    - type: Transform
-      parent: 72
-      pos: -2.5,-0.5
 - proto: ShardGlass
   entities:
   - uid: 248
