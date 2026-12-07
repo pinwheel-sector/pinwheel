@@ -1,14 +1,4 @@
-# This is a basic dictionary that maps old entity prototype ids to new ids. This only works for entity prototypes, and
-# is intended to allow maps to load without having to manually edit them. An empty or "null" string results in the
-# entity getting deleted.
-
-# e.g., you can swap all walls with windows and delete all tables by adding lines like:
-#
-# Window: WallSolid
-# WallSolid: Window
-# Table: null
-
-# 2026-09-16
+## backpacks
 ClothingBackpack: ClothingBackpackGeneric
 ClothingBackpackAtmospherics: ClothingBackpackEngineering
 ClothingBackpackBrigmedic: ClothingBackpackSecurity
@@ -62,7 +52,7 @@ ClothingBackpackSatchelScience: ClothingBackpackScienceSatchel
 ClothingBackpackSatchelSecurity: ClothingBackpackSecuritySatchel
 ClothingBackpackSatchelVirology: ClothingBackpackMedicalSatchel
 
-# 2026-09-17
+## ERT
 ClothingBackpackDeathSquad: null
 ClothingBackpackERTChaplain: null
 ClothingBackpackERTEngineer: null
@@ -101,98 +91,14 @@ ERTLeaderPDA: null
 ERTMedicPDA: null
 ERTSecurityPDA: null
 
-CratePermaEscapeSpawner: null
-CratePermaEscapeDigging: null
-CratePermaEscapeEVA: null
-CratePermaEscapeGun: null
-CratePermaEscapeBureacracy: null
-CratePermaEscapeLights: null
-CratePermaEscapeMats: null
-CratePermaEscapeGiftsFromSyndicate: null
-CratePermaEscapeMerc: null
-CratePermaEscapeComs: null
-CratePermaEscapeTowercap: null
+## ninja
+ClothingUniformJumpsuitNinja: null
 
-SpawnMobShark: null
-SalvageHumanCorpseSpawner: null
-SpawnMobBear: null
-SpawnMobHellspawn: null
-SpawnMobKangaroo: null
-SpawnMobSheepRainbow: null
-SpawnMobSheepSpace: null
-SpawnMobSyndicateFootsoldier: null
-SpawnMobSyndicateFootsoldierPilot: null
-SpawnMobXenoLonePraetorian: null
-RandomCargoCorpseSpawner: null
-RandomCommandCorpseSpawner: null
-RandomEngineerCorpseSpawner: null
-RandomMedicCorpseSpawner: null
-RandomScienceCorpseSpawner: null
-RandomSecurityCorpseSpawner: null
-RandomServiceCorpseSpawner: null
-
-CommandVisitorSpawner: null
-CossackSpawner: null
-VisitorCargoTechnicianSpawner: null
-VisitorClownSpawner: null
-SyndieVisitorSpawner: null
-SyndieSoldierSpawner: null
-SyndieSoldierTeamLeaderSpawner: null
-
-ComputerSalvageJobBoard: null
-SalvageJobBoardComputerCircuitboard: null
-ComputerSalvageExpedition: null
-SalvageExpeditionsComputerCircuitboard: null
-
-SalvageLocator: null
-SalvageMagnet: null
-SalvageMagnetMachineCiruitboard: null
-
-BiomassReclaimer: null
-CloningPod: null
-ComputerCloningConsole: null
-MedicalScanner: null
-
-# 2026-09-23
-FoamCrossbow: null
-WeaponRifleFoam: null
-BoxDonkSoftBox: null
-BoxDonkSoftBase: null
-MagazineFoamBox: null
-BulletFoam: null
-GrenadeFoamDart: null
-CrateFunFoamGuns: null
-
-RevolverCapGun: null
-RevolverCapGunFake: null
-CartridgeCap: null
-BoxCartridgeCap: null
-SpeedLoaderCap: null
-Capfruit: null
-FoodRealCapfruit: null
-FoodFakeCapfruit: null
-FakeCapfruitPlants: null
-RealCapfruitPlants: null
-RealCapfruitSeeds: null
-
-FoamBlade: null
-FoamCutlass: null
-ToySword: null
-ToyHammer: null
-CardSword: null
-
-CardHelmet: null
-CardArmour: null
-CardShield: null
-
-SnapPop: null
-SnapPopBox: null
-SnapPopExplosive: null
-
-WebShield: null
-
-SingularityToy: null
-TeslaToy: null
-ToyNuke: null
-PonderingOrb: null
-PonderingOrbWizard: null
+## wizard
+SuitStorageWizard: null
+ClothingBeltWand: null
+ClothingBeltWandFilled: null
+ClothingHeadsetAltWizard: null
+ClothingHeadsetWizard: null
+WizardIDCard: null
+WizardPDA: null
