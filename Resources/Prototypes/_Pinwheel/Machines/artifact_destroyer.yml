@@ -77,6 +77,19 @@
     guides: [ Xenoarchaeology ] # TODO: not that
 
 - type: entity
+  parent: BaseMachineCircuitboard
+  id: BoardArtifactDestroyer
+  name: artifact destroyer machine board
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: MachineArtifactDestroyer
+    stackRequirements: # TODO: nonsense
+      Glass: 5
+      Steel: 5
+
+- type: entity
   parent: BaseComputer
   id: ComputerArtifactDestroyer
   name: artifact destroyer console
@@ -119,6 +132,16 @@
   - type: AlienDestroyerConsole
   - type: GuideHelp
     guides: [ Xenoarchaeology ] # TODO: i seriously need to rewrite the guidebook
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: BoardComputerArtifactDestroyer
+  name: artifact destroyer computer board
+  components:
+  - type: Sprite
+    state: cpu_science
+  - type: ComputerBoard
+    prototype: ComputerArtifactDestroyer
 
 # device ports
 - type: sourcePort
