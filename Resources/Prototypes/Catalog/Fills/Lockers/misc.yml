@@ -152,7 +152,6 @@
   table: !type:GroupSelector
     children:
     - id: ClothingHandsGlovesColorYellow
-    - id: DrinkSpaceLube
     - id: WelderIndustrial
     - id: ClothingHeadHatWeldingMaskFlame
     - id: PowerCellMedium
@@ -186,7 +185,6 @@
     children:
     - id: CyberPen
     - id: CigPackSyndicate
-    - id: SoapSyndie
     - id: SyndicatePersonalAI
     - id: UplinkLighterBox
 

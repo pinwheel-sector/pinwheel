@@ -250,8 +250,6 @@
     - id: BarberScissors
     - id: SprayFlowerPin
     - id: ClothingShoesSkates
-    - id: CrazyGlue
-    - id: CrazyLube
     - !type:NestedSelector
       tableId: AllBoardGamesTable
     - !type:GroupSelector # Where there's Chips there's Dips

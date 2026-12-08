@@ -478,7 +478,6 @@
   recognizable: true
   meltingPoint: 0.0
   boilingPoint: 100.0
-  friction: 0.05 # Copied from Ice Crust
   metabolisms:
     Digestion:
       effects:
