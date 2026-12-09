@@ -41,6 +41,7 @@ using Content.Shared.Timing.Components;
 using Content.Shared.Timing.Systems;
 using Robust.Shared.Collections;
 using Robust.Shared.Map.Enumerators;
+using Content.Shared.Examine; // Pinwheel
 
 namespace Content.Shared.Storage.EntitySystems;
 
@@ -167,6 +168,16 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
         CacheDefaultStorageSize();
     }
+
+    // Pinwheel-stt
+    [SubscribeLocalEvent]
+    private void OnExamine(Entity<StorageComponent> ent, ref ExaminedEvent args)
+    {
+        args.PushMarkup(Loc.GetString("storage-component-on-examine-size",
+            ("size", ItemSystem.GetItemSizeLocale(GetMaxItemSize((ent.Owner, ent.Comp))))),
+            priority: -3); // 1 less than ItemComp
+    }
+    // Pinwheel-end
 
     private void OnItemSizeChanged(ref ItemSizeChangedEvent ev)
     {
