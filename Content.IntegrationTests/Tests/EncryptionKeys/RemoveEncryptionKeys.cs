@@ -12,9 +12,9 @@ public sealed class RemoveEncryptionKeys : InteractionTest
     private static readonly EntProtoId Headset = "ClothingHeadsetGrey";
     private static readonly EntProtoId TelecomServer = "TelecomServerFilled";
     private static readonly EntProtoId MachineFrame = "MachineFrame";
-    private static readonly EntProtoId CommonKey = "EncryptionKeyCommon";
+    private static readonly EntProtoId SecurityKey = "EncryptionKeySecurity";
     private static readonly EntProtoId CentComKey = "EncryptionKeyCentCom";
-    private static readonly ProtoId<RadioChannelPrototype> CommonChannel = "Common";
+    private static readonly ProtoId<RadioChannelPrototype> SecurityChannel = "Security";
     private static readonly ProtoId<RadioChannelPrototype> CentComChannel = "CentCom";
 
     [Test]
@@ -26,8 +26,8 @@ public sealed class RemoveEncryptionKeys : InteractionTest
         using (Assert.EnterMultipleScope())
         {
             Assert.That(comp.KeyContainer.ContainedEntities, Has.Count.EqualTo(1));
-            Assert.That(comp.DefaultChannel, Is.EqualTo(CommonChannel));
-            Assert.That(comp.Channels, Is.EqualTo([CommonChannel]));
+            Assert.That(comp.DefaultChannel, Is.EqualTo(SecurityChannel));
+            Assert.That(comp.Channels, Is.EqualTo([SecurityChannel]));
         }
 
         // Remove the key
@@ -40,7 +40,7 @@ public sealed class RemoveEncryptionKeys : InteractionTest
         }
 
         // Check that the key was ejected and not just deleted or something.
-        await AssertEntityLookup((CommonKey, 1));
+        await AssertEntityLookup((SecurityKey, 1));
 
         // Re-insert a key.
         await InteractUsing(CentComKey);
