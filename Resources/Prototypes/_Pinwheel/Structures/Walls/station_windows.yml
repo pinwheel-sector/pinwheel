@@ -1,22 +1,22 @@
-# StructureWindowframeSteelBroken
-# StructureWindowframeSteel
-# StructureWindowframeSteelReinforced
+# StructureFrameSteelBroken
+# StructureFrameSteel
+# StructureFrameSteelReinforced
 # StructureWindowGlass
 # StructureWindowGlassReinforced
-# GraphStationWindowframe
+# GraphStationFrame
 # a bunch of moribund construction bullshit
 
-## Windowframes
+## Frames
 - type: entity
   parent:
   - BaseStructureGirder
   - StructureHealthBarrierWeak
-  id: StructureWindowframeSteelBroken
+  id: StructureFrameSteelBroken
   name: broken window frame
   description: "A thin structural assmebly made of steel.\nIt's completely wrecked, it won't be holding any panes of glass until it's scrapped and remade."
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/windowframe_steel_broken.rsi
+    sprite: _Pinwheel/Structures/Walls/frame_steel_broken.rsi
   - type: Fixtures
     fixtures:
       fix1:
@@ -27,8 +27,8 @@
         density: 60
         hard: false
   - type: Construction
-    graph: GraphStationWindowframe
-    node: NodeWindowframeBroken
+    graph: GraphStationFrame
+    node: NodeFrameBroken
   - type: Destructible
     thresholds:
     - trigger:
@@ -48,15 +48,15 @@
   parent:
   - BaseStructureGirder
   - StructureHealthBarrierWeak
-  id: StructureWindowframeSteel
+  id: StructureFrameSteel
   name: window frame
   description: "A thin structural assembly made of steel.\nIt's waiting for panes of glass to slot into it."
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/windowframe_steel.rsi
+    sprite: _Pinwheel/Structures/Walls/frame_steel.rsi
   - type: Construction
-    graph: GraphStationWindowframe
-    node: NodeWindowframeSteel
+    graph: GraphStationFrame
+    node: NodeFrameSteel
   - type: Fixtures
     fixtures:
       fix1:
@@ -74,21 +74,21 @@
       behaviors:
       - *SoundMetalBreak
       - !type:ChangeConstructionNodeBehavior
-        node: NodeWindowframeBroken
+        node: NodeFrameBroken
 
 - type: entity
   parent:
   - BaseStructureGirder
   - StructureHealthBarrierWeak
-  id: StructureWindowframeSteelReinforced
+  id: StructureFrameSteelReinforced
   name: reinforced window frame
   description: "A thin structural assembly made of steel, meshed with extra rods.\nIt's waiting for panes of glass to slot into it."
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/windowframe_steel_reinforced.rsi
+    sprite: _Pinwheel/Structures/Walls/frame_steel_reinforced.rsi
   - type: Construction
-    graph: GraphStationWindowframe
-    node: NodeWindowframeReinforced
+    graph: GraphStationFrame
+    node: NodeFrameReinforced
   - type: Fixtures
     fixtures:
       fix1:
@@ -105,7 +105,7 @@
       behaviors:
       - *SoundMetalBreak
       - !type:ChangeConstructionNodeBehavior
-        node: NodeWindowframeSteel
+        node: NodeFrameSteel
 
 ## Windows
 - type: entity
@@ -119,7 +119,7 @@
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/window_glass.rsi
   - type: Construction
-    graph: GraphStationWindowframe
+    graph: GraphStationFrame
     node: NodeWindowGlass
   - type: Destructible
     thresholds:
@@ -131,7 +131,7 @@
         sound:
           collection: WindowShatter
       - !type:ChangeConstructionNodeBehavior
-        node: NodeWindowframeSteel
+        node: NodeFrameSteel
       - !type:SpawnEntitiesBehavior
         spawn:
           ShardGlass:
@@ -159,7 +159,7 @@
           -1: { visible: false }
           1: { state: deconstruct, visible: true } # TODO: ridiculous placeholder sprite
   - type: Construction
-    graph: GraphStationWindowframe
+    graph: GraphStationFrame
     node: NodeWindowReinforced
   - type: Destructible
     thresholds:
@@ -168,7 +168,7 @@
         damage: 120
       behaviors:
       - !type:ChangeConstructionNodeBehavior
-        node: NodeWindowframeReinforced
+        node: NodeFrameReinforced
       - *SoundWindowShatter
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -178,12 +178,12 @@
 
 ## Construction
 - type: constructionGraph
-  id: GraphStationWindowframe
+  id: GraphStationFrame
   start: start
   graph:
     - node: start
       edges:
-        - to: NodeWindowframeSteel
+        - to: NodeFrameSteel
           completed:
             - !type:SnapToGrid
               southRotation: true
@@ -192,8 +192,8 @@
               amount: 2
               doAfter: 1
 
-    - node: NodeWindowframeBroken
-      entity: StructureWindowframeSteelBroken
+    - node: NodeFrameBroken
+      entity: StructureFrameSteelBroken
       edges:
         - to: start
           completed:
@@ -205,8 +205,8 @@
             - tool: Welding
               doAfter: 2
 
-    - node: NodeWindowframeSteel
-      entity: StructureWindowframeSteel
+    - node: NodeFrameSteel
+      entity: StructureFrameSteel
       edges:
         - to: start
           completed:
@@ -227,7 +227,7 @@
               amount: 2
               doAfter: 2
 
-        - to: NodeWindowframeReinforced
+        - to: NodeFrameReinforced
           completed:
             - !type:SnapToGrid
               southRotation: false
@@ -239,7 +239,7 @@
     - node: NodeWindowGlass
       entity: StructureWindowGlass
       edges:
-        - to: NodeWindowframeSteel
+        - to: NodeFrameSteel
           completed:
             - !type:GivePrototype
               prototype: SheetGlass1
@@ -248,8 +248,8 @@
             - tool: Welding
               doAfter: 5
 
-    - node: NodeWindowframeReinforced
-      entity: StructureWindowframeSteelReinforced
+    - node: NodeFrameReinforced
+      entity: StructureFrameSteelReinforced
       edges:
         - to: NodeWindowReinforced
           completed:
@@ -260,7 +260,7 @@
               amount: 2
               doAfter: 2
 
-        - to: NodeWindowframeSteel
+        - to: NodeFrameSteel
           completed:
             - !type:SnapToGrid
               southRotation: true
@@ -274,7 +274,7 @@
     - node: NodeWindowReinforced
       entity: StructureWindowGlassReinforced
       edges:
-        - to: NodeWindowframeReinforced
+        - to: NodeFrameReinforced
           completed:
             - !type:GivePrototype
               prototype: SheetGlass1
@@ -291,21 +291,21 @@
 
 - type: construction
   parent: BaseStructureFullTile
-  id: ConstructionWindowframe
-  graph: GraphStationWindowframe
-  targetNode: NodeWindowframeSteel
+  id: ConstructionFrame
+  graph: GraphStationFrame
+  targetNode: NodeFrameSteel
 
 - type: construction
-  parent: ConstructionWindowframe
-  id: ConstructionWindowframeSteelReinforced
-  targetNode: NodeWindowframeReinforced
+  parent: ConstructionFrame
+  id: ConstructionFrameSteelReinforced
+  targetNode: NodeFrameReinforced
 
 - type: construction
-  parent: ConstructionWindowframe
+  parent: ConstructionFrame
   id: ConstructionWindowGlass
   targetNode: NodeWindowGlass
 
 - type: construction
-  parent: ConstructionWindowframe
+  parent: ConstructionFrame
   id: ConstructionWindowGlassReinforced
   targetNode: NodeWindowReinforced

@@ -76,9 +76,6 @@
     states:
     - !type:CornerSpriteSmoothing
       mask: [ walls ]
-      altMask:
-      - doors
-      - walls
       base: wall
 
 - type: entity
@@ -295,6 +292,4 @@
     states:
     - !type:CornerSpriteSmoothing
       mask: [ windows ]
-      altMask:
-      - windows
       base: window
