@@ -145,6 +145,7 @@
 
 - type: entity
   parent:
+  - BaseDeltaPressureReinforcedGlass
   - BaseStructureWindow
   - PropDestructibleOverkillWeakBuffer
   - PropIconSmoothWindow
@@ -160,6 +161,8 @@
         SteelReinforcedWallVisualLayers.Deconstruction:
           -1: { visible: false }
           1: { state: deconstruct, visible: true } # TODO: ridiculous placeholder sprite
+  - type: Damageable
+    damageModifierSet: GlassReinforcedMod
   - type: Construction
     graph: GraphStationFrame
     node: NodeWindowReinforced
@@ -180,6 +183,7 @@
 
 - type: entity
   parent:
+  - BaseDeltaPressureReinforcedPlasma
   - BaseStructureWindow
   - PropDestructibleOverkillWeakBuffer
   - PropIconSmoothWindow
@@ -195,6 +199,8 @@
         SteelReinforcedWallVisualLayers.Deconstruction:
           -1: { visible: false }
           1: { state: deconstruct, visible: true } # TODO: ridiculous placeholder sprite
+  - type: Damageable
+    damageModifierSet: GlassReinforcedPlasmaMod
   - type: RadiationBlocker
     resistance: 2
   - type: Construction
@@ -217,6 +223,7 @@
 
 - type: entity
   parent:
+  - BaseDeltaPressureReinforcedPlasma
   - BaseStructureWindow
   - PropDestructibleOverkillWeakBuffer
   - PropIconSmoothWindow
@@ -232,6 +239,8 @@
         SteelReinforcedWallVisualLayers.Deconstruction:
           -1: { visible: false }
           1: { state: deconstruct, visible: true } # TODO: ridiculous placeholder sprite
+  - type: Damageable
+    damageModifierSet: GlassReinforcedMod
   - type: RadiationBlocker
     resistance: 3
   - type: Construction

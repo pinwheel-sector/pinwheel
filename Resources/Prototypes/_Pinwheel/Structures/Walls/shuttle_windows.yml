@@ -88,6 +88,8 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/window_shuttle.rsi
+  - type: Damageable
+    damageModifierSet: PlasteelMod
   - type: Construction
     graph: GraphShuttleFrame
     node: NodeWindowShuttle

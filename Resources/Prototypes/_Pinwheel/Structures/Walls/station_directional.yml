@@ -177,6 +177,7 @@
 
 - type: entity
   parent:
+  - BaseDeltaPressureReinforcedGlassQuarter
   - BaseStructureWindow
   - PropDestructibleOverkillWeakBuffer
   - StructureHealthBarrier
@@ -203,6 +204,8 @@
         density: *GlassDensity
   - type: Transform
     noRot: false
+  - type: Damageable
+    damageModifierSet: GlassReinforcedMod
   - type: Airtight
     noAirWhenFullyAirBlocked: false
     airBlockedDirection: [ South ]
@@ -226,6 +229,7 @@
 
 - type: entity
   parent:
+  - BaseDeltaPressureReinforcedPlasmaQuarter
   - BaseStructureWindow
   - PropDestructibleOverkillWeakBuffer
   - StructureHealthBarrier
@@ -250,6 +254,8 @@
         mask: [ MachineMask ]
         layer: [ GlassLayer ]
         density: *GlassDensity
+  - type: Damageable
+    damageModifierSet: GlassReinforcedPlasmaMod
   - type: Transform
     noRot: false
   - type: Airtight
@@ -277,6 +283,7 @@
 
 - type: entity
   parent:
+  - BaseDeltaPressureReinforcedPlasmaQuarter
   - BaseStructureWindow
   - PropDestructibleOverkillWeakBuffer
   - StructureHealthBarrier
@@ -303,6 +310,8 @@
         density: *GlassDensity
   - type: Transform
     noRot: false
+  - type: Damageable
+    damageModifierSet: GlassReinforcedMod
   - type: Airtight
     noAirWhenFullyAirBlocked: false
     airBlockedDirection: [ South ]

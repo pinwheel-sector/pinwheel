@@ -88,6 +88,8 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/window_plastitanium.rsi
+  - type: Damageable
+    damageModifierSet: PlastitaniumMod
   - type: Construction
     graph: GraphPlastitaniumFrame
     node: NodeWindowPlastitanium
