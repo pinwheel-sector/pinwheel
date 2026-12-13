@@ -9,7 +9,7 @@
   components:
   # visual
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/anomaly_generator.rsi
+    sprite: _Pinwheel/Machines/anomaly_generator.rsi
     offset: 0,1
     drawdepth: Mobs
     layers:
@@ -142,12 +142,12 @@
 - type: soundCollection
   id: AnomalyGeneratorAmbientBase
   files:
-  - /Audio/_Pinwheel/Structures/Machines/Anomaly_Generator/ambient_base.ogg
+  - /Audio/_Pinwheel/Machines/Anomaly_Generator/ambient_base.ogg
 
 - type: soundCollection
   id: AnomalyGeneratorAmbientSabotage
   files:
-  - /Audio/_Pinwheel/Structures/Machines/Anomaly_Generator/ambient_sabotage.ogg
+  - /Audio/_Pinwheel/Machines/Anomaly_Generator/ambient_sabotage.ogg
 
 - type: soundCollection
   id: AnomalyGeneratorAnnouncement
@@ -157,7 +157,7 @@
 - type: soundCollection
   id: AnomalyGeneratorGenerating
   files:
-  - /Audio/_Pinwheel/Structures/Machines/Anomaly_Generator/generating.ogg
+  - /Audio/_Pinwheel/Machines/Anomaly_Generator/generating.ogg
 
 - type: soundCollection
   id: AnomalyGeneratorGeneratingFinish
