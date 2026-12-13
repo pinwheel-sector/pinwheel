@@ -1,0 +1,153 @@
+# StructureFrameShuttleBroken
+# StructureFrameShuttle
+# StructureWindowShuttle
+# GraphShuttleFrame
+
+## Frames
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - StructureHealthBarrierStrong
+  id: StructureFrameShuttleBroken
+  categories: [ HideSpawnMenu ]
+  name: broken shuttle window frame
+  description: "A thin structural assmebly made of steel.\nIt's completely wrecked, it won't be holding any panes of glass until it's scrapped and remade."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/frame_steel_broken.rsi
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ MachineMask ]
+        layer: &FrameLayer [ HighImpassable, MidImpassable, LowImpassable ]
+        density: 60
+        hard: false
+  - type: Construction
+    graph: GraphShuttleFrame
+    node: NodeFrameBroken
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - &SoundMetalBreak !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 2
+
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - PropDestructibleOverkillWeakBuffer
+  - StructureHealthBarrierStrong
+  id: StructureFrameShuttle
+  categories: [ HideSpawnMenu ]
+  name: shuttle window frame
+  description: "A thin structural assembly made of steel.\nIt's waiting for panes of glass to slot into it."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/frame_steel.rsi
+  - type: Construction
+    graph: GraphShuttleFrame
+    node: NodeFrameShuttle
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ MachineMask ]
+        layer: *FrameLayer
+        density: 60
+        hard: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - *SoundMetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameBroken
+
+## Windows
+- type: entity
+  parent:
+  - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
+  - PropIconSmoothWindow
+  - StructureHealthBarrierStrong
+  id: StructureWindowShuttle
+  name: shuttle window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/window_shuttle.rsi
+  - type: Construction
+    graph: GraphShuttleFrame
+    node: NodeWindowShuttle
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - &SoundWindowShatter !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameShuttle
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 0
+            max: 2
+
+## Construction
+- type: constructionGraph
+  id: GraphShuttleFrame
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: NodeFrameShuttle
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Steel
+              amount: 2
+              doAfter: 1
+
+    - node: NodeFrameBroken
+      entity: StructureFrameShuttleBroken
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Welding
+              doAfter: 2
+
+    - node: NodeFrameShuttle
+      entity: StructureFrameShuttle
+      edges:
+        - to: NodeWindowShuttle
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Glass
+              amount: 2
+              doAfter: 2
+
+    - node: NodeWindowShuttle
+      entity: StructureWindowShuttle

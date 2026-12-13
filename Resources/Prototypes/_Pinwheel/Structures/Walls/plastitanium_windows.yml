@@ -1,0 +1,153 @@
+# StructureFramePlastitaniumBroken
+# StructureFramePlastitanium
+# StructureWindowPlastitanium
+# GraphPlastitaniumFrame
+
+## Frames
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - StructureHealthBarrierStrong
+  id: StructureFramePlastitaniumBroken
+  categories: [ HideSpawnMenu ]
+  name: broken plastitanium window frame
+  description: "A thin structural assmebly made of steel.\nIt's completely wrecked, it won't be holding any panes of glass until it's scrapped and remade."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/frame_steel_broken.rsi
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ MachineMask ]
+        layer: &FrameLayer [ HighImpassable, MidImpassable, LowImpassable ]
+        density: 60
+        hard: false
+  - type: Construction
+    graph: GraphPlastitaniumFrame
+    node: NodeFrameBroken
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - &SoundMetalBreak !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 2
+
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - PropDestructibleOverkillWeakBuffer
+  - StructureHealthBarrierStrong
+  id: StructureFramePlastitanium
+  categories: [ HideSpawnMenu ]
+  name: plastitanium window frame
+  description: "A thin structural assembly made of steel.\nIt's waiting for panes of glass to slot into it."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/frame_steel.rsi
+  - type: Construction
+    graph: GraphPlastitaniumFrame
+    node: NodeFramePlastitanium
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ MachineMask ]
+        layer: *FrameLayer
+        density: 60
+        hard: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - *SoundMetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameBroken
+
+## Windows
+- type: entity
+  parent:
+  - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
+  - PropIconSmoothWindow
+  - StructureHealthBarrierStrong
+  id: StructureWindowPlastitanium
+  name: plastitanium window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/window_plastitanium.rsi
+  - type: Construction
+    graph: GraphPlastitaniumFrame
+    node: NodeWindowPlastitanium
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - &SoundWindowShatter !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFramePlastitanium
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 0
+            max: 2
+
+## Construction
+- type: constructionGraph
+  id: GraphPlastitaniumFrame
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: NodeFramePlastitanium
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Steel
+              amount: 2
+              doAfter: 1
+
+    - node: NodeFrameBroken
+      entity: StructureFramePlastitaniumBroken
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Welding
+              doAfter: 2
+
+    - node: NodeFramePlastitanium
+      entity: StructureFramePlastitanium
+      edges:
+        - to: NodeWindowPlastitanium
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Glass
+              amount: 2
+              doAfter: 2
+
+    - node: NodeWindowPlastitanium
+      entity: StructureWindowPlastitanium

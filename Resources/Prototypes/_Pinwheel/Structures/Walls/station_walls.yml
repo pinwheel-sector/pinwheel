@@ -3,6 +3,7 @@
 # StructureGirderReinforced
 # StructureWallSteel
 # StructureWallReinforced
+# StructureWallWood
 # GraphStationGirder
 # a bunch of moribund construction bullshit
 
@@ -130,10 +131,6 @@
           SheetSteel1:
             min: 0
             max: 1
-  - type: RCDDeconstructable
-    cost: 6
-    delay: 8
-    fx: EffectRCDDeconstruct8
 
 - type: entity
   parent: StructureWallSteel
@@ -196,6 +193,41 @@
   # fgs
   # fds
 
+- type: entity
+  parent:
+  - BaseStructureWallPinwheel
+  - PropIconSmoothWall
+  - StructureHealthWallWeak
+  id: StructureWallWood
+  name: wood wall
+  description: "Keeps the air in and the space out.\nHopefully."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/wall_wood.rsi
+  - type: Construction
+    graph: GraphStationGirder
+    node: NodeWallWood
+  - type: Damageable
+    damageModifierSet: WoodMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroyHeavy
+          params:
+            volume: -4
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeGirderSteel
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 0
+            max: 1
+
 ## Construction
 - type: constructionGraph
   id: GraphStationGirder
@@ -247,10 +279,31 @@
               amount: 2
               doAfter: 2
 
+        - to: NodeWallWood
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 2
+
         - to: NodeGirderReinforced
           completed:
             - !type:SnapToGrid
               southRotation: false
+          steps:
+            - material: Plasteel
+              amount: 2
+              doAfter: 2
+
+    - node: NodeGirderReinforced
+      entity: StructureGirderReinforced
+      edges:
+        - to: NodeWallReinforced
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
           steps:
             - material: Plasteel
               amount: 2
@@ -268,17 +321,17 @@
             - tool: Welding
               doAfter: 10
 
-    - node: NodeGirderReinforced
-      entity: StructureGirderReinforced
+    - node: NodeWallWood
+      entity: StructureWallWood
       edges:
-        - to: NodeWallReinforced
+        - to: NodeGirderSteel
           completed:
-            - !type:SnapToGrid
-              southRotation: true
-          steps:
-            - material: Plasteel
+            - !type:GivePrototype
+              prototype: MaterialWoodPlank1
               amount: 2
-              doAfter: 2
+          steps:
+            - tool: Prying
+              doAfter: 10
 
         - to: NodeGirderSteel
           completed:

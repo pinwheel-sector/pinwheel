@@ -9,16 +9,24 @@
 
 ## walls
 
-#Girder:                 StructureGirderSteel
-#ReinforcedGirder:       StructureGirderReinforced
+#Girder:                                 StructureGirderSteel
+#ReinforcedGirder:                       StructureGirderReinforced
 
-#WallSolid:              StructureWallSteel
-#WallSolidDiagonal:      StructureWallSteel
-#WallSolidRust:          StructureWallSteelRust
+#WallSolid:                              StructureWallSteel
+#WallSolidDiagonal:                      StructureWallSteel
+#WallSolidRust:                          StructureWallSteelRust
 
-#WallReinforced:         StructureWallReinforced
-#WallReinforcedDiagonal: StructureWallReinforced
-#WallReinforcedRust:     StructureWallReinforcedRust
+#WallReinforced:                         StructureWallReinforced
+#WallReinforcedDiagonal:                 StructureWallReinforced
+#WallReinforcedRust:                     StructureWallReinforcedRust
+
+#WallShuttle:                            StructureWallShuttle
+#WallShuttleDiagonal:                    StructureWallShuttle
+
+#WallPlastitanium:                       StructureWallPlastitainum
+#WallPlastitaniumDiagonal:               StructureWallPlastitanium
+#WallPlastitaniumIndestructible:         StructureWallPlastitainum
+#WallPlastitaniumDiagonalIndestructible: StructureWallPlastitanium
 
 ## windows
 
@@ -34,11 +42,16 @@
 #ReinforcedPlasmaWindow:                   StructureWindowPlasma
 #ReinforcedPlasmaWindowDiagonal:           StructureWindowPlasma
 
-#UraniumWindow:                            StructureWindowPlasma
-#UraniumWindowDiagonal:                    StructureWindowPlasma
+#UraniumWindow:                            StructureWindowUranium
+#UraniumWindowDiagonal:                    StructureWindowUranium
 
-#ReinforcedUraniumWindow:                  StructureWindowPlasma
-#ReinforcedUraniumWindowDiagonal:          StructureWindowPlasma
+#ReinforcedUraniumWindow:                  StructureWindowUranium
+#ReinforcedUraniumWindowDiagonal:          StructureWindowUranium
+
+#PlastitaniumWindow:                       StructureWindowPlastitanium
+#PlastitaniumWindowDiagonal:               StructureWindowPlastitanium
+#PlastitaniumWindowIndestructible:         StructureWindowPlastitanium
+#PlastitaniumWindowDiagonalIndestructible: StructureWindowPlastitanium
 
 #WindowDirectional:                        StructureThindowGlass
 #WindowDirectionalCorner:                  null
