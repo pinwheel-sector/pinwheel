@@ -7,7 +7,7 @@
   components:
   # visual
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/mail_teleporter.rsi
+    sprite: _Pinwheel/Machines/mail_teleporter.rsi
     snapCardinals: true
     layers:
     - state: base
@@ -104,7 +104,7 @@
 - type: soundCollection
   id: MailboxAmbientSabotage
   files:
-  - /Audio/_Pinwheel/Structures/Machines/Mailbox/ambient_sabotage.ogg
+  - /Audio/_Pinwheel/Machines/Mailbox/ambient_sabotage.ogg
 
 - type: soundCollection
   id: MailboxSabotageInsert

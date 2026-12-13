@@ -67,6 +67,7 @@ PonderingOrbWizard: null
 AlertEssenceSpriteView: null # this should not have been serializable in the first place
 MoproachShoes: null
 ToyWeaponSpawner90: null
+RandomSlip100: null
 
 CratePermaEscapeSpawner: null
 CratePermaEscapeDigging: null
@@ -88,4 +89,16 @@ SyndieVisitorSpawner: null
 SyndieSoldierSpawner: null
 SyndieSoldierTeamLeaderSpawner: null
 
+SoapSyndie: null
+SoapOmega: null
+SlipocalypseClusterSoap: null
+TrashBananaPeelExplosive: null
+ClusterBananaPeel: null
+
+CrazyLube: null
+CrazyGlue: null
+DrinkSpaceLube: null
+DrinkSpaceGlue: null
+
 SpawnMobHonkBot: null
+HoloprojectorClownBorg: null

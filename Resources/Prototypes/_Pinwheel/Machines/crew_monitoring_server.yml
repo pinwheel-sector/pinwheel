@@ -8,7 +8,7 @@
   components:
   # visual
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/server.rsi
+    sprite: _Pinwheel/Machines/server.rsi
     layers:
     - state: base
     - state: disk
