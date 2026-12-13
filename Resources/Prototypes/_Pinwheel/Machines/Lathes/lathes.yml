@@ -8,7 +8,7 @@
   components:
   # visual
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/Lathes/uniform.rsi # i bulldozed the generic lathes and this'll do
+    sprite: _Pinwheel/Machines/Lathes/uniform.rsi # i bulldozed the generic lathes and this'll do
     snapCardinals: true
     layers:
     - state: base-idle
@@ -89,7 +89,7 @@
   name: cargo techfab
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/Lathes/techfab.rsi
+    sprite: _Pinwheel/Machines/Lathes/techfab.rsi
     layers:
     - state: base-idle
     - map: [ "enum.LatheVisualLayers.IsRunning" ]
@@ -131,7 +131,7 @@
   name: engineering techfab
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/Lathes/techfab.rsi
+    sprite: _Pinwheel/Machines/Lathes/techfab.rsi
     layers:
     - state: base-idle
     - map: [ "enum.LatheVisualLayers.IsRunning" ]
@@ -174,7 +174,7 @@
   name: medical techfab
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/Lathes/techfab.rsi
+    sprite: _Pinwheel/Machines/Lathes/techfab.rsi
     layers:
     - state: base-idle
     - map: [ "enum.LatheVisualLayers.IsRunning" ]
@@ -216,7 +216,7 @@
   name: science techfab
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/Lathes/techfab.rsi
+    sprite: _Pinwheel/Machines/Lathes/techfab.rsi
     layers:
     - state: base-idle
     - map: [ "enum.LatheVisualLayers.IsRunning" ]
@@ -258,7 +258,7 @@
   name: security techfab
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/Lathes/techfab.rsi
+    sprite: _Pinwheel/Machines/Lathes/techfab.rsi
     layers:
     - state: base-idle
     - map: [ "enum.LatheVisualLayers.IsRunning" ]
@@ -300,7 +300,7 @@
   name: service techfab
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/Lathes/techfab.rsi
+    sprite: _Pinwheel/Machines/Lathes/techfab.rsi
     layers:
     - state: base-idle
     - map: [ "enum.LatheVisualLayers.IsRunning" ]
@@ -345,7 +345,7 @@
   description: Converts plants into biomass, which can be used to construct useful items.
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/Lathes/biogenerator.rsi
+    sprite: _Pinwheel/Machines/Lathes/biogenerator.rsi
   - type: Machine
     board: BoardLatheBiogenerator
   - type: ProduceMaterialExtractor
@@ -385,7 +385,7 @@
   description: This is a cutter. It cuts. Add variety to your station floor with eye-pleasing patterns! Don't stick your fingers in.
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/Lathes/cutter.rsi
+    sprite: _Pinwheel/Machines/Lathes/cutter.rsi
   - type: Machine
     board: BoardLatheCutter
   - type: Lathe
@@ -422,7 +422,7 @@
   description: Creates parts for robotics and other mechanical needs. # who wrote this shit?
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/Lathes/robotics.rsi
+    sprite: _Pinwheel/Machines/Lathes/robotics.rsi
   - type: Machine
     board: BoardLatheRobotics
   - type: Lathe
@@ -451,7 +451,7 @@
   description: Prints new or replacement uniforms.
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/Lathes/uniform.rsi
+    sprite: _Pinwheel/Machines/Lathes/uniform.rsi
   - type: Machine
     board: BoardLatheUniform
   - type: Lathe
