@@ -1,8 +1,8 @@
 # StructureGirderSteelBroken
 # StructureGirderSteel
-# StructureGirderSteelReinforced
+# StructureGirderReinforced
 # StructureWallSteel
-# StructureWallSteelReinforced
+# StructureWallReinforced
 # GraphStationGirder
 # a bunch of moribund construction bullshit
 
@@ -71,12 +71,12 @@
   parent:
   - BaseStructureGirder
   - StructureHealthBarrier
-  id: StructureGirderSteelReinforced
+  id: StructureGirderReinforced
   name: reinforced girder
   description: "A large structural assembly made of steel, inlaid with plasteel beams.\nIt needs another layer of metal before it can be considered a wall."
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/girder_steel_reinforced.rsi
+    sprite: _Pinwheel/Structures/Walls/girder_reinforced.rsi
   - type: Construction
     graph: GraphStationGirder
     node: NodeGirderReinforced
@@ -151,15 +151,15 @@
   - BaseStructureWallPinwheel
   - PropIconSmoothWall
   - StructureHealthWallStrong
-  id: StructureWallSteelReinforced
+  id: StructureWallReinforced
   name: reinforced wall
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/wall_steel_reinforced.rsi
+    sprite: _Pinwheel/Structures/Walls/wall_reinforced.rsi
   - type: GenericVisualizer
     visuals:
       enum.ReinforcedWallVisuals.DeconstructionStage:
-        SteelReinforcedWallVisualLayers.Deconstruction:
+        ReinforcedWallVisualLayers.Deconstruction:
           -1: { visible: false }
           1: { state: deconstruct, visible: true } # TODO: this is using a placeholder sprite
   - type: ReinforcedWallReplacementMarker
@@ -186,8 +186,8 @@
     resistance: 5
 
 - type: entity
-  parent: StructureWallSteelReinforced
-  id: StructureWallSteelReinforcedRust # TODO: make rust a sprite layer
+  parent: StructureWallReinforced
+  id: StructureWallReinforcedRust # TODO: make rust a sprite layer
   suffix: Rusted
   components:
   - type: Sprite
@@ -269,7 +269,7 @@
               doAfter: 10
 
     - node: NodeGirderReinforced
-      entity: StructureGirderSteelReinforced
+      entity: StructureGirderReinforced
       edges:
         - to: NodeWallReinforced
           completed:
@@ -292,7 +292,7 @@
               doAfter: 2
 
     - node: NodeWallReinforced
-      entity: StructureWallSteelReinforced
+      entity: StructureWallReinforced
       edges:
         - to: NodeGirderReinforced
           completed:
@@ -314,18 +314,3 @@
   id: ConstructionGirder
   graph: GraphStationGirder
   targetNode: NodeGirderSteel
-
-- type: construction
-  parent: ConstructionGirder
-  id: ConstructionGirderSteelReinforced
-  targetNode: NodeGirderReinforced
-
-- type: construction
-  parent: ConstructionGirder
-  id: ConstructionWallSteel
-  targetNode: NodeWallSteel
-
-- type: construction
-  parent: ConstructionGirder
-  id: ConstructionWallSteelReinforced
-  targetNode: NodeWallReinforced

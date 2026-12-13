@@ -2,7 +2,7 @@
 # StructureFrameSteel
 # StructureFrameSteelReinforced
 # StructureWindowGlass
-# StructureWindowGlassReinforced
+# StructureWindowReinforced
 # StructureWindowPlasma
 # StructureWindowUranium
 # GraphStationFrame
@@ -87,7 +87,7 @@
   description: "A thin structural assembly made of steel, meshed with extra rods.\nIt's waiting for panes of glass to slot into it."
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/frame_steel_reinforced.rsi
+    sprite: _Pinwheel/Structures/Walls/frame_reinforced.rsi
   - type: Construction
     graph: GraphStationFrame
     node: NodeFrameReinforced
@@ -145,11 +145,11 @@
   - BaseStructureWindow
   - PropIconSmoothWindow
   - StructureHealthBarrierStrong
-  id: StructureWindowGlassReinforced
+  id: StructureWindowReinforced
   name: reinforced window
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/window_glass_reinforced.rsi
+    sprite: _Pinwheel/Structures/Walls/window_reinforced.rsi
   - type: GenericVisualizer
     visuals:
       enum.ReinforcedWallVisuals.DeconstructionStage:
@@ -359,7 +359,7 @@
               doAfter: 2
 
     - node: NodeWindowReinforced
-      entity: StructureWindowGlassReinforced
+      entity: StructureWindowReinforced
       edges:
         - to: NodeFrameReinforced
           completed:
@@ -417,18 +417,3 @@
   id: ConstructionFrame
   graph: GraphStationFrame
   targetNode: NodeFrameSteel
-
-- type: construction
-  parent: ConstructionFrame
-  id: ConstructionFrameSteelReinforced
-  targetNode: NodeFrameReinforced
-
-- type: construction
-  parent: ConstructionFrame
-  id: ConstructionWindowGlass
-  targetNode: NodeWindowGlass
-
-- type: construction
-  parent: ConstructionFrame
-  id: ConstructionWindowGlassReinforced
-  targetNode: NodeWindowReinforced
