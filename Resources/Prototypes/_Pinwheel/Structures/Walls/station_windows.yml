@@ -3,6 +3,8 @@
 # StructureFrameSteelReinforced
 # StructureWindowGlass
 # StructureWindowGlassReinforced
+# StructureWindowPlasma
+# StructureWindowUranium
 # GraphStationFrame
 # a bunch of moribund construction bullshit
 
@@ -137,10 +139,6 @@
           ShardGlass:
             min: 0
             max: 2
-  - type: RCDDeconstructable
-    cost: 6
-    delay: 4
-    fx: EffectRCDDeconstruct4
 
 - type: entity
   parent:
@@ -173,6 +171,78 @@
       - !type:SpawnEntitiesBehavior
         spawn:
           ShardGlass:
+            min: 0
+            max: 2
+
+- type: entity
+  parent:
+  - BaseStructureWindow
+  - PropIconSmoothWindow
+  - StructureHealthBarrierStrong
+  id: StructureWindowPlasma
+  name: plasma window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/window_plasma.rsi
+  - type: GenericVisualizer
+    visuals:
+      enum.ReinforcedWallVisuals.DeconstructionStage:
+        SteelReinforcedWallVisualLayers.Deconstruction:
+          -1: { visible: false }
+          1: { state: deconstruct, visible: true } # TODO: ridiculous placeholder sprite
+  - type: RadiationBlocker
+    resistance: 2
+  - type: Construction
+    graph: GraphStationFrame
+    node: NodeWindowPlasma
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameReinforced
+      - *SoundWindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassPlasma:
+            min: 0
+            max: 2
+
+- type: entity
+  parent:
+  - BaseStructureWindow
+  - PropIconSmoothWindow
+  - StructureHealthBarrierStrong
+  id: StructureWindowUranium
+  name: uranium window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/window_uranium.rsi
+  - type: GenericVisualizer
+    visuals:
+      enum.ReinforcedWallVisuals.DeconstructionStage:
+        SteelReinforcedWallVisualLayers.Deconstruction:
+          -1: { visible: false }
+          1: { state: deconstruct, visible: true } # TODO: ridiculous placeholder sprite
+  - type: RadiationBlocker
+    resistance: 3
+  - type: Construction
+    graph: GraphStationFrame
+    node: NodeWindowUranium
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameReinforced
+      - *SoundWindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassUranium:
             min: 0
             max: 2
 
@@ -260,6 +330,23 @@
               amount: 2
               doAfter: 2
 
+        - to: NodeWindowPlasma
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: PlasmaGlass
+              amount: 2
+              doAfter: 2
+        - to: NodeWindowUranium
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: UraniumGlass
+              amount: 2
+              doAfter: 2
+
         - to: NodeFrameSteel
           completed:
             - !type:SnapToGrid
@@ -278,6 +365,42 @@
           completed:
             - !type:GivePrototype
               prototype: SheetGlass1
+              amount: 2
+          steps:
+            - tool: Welding
+              doAfter: 10
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ReinforcedWallVisuals.DeconstructionStage"
+                  data: 1
+            - tool: Prying
+              doAfter: 2
+
+    - node: NodeWindowPlasma
+      entity: StructureWindowPlasma
+      edges:
+        - to: NodeFrameReinforced
+          completed:
+            - !type:GivePrototype
+              prototype: SheetPGlass1
+              amount: 2
+          steps:
+            - tool: Welding
+              doAfter: 10
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ReinforcedWallVisuals.DeconstructionStage"
+                  data: 1
+            - tool: Prying
+              doAfter: 2
+
+    - node: NodeWindowUranium
+      entity: StructureWindowUranium
+      edges:
+        - to: NodeFrameReinforced
+          completed:
+            - !type:GivePrototype
+              prototype: SheetUGlass1
               amount: 2
           steps:
             - tool: Welding

@@ -3,6 +3,8 @@
 # StructureFrameDirectionalSteelReinforced
 # StructureWindowDirectionalGlass
 # StructureWindowDirectionalGlassReinforced
+# StructureWindowDirectionalPlasma
+# StructureWindowDirectionalUranium
 # GraphStationFrameDirectional
 # a bunch of moribund construction bullshit
 
@@ -13,7 +15,7 @@
   - StructureHealthBarrierWeak
   id: StructureFrameDirectionalSteelBroken
   name: broken directional window frame
-  description: "A thin structural assmebly made of steel.\nIt's completely wrecked, it won't be holding any panes of glass until it's scrapped and remade."
+  description: "A thin structural assembly made of steel.\nIt's completely wrecked, it won't be holding any panes of glass until it's scrapped and remade."
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/directional_frame_steel_broken.rsi
@@ -44,7 +46,7 @@
         spawn:
           SheetSteel1:
             min: 0
-            max: 2
+            max: 1
 
 - type: entity
   parent:
@@ -160,7 +162,7 @@
         spawn:
           ShardGlass:
             min: 0
-            max: 2
+            max: 1
 
 - type: entity
   parent:
@@ -206,7 +208,103 @@
         spawn:
           ShardGlass:
             min: 0
-            max: 2
+            max: 1
+
+- type: entity
+  parent:
+  - BaseStructureWindow
+  - StructureHealthBarrier
+  id: StructureWindowDirectionalPlasma
+  name: directional plasma window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/directional_window_plasma.rsi
+    state: window
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 2
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks_directional.rsi # TODO?: make pinwheel specific?
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: *DirectionalBounds
+        mask: [ MachineMask ]
+        layer: [ GlassLayer ]
+        density: *GlassDensity
+  - type: Airtight
+    noAirWhenFullyAirBlocked: false
+    airBlockedDirection: [ South ]
+  - type: RadiationBlocker
+    resistance: 1
+  - type: Construction
+    graph: GraphStationFrameDirectional
+    node: NodeWindowPlasma
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameDirectionalReinforced
+      - *SoundWindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassPlasma:
+            min: 0
+            max: 1
+
+- type: entity
+  parent:
+  - BaseStructureWindow
+  - StructureHealthBarrier
+  id: StructureWindowDirectionalUranium
+  name: directional uranium window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/directional_window_uranium.rsi
+    state: window
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 2
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks_directional.rsi # TODO?: make pinwheel specific?
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: *DirectionalBounds
+        mask: [ MachineMask ]
+        layer: [ GlassLayer ]
+        density: *GlassDensity
+  - type: Airtight
+    noAirWhenFullyAirBlocked: false
+    airBlockedDirection: [ South ]
+  - type: RadiationBlocker
+    resistance: 1.3
+  - type: Construction
+    graph: GraphStationFrameDirectional
+    node: NodeWindowUranium
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameDirectionalReinforced
+      - *SoundWindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassUranium:
+            min: 0
+            max: 1
 
 ## Construction
 - type: constructionGraph
@@ -221,7 +319,7 @@
               southRotation: true
           steps:
             - material: Steel
-              amount: 2
+              amount: 1
               doAfter: 1
 
     - node: NodeFrameDirectionalBroken
@@ -231,7 +329,7 @@
           completed:
             - !type:SpawnPrototype
               prototype: SheetSteel1
-              amount: 2
+              amount: 1
             - !type:DeleteEntity {}
           steps:
             - tool: Welding
@@ -244,7 +342,7 @@
           completed:
             - !type:SpawnPrototype
               prototype: SheetSteel1
-              amount: 2
+              amount: 1
             - !type:DeleteEntity {}
           steps:
             - tool: Screwing
@@ -256,7 +354,7 @@
               southRotation: true
           steps:
             - material: Glass
-              amount: 2
+              amount: 1
               doAfter: 2
 
         - to: NodeFrameDirectionalReinforced
@@ -265,7 +363,7 @@
               southRotation: false
           steps:
             - material: MetalRod
-              amount: 2
+              amount: 1
               doAfter: 2
 
     - node: NodeWindowDirectionalGlass
@@ -275,7 +373,7 @@
           completed:
             - !type:GivePrototype
               prototype: SheetGlass1
-              amount: 2
+              amount: 1
           steps:
             - tool: Welding
               doAfter: 5
@@ -289,7 +387,25 @@
               southRotation: true
           steps:
             - material: Glass
-              amount: 2
+              amount: 1
+              doAfter: 2
+
+        - to: NodeWindowPlasma
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: PlasmaGlass
+              amount: 1
+              doAfter: 2
+
+        - to: NodeWindowUranium
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: UraniumGlass
+              amount: 1
               doAfter: 2
 
         - to: NodeFrameDirectionalSteel
@@ -298,7 +414,7 @@
               southRotation: true
             - !type:SpawnPrototype
               prototype: PartRodMetal1
-              amount: 2
+              amount: 1
           steps:
             - tool: Screwing
               doAfter: 2
@@ -310,16 +426,34 @@
           completed:
             - !type:GivePrototype
               prototype: SheetGlass1
-              amount: 2
+              amount: 1
           steps:
             - tool: Welding
-              doAfter: 10
-              completed:
-                - !type:VisualizerDataInt
-                  key: "enum.ReinforcedWallVisuals.DeconstructionStage"
-                  data: 1
-            - tool: Prying
-              doAfter: 2
+              doAfter: 6
+
+    - node: NodeWindowPlasma
+      entity: StructureWindowDirectionalPlasma
+      edges:
+        - to: NodeFrameDirectionalReinforced
+          completed:
+            - !type:GivePrototype
+              prototype: SheetPGlass1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 6
+
+    - node: NodeWindowUranium
+      entity: StructureWindowDirectionalUranium
+      edges:
+        - to: NodeFrameDirectionalReinforced
+          completed:
+            - !type:GivePrototype
+              prototype: SheetUGlass1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 6
 
 - type: construction
   parent: BaseStructureFullTile
