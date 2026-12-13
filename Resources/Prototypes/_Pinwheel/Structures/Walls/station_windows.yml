@@ -1,0 +1,433 @@
+# StructureFrameSteelBroken
+# StructureFrameSteel
+# StructureFrameSteelReinforced
+# StructureWindowGlass
+# StructureWindowReinforced
+# StructureWindowPlasma
+# StructureWindowUranium
+# GraphStationFrame
+
+## Frames
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - StructureHealthBarrierStrong
+  id: StructureFrameSteelBroken
+  name: broken window frame
+  description: "A thin structural assmebly made of steel.\nIt's completely wrecked, it won't be holding any panes of glass until it's scrapped and remade."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/frame_steel_broken.rsi
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ MachineMask ]
+        layer: &FrameLayer [ HighImpassable, MidImpassable, LowImpassable ]
+        density: 60
+        hard: false
+  - type: Construction
+    graph: GraphStationFrame
+    node: NodeFrameBroken
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - &SoundMetalBreak !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 2
+
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - PropDestructibleOverkillWeakBuffer
+  - StructureHealthBarrierWeak
+  id: StructureFrameSteel
+  name: window frame
+  description: "A thin structural assembly made of steel.\nIt's waiting for panes of glass to slot into it."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/frame_steel.rsi
+  - type: Construction
+    graph: GraphStationFrame
+    node: NodeFrameSteel
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ MachineMask ]
+        layer: *FrameLayer
+        density: 60
+        hard: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - *SoundMetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameBroken
+
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - PropDestructibleOverkillWeakBuffer
+  - StructureHealthBarrierWeak
+  id: StructureFrameSteelReinforced
+  name: reinforced window frame
+  description: "A thin structural assembly made of steel, meshed with extra rods.\nIt's waiting for panes of glass to slot into it."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/frame_reinforced.rsi
+  - type: Construction
+    graph: GraphStationFrame
+    node: NodeFrameReinforced
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ MachineMask ]
+        layer: *FrameLayer
+        density: 60
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - *SoundMetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameSteel
+
+## Windows
+- type: entity
+  parent:
+  - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
+  - PropIconSmoothWindow
+  - StructureHealthBarrier
+  id: StructureWindowGlass
+  name: window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/window_glass.rsi
+  - type: Construction
+    graph: GraphStationFrame
+    node: NodeWindowGlass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - &SoundWindowShatter !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameSteel
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 0
+            max: 2
+
+- type: entity
+  parent:
+  - BaseDeltaPressureReinforcedGlass
+  - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
+  - PropIconSmoothWindow
+  - StructureHealthBarrierStrong
+  id: StructureWindowReinforced
+  name: reinforced window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/window_reinforced.rsi
+  - type: GenericVisualizer
+    visuals:
+      enum.ReinforcedWallVisuals.DeconstructionStage:
+        SteelReinforcedWallVisualLayers.Deconstruction:
+          -1: { visible: false }
+          1: { state: deconstruct, visible: true } # TODO: ridiculous placeholder sprite
+  - type: Damageable
+    damageModifierSet: GlassReinforcedMod
+  - type: Construction
+    graph: GraphStationFrame
+    node: NodeWindowReinforced
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameSteel
+      - *SoundWindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 0
+            max: 2
+
+- type: entity
+  parent:
+  - BaseDeltaPressureReinforcedPlasma
+  - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
+  - PropIconSmoothWindow
+  - StructureHealthBarrierStrong
+  id: StructureWindowPlasma
+  name: plasma window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/window_plasma.rsi
+  - type: GenericVisualizer
+    visuals:
+      enum.ReinforcedWallVisuals.DeconstructionStage:
+        SteelReinforcedWallVisualLayers.Deconstruction:
+          -1: { visible: false }
+          1: { state: deconstruct, visible: true } # TODO: ridiculous placeholder sprite
+  - type: Damageable
+    damageModifierSet: GlassReinforcedPlasmaMod
+  - type: RadiationBlocker
+    resistance: 2
+  - type: Construction
+    graph: GraphStationFrame
+    node: NodeWindowPlasma
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameSteel
+      - *SoundWindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassPlasma:
+            min: 0
+            max: 2
+
+- type: entity
+  parent:
+  - BaseDeltaPressureReinforcedPlasma
+  - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
+  - PropIconSmoothWindow
+  - StructureHealthBarrierStrong
+  id: StructureWindowUranium
+  name: uranium window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/window_uranium.rsi
+  - type: GenericVisualizer
+    visuals:
+      enum.ReinforcedWallVisuals.DeconstructionStage:
+        SteelReinforcedWallVisualLayers.Deconstruction:
+          -1: { visible: false }
+          1: { state: deconstruct, visible: true } # TODO: ridiculous placeholder sprite
+  - type: Damageable
+    damageModifierSet: GlassReinforcedMod
+  - type: RadiationBlocker
+    resistance: 3
+  - type: Construction
+    graph: GraphStationFrame
+    node: NodeWindowUranium
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeFrameSteel
+      - *SoundWindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassUranium:
+            min: 0
+            max: 2
+
+## Construction
+- type: constructionGraph
+  id: GraphStationFrame
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: NodeFrameSteel
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Steel
+              amount: 2
+              doAfter: 1
+
+    - node: NodeFrameBroken
+      entity: StructureFrameSteelBroken
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Welding
+              doAfter: 2
+
+    - node: NodeFrameSteel
+      entity: StructureFrameSteel
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+        - to: NodeWindowGlass
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Glass
+              amount: 2
+              doAfter: 2
+
+        - to: NodeFrameReinforced
+          completed:
+            - !type:SnapToGrid
+              southRotation: false
+          steps:
+            - material: MetalRod
+              amount: 2
+              doAfter: 2
+
+    - node: NodeWindowGlass
+      entity: StructureWindowGlass
+      edges:
+        - to: NodeFrameSteel
+          completed:
+            - !type:GivePrototype
+              prototype: SheetGlass1
+              amount: 2
+          steps:
+            - tool: Welding
+              doAfter: 5
+
+    - node: NodeFrameReinforced
+      entity: StructureFrameSteelReinforced
+      edges:
+        - to: NodeWindowReinforced
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Glass
+              amount: 2
+              doAfter: 2
+
+        - to: NodeWindowPlasma
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: PlasmaGlass
+              amount: 2
+              doAfter: 2
+        - to: NodeWindowUranium
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: UraniumGlass
+              amount: 2
+              doAfter: 2
+
+        - to: NodeFrameSteel
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 2
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: NodeWindowReinforced
+      entity: StructureWindowReinforced
+      edges:
+        - to: NodeFrameReinforced
+          completed:
+            - !type:GivePrototype
+              prototype: SheetGlass1
+              amount: 2
+          steps:
+            - tool: Welding
+              doAfter: 10
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ReinforcedWallVisuals.DeconstructionStage"
+                  data: 1
+            - tool: Prying
+              doAfter: 2
+
+    - node: NodeWindowPlasma
+      entity: StructureWindowPlasma
+      edges:
+        - to: NodeFrameReinforced
+          completed:
+            - !type:GivePrototype
+              prototype: SheetPGlass1
+              amount: 2
+          steps:
+            - tool: Welding
+              doAfter: 10
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ReinforcedWallVisuals.DeconstructionStage"
+                  data: 1
+            - tool: Prying
+              doAfter: 2
+
+    - node: NodeWindowUranium
+      entity: StructureWindowUranium
+      edges:
+        - to: NodeFrameReinforced
+          completed:
+            - !type:GivePrototype
+              prototype: SheetUGlass1
+              amount: 2
+          steps:
+            - tool: Welding
+              doAfter: 10
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ReinforcedWallVisuals.DeconstructionStage"
+                  data: 1
+            - tool: Prying
+              doAfter: 2
+
+- type: construction
+  parent: BaseStructureFullTile
+  id: ConstructionFrame
+  graph: GraphStationFrame
+  targetNode: NodeFrameSteel

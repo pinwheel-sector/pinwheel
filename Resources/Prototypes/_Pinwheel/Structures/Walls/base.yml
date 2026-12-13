@@ -1,0 +1,310 @@
+# BaseStructureWallPinwheel
+# BaseStructureGirder
+# BaseStructureGrille
+# BaseStructureWindow
+
+- type: entity
+  abstract: true
+  parent:
+  - BaseStructure
+  id: BaseStructureWallPinwheel # regretably the upstream base uses a good ID so we have to make this concession for now
+  description: Keeps the air in and the space out.
+  placement:
+    mode: SnapgridCenter
+    snap: [ Wall ]
+  components:
+  # visual
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/wall_steel.rsi
+    drawdepth: Walls
+  - type: Icon
+    sprite: _Pinwheel/Structures/Walls/wall_steel.rsi
+    state: full
+  - type: SunShadowCast
+  - type: TrayScanReveal
+  - type: Occluder
+  - type: Appearance
+  # physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ FullTileMask ]
+        layer: [ WallLayer ]
+        density: 1000
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    noRot: true
+  - type: Anchorable
+    flags: [ Anchorable ]
+  - type: Rotatable
+  - type: Airtight
+  # functional
+  - type: StructureAlignerPylon
+    pylons:
+    - Door
+    - Firelock
+  - type: Wall
+  - type: IsRoof
+  - type: PlacementReplacement
+    key: walls
+  - type: RadiationBlocker
+    resistance: 2
+  - type: BlockWeather
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: RangedDamageSound
+    soundGroups:
+      Brute:
+        collection:
+          MetalBulletImpact
+    soundTypes:
+      Heat:
+        collection:
+          MetalLaserImpact
+  - type: StaticPrice
+    price: 75
+
+- type: entity
+  abstract: true
+  id: PropIconSmoothWall
+  components:
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ walls ]
+      base: wall
+
+- type: entity
+  abstract: true
+  parent:
+  - BaseStructure
+  id: BaseStructureGirder # this is free however
+  placement:
+    mode: SnapgridCenter
+    snap: [ Wall ]
+  components:
+  # visual
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/girder_steel.rsi
+    state: full
+    drawdepth: Walls
+  - type: Icon
+    sprite: _Pinwheel/Structures/Walls/girder_steel.rsi
+    state: full
+  - type: Appearance
+  - type: InteractionOutline
+  # physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ MachineMask ]
+        layer: [ GlassAirlockLayer ] # ?????
+        density: 60
+  - type: Physics
+    bodyType: Static
+  - type: Anchorable
+    flags: [ Anchorable ]
+  - type: Transform
+    anchored: true
+    noRot: false # TODO: FIX MAPLOADER HATING YOU
+  # function
+  - type: PlacementReplacement
+    key: walls
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+
+- type: entity
+  abstract: true
+  parent:
+  - BaseStructure
+  - StructureHealthBarrier
+  id: BaseStructureGrille
+  name: grille
+  description: A flimsy framework of iron rods.
+  placement:
+    mode: SnapgridCenter
+    snap: [ Wall ]
+  components:
+  # visual
+  - type: Sprite
+    drawdepth: SmallMobs # the first layer beneath Wall....
+    sprite: _Pinwheel/Structures/Walls/grille.rsi
+    layers:
+    - state: grille
+    - state: electrified
+      sprite: Effects/electricity.rsi
+      map: [ "enum.ElectrifiedLayers.Sparks" ]
+      shader: unshaded
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.ElectrifiedVisuals.ShowSparks:
+        enum.ElectrifiedLayers.Sparks:
+          True: { visible: True }
+          False: { visible: False}
+  - type: Appearance
+  - type: AnimationPlayer
+  - type: TrayScanReveal
+  # physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ FullTileMask ]
+        layer: [ LowImpassable, MidImpassable, HighImpassable, InteractImpassable ]
+  - type: Physics
+    bodyType: Static
+  - type: Anchorable
+    flags: [ Anchorable ]
+  - type: CanBuildWindowOnTop
+  # functional
+  - type: Damageable
+    damageModifierSet: RodMetalMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          PartRodMetal1:
+            min: 0
+            max: 1
+      - !type:PlaySoundBehavior
+        sound:
+          path: "/Audio/Weapons/grille_hit.ogg"
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        path:
+          "/Audio/Weapons/grille_hit.ogg"
+  - type: PlacementReplacement
+    key: grilles
+  - type: Electrified
+    requirePower: true
+    noWindowInTile: true
+    highVoltageNode: high
+    mediumVoltageNode: medium
+    lowVoltageNode: low
+  - type: NodeContainer
+    nodes:
+      high:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+      medium:
+        !type:CableDeviceNode
+        nodeGroupID: MVPower
+      low:
+        !type:CableDeviceNode
+        nodeGroupID: Apc
+
+- type: entity
+  abstract: true
+  parent:
+  - BaseDeltaPressureGlass
+  - BaseStructure
+  id: BaseStructureWindow # they're just transparent walls
+  description: Keeps the air in and lets the light out.
+  placement:
+    mode: SnapgridCenter
+    snap: [ Window ]
+  components:
+  # visual
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/window_glass.rsi
+    drawdepth: Walls
+  - type: Icon
+    sprite: _Pinwheel/Structures/Walls/window_glass.rsi
+    state: full
+  - type: TrayScanReveal
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 2
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks.rsi # TODO?: make pinwheel specific?
+  - type: Appearance
+  # physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ FullTileMask ]
+        layer: [ GlassLayer ]
+        density: 1000
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    noRot: true
+  - type: Anchorable
+    flags: [ Anchorable ]
+  - type: Rotatable
+  - type: Airtight
+  - type: WallMount
+    arc: 360 # hack to retain interaction while overlapping grilles
+  # functional
+  - type: StructureAlignerPylon
+    pylons:
+    - Door
+    - Firelock
+  - type: Wall
+  - type: IsRoof
+  - type: PlacementReplacement
+    key: walls
+  - type: BlockWeather
+  - type: Damageable
+    damageModifierSet: GlassMod
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        collection:
+          GlassSmack
+  - type: ExaminableDamage
+    messages: WindowMessages
+  - type: Repairable
+  - type: InteractionPopup
+    interactSuccessString: comp-window-knock
+    messagePerceivedByOthers: comp-window-knock
+    interactSuccessSound:
+      path: /Audio/Effects/glass_knock.ogg
+  - type: StaticPrice
+    price: 75
+  - type: Tag
+    tags:
+    - ForceFixRotations
+    - Window
+
+- type: entity
+  abstract: true
+  id: PropIconSmoothWindow
+  components:
+  - type: IconSmooth
+    key: windows
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ windows ]
+      base: window
+
+# windows get really low overkill thresholds so shit like explosions don't leave frames
+# so we need buffer thresholds
+- type: entity
+  abstract: true
+  id: PropDestructibleOverkillWeakBuffer
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
