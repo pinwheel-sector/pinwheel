@@ -10,7 +10,7 @@
 - type: entity
   parent:
   - BaseStructureGirder
-  - StructureHealthBarrierWeak
+  - StructureHealthBarrierStrong
   id: StructureGirderSteelBroken
   name: broken girder
   description: "A large structural assembly made of steel.\nIt's completely wrecked, not posing any obstacle, it needs to be scrapped and remade before it can be considered a wall."
@@ -33,7 +33,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 30
+        damage: 120
       behaviors:
       - &SoundMetalBreak !type:PlaySoundBehavior
         sound:

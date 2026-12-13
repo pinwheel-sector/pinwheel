@@ -293,3 +293,18 @@
     - !type:CornerSpriteSmoothing
       mask: [ windows ]
       base: window
+
+# windows get really low overkill thresholds so shit like explosions don't leave frames
+# so we need buffer thresholds
+- type: entity
+  abstract: true
+  id: PropDestructibleOverkillWeakBuffer
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

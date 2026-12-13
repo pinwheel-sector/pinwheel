@@ -12,7 +12,7 @@
 - type: entity
   parent:
   - BaseStructureGirder
-  - StructureHealthBarrierWeak
+  - StructureHealthBarrierStrong
   id: StructureFrameSteelBroken
   name: broken window frame
   description: "A thin structural assmebly made of steel.\nIt's completely wrecked, it won't be holding any panes of glass until it's scrapped and remade."
@@ -35,7 +35,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 30
+        damage: 120
       behaviors:
       - &SoundMetalBreak !type:PlaySoundBehavior
         sound:
@@ -49,6 +49,7 @@
 - type: entity
   parent:
   - BaseStructureGirder
+  - PropDestructibleOverkillWeakBuffer
   - StructureHealthBarrierWeak
   id: StructureFrameSteel
   name: window frame
@@ -81,6 +82,7 @@
 - type: entity
   parent:
   - BaseStructureGirder
+  - PropDestructibleOverkillWeakBuffer
   - StructureHealthBarrierWeak
   id: StructureFrameSteelReinforced
   name: reinforced window frame
@@ -113,6 +115,7 @@
 - type: entity
   parent:
   - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
   - PropIconSmoothWindow
   - StructureHealthBarrier
   id: StructureWindowGlass
@@ -143,6 +146,7 @@
 - type: entity
   parent:
   - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
   - PropIconSmoothWindow
   - StructureHealthBarrierStrong
   id: StructureWindowReinforced
@@ -177,6 +181,7 @@
 - type: entity
   parent:
   - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
   - PropIconSmoothWindow
   - StructureHealthBarrierStrong
   id: StructureWindowPlasma
@@ -213,6 +218,7 @@
 - type: entity
   parent:
   - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
   - PropIconSmoothWindow
   - StructureHealthBarrierStrong
   id: StructureWindowUranium

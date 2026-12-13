@@ -12,7 +12,7 @@
 - type: entity
   parent:
   - BaseStructureGirder
-  - StructureHealthBarrierWeak
+  - StructureHealthBarrierStrong
   id: StructureThinframeSteelBroken
   name: broken directional window frame
   description: "A thin structural assembly made of steel.\nIt's completely wrecked, it won't be holding any panes of glass until it's scrapped and remade."
@@ -30,6 +30,8 @@
         layer: &FrameLayer [ HighImpassable, MidImpassable, LowImpassable ]
         density: &FrameDensity 60
         hard: false
+  - type: Transform
+    noRot: false
   - type: Construction
     graph: GraphStationThinframe
     node: NodeThinframeBroken
@@ -37,7 +39,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 30
+        damage: 120
       behaviors:
       - &SoundMetalBreak !type:PlaySoundBehavior
         sound:
@@ -51,6 +53,7 @@
 - type: entity
   parent:
   - BaseStructureGirder
+  - PropDestructibleOverkillWeakBuffer
   - StructureHealthBarrierWeak
   id: StructureThinframeSteel
   name: directional window frame
@@ -59,9 +62,6 @@
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/thinframe_steel.rsi
     state: full
-  - type: Construction
-    graph: GraphStationThinframe
-    node: NodeThinframeSteel
   - type: Fixtures
     fixtures:
       fix1:
@@ -72,6 +72,11 @@
         layer: *FrameLayer
         density: *FrameDensity
         hard: false
+  - type: Transform
+    noRot: false
+  - type: Construction
+    graph: GraphStationThinframe
+    node: NodeThinframeSteel
   - type: Destructible
     thresholds:
     - trigger:
@@ -85,6 +90,7 @@
 - type: entity
   parent:
   - BaseStructureGirder
+  - PropDestructibleOverkillWeakBuffer
   - StructureHealthBarrierWeak
   id: StructureThinframeReinforced
   name: reinforced directional window frame
@@ -93,9 +99,6 @@
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/thinframe_reinforced.rsi
     state: full
-  - type: Construction
-    graph: GraphStationThinframe
-    node: NodeThinframeReinforced
   - type: Fixtures
     fixtures:
       fix1:
@@ -105,6 +108,11 @@
         mask: [ MachineMask ]
         layer: *FrameLayer
         density: *FrameDensity
+  - type: Transform
+    noRot: false
+  - type: Construction
+    graph: GraphStationThinframe
+    node: NodeThinframeReinforced
   - type: Destructible
     thresholds:
     - trigger:
@@ -119,6 +127,7 @@
 - type: entity
   parent:
   - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
   - StructureHealthBarrierWeak
   id: StructureThindowGlass
   name: directional window
@@ -141,6 +150,8 @@
         mask: [ MachineMask ]
         layer: [ GlassLayer ]
         density: &GlassDensity 125
+  - type: Transform
+    noRot: false
   - type: Airtight
     noAirWhenFullyAirBlocked: false
     airBlockedDirection: [ South ]
@@ -167,6 +178,7 @@
 - type: entity
   parent:
   - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
   - StructureHealthBarrier
   id: StructureThindowReinforced
   name: directional reinforced window
@@ -189,6 +201,8 @@
         mask: [ MachineMask ]
         layer: [ GlassLayer ]
         density: *GlassDensity
+  - type: Transform
+    noRot: false
   - type: Airtight
     noAirWhenFullyAirBlocked: false
     airBlockedDirection: [ South ]
@@ -213,6 +227,7 @@
 - type: entity
   parent:
   - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
   - StructureHealthBarrier
   id: StructureThindowPlasma
   name: directional plasma window
@@ -235,6 +250,8 @@
         mask: [ MachineMask ]
         layer: [ GlassLayer ]
         density: *GlassDensity
+  - type: Transform
+    noRot: false
   - type: Airtight
     noAirWhenFullyAirBlocked: false
     airBlockedDirection: [ South ]
@@ -261,6 +278,7 @@
 - type: entity
   parent:
   - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
   - StructureHealthBarrier
   id: StructureThindowUranium
   name: directional uranium window
@@ -283,6 +301,8 @@
         mask: [ MachineMask ]
         layer: [ GlassLayer ]
         density: *GlassDensity
+  - type: Transform
+    noRot: false
   - type: Airtight
     noAirWhenFullyAirBlocked: false
     airBlockedDirection: [ South ]
