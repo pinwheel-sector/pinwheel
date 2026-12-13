@@ -172,7 +172,7 @@
         damage: 120
       behaviors:
       - !type:ChangeConstructionNodeBehavior
-        node: NodeFrameReinforced
+        node: NodeFrameSteel
       - *SoundWindowShatter
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -212,7 +212,7 @@
         damage: 120
       behaviors:
       - !type:ChangeConstructionNodeBehavior
-        node: NodeFrameReinforced
+        node: NodeFrameSteel
       - *SoundWindowShatter
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -252,7 +252,7 @@
         damage: 120
       behaviors:
       - !type:ChangeConstructionNodeBehavior
-        node: NodeFrameReinforced
+        node: NodeFrameSteel
       - *SoundWindowShatter
       - !type:SpawnEntitiesBehavior
         spawn:
