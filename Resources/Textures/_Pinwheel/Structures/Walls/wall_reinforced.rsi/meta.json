@@ -44,6 +44,9 @@
             "directions": 4
         },
         {
+            "name": "rust"
+        },
+        {
             "name": "deconstruct"
         }
     ]

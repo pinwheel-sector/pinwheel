@@ -42,6 +42,9 @@
         {
             "name": "wall7",
             "directions": 4
+        },
+        {
+            "name": "rust"
         }
     ]
 }
