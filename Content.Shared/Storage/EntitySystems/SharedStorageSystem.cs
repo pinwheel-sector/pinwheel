@@ -133,7 +133,6 @@ public abstract partial class SharedStorageSystem : EntitySystem
         SubscribeLocalEvent<StorageComponent, GetVerbsEvent<ActivationVerb>>(AddUiVerb);
         SubscribeLocalEvent<StorageComponent, ComponentGetState>(OnStorageGetState);
         SubscribeLocalEvent<StorageComponent, ComponentInit>(OnComponentInit, before: new[] { typeof(SharedContainerSystem) });
-        SubscribeLocalEvent<StorageComponent, GetVerbsEvent<UtilityVerb>>(AddTransferVerbs);
         SubscribeLocalEvent<StorageComponent, InteractUsingEvent>(OnInteractUsing, after: new[] { typeof(ItemSlotsSystem) });
         SubscribeLocalEvent<StorageComponent, ActivateInWorldEvent>(OnActivate);
         SubscribeLocalEvent<StorageComponent, OpenStorageImplantEvent>(OnImplantActivate);
@@ -450,31 +449,6 @@ public abstract partial class SharedStorageSystem : EntitySystem
     }
 
     public virtual void UpdateUI(Entity<StorageComponent?> entity) { }
-
-    private void AddTransferVerbs(EntityUid uid, StorageComponent component, GetVerbsEvent<UtilityVerb> args)
-    {
-        if (!args.CanAccess || !args.CanInteract)
-            return;
-
-        var entities = component.Container.ContainedEntities;
-
-        if (entities.Count == 0 || !CanInteract(args.User, (uid, component)))
-            return;
-
-        // if the target is storage, add a verb to transfer storage.
-        if (TryComp(args.Target, out StorageComponent? targetStorage)
-            && (!TryComp(args.Target, out LockComponent? targetLock) || !targetLock.Locked))
-        {
-            UtilityVerb verb = new()
-            {
-                Text = Loc.GetString("storage-component-transfer-verb"),
-                IconEntity = GetNetEntity(args.Using),
-                Act = () => TransferEntities(uid, args.Target, args.User, component, null, targetStorage, targetLock)
-            };
-
-            args.Verbs.Add(verb);
-        }
-    }
 
     /// <summary>
     /// Inserts storable entities into this storage container if possible, otherwise return to the hand of the user
