@@ -76,7 +76,7 @@ namespace Content.Shared.Storage
 
         // Pinwheel
         /// <summary>
-        /// Multiplier on the DoAfter time for picking up an item.
+        /// Multiplier on the DoAfter time for taking items out.
         /// </summary>
         [DataField]
         public float PickupModifier = 1f;

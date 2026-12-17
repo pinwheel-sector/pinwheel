@@ -156,7 +156,6 @@ public sealed partial class SmartEquipSystem : EntitySystem
                     return;
                 case null:
                     var removing = storage.Container.ContainedEntities[^1];
-                    // TODO: this doesn't work w/o open UI
                     _item.TryPickupDoAfter(removing, uid, storage.PickupModifier); // Pinwheel
                     return;
             }

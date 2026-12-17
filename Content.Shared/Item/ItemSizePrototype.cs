@@ -32,7 +32,7 @@ public sealed partial class ItemSizePrototype : IPrototype, IComparable<ItemSize
 
     /// <summary>
     /// Base time it takes to pick up this size of item.
-    /// Will be modified in other contexts by the storage item, whether it's clothing, whether it's in a pocket, etc.
+    /// Modified in context by storage items.
     /// </summary>
     [DataField(required: true)]
     public TimeSpan BasePickupTime;

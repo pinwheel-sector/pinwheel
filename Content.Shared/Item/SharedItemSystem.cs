@@ -385,8 +385,7 @@ public abstract partial class SharedItemSystem : EntitySystem
             user,
             size.BasePickupTime * mult,
             new ItemPickupDoAfterEvent(),
-            ent,
-            ent)
+            eventTarget: ent)
         {
             BlockDuplicate = false,
             BreakOnHandChange = false,
