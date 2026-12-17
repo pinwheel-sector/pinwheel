@@ -12,6 +12,7 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Player;
+using Content.Shared.Item; // Pinwheel
 
 namespace Content.Shared.Interaction;
 
@@ -28,6 +29,7 @@ public sealed partial class SmartEquipSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private SharedItemSystem _item = default!; // Pinwheel
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -154,8 +156,8 @@ public sealed partial class SmartEquipSystem : EntitySystem
                     return;
                 case null:
                     var removing = storage.Container.ContainedEntities[^1];
-                    _container.RemoveEntity(slotItem, removing);
-                    _hands.TryPickup(uid, removing, handsComp: hands);
+                    // TODO: this doesn't work w/o open UI
+                    _item.TryPickupDoAfter(removing, uid, storage.PickupModifier); // Pinwheel
                     return;
             }
 

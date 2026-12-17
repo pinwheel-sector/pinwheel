@@ -8,6 +8,8 @@ using JetBrains.Annotations;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Shared.DoAfter; // Pinwheel
+using Robust.Shared.Serialization; // Pinwheel
 
 namespace Content.Shared.Item;
 
@@ -15,6 +17,7 @@ public abstract partial class SharedItemSystem : EntitySystem
 {
     [Dependency] private SharedHandsSystem _handsSystem = default!;
     [Dependency] protected SharedContainerSystem Container = default!;
+    [Dependency] protected SharedDoAfterSystem _doAfter = default!;
 
     private readonly List<ItemSizePrototype> _sortedSizes = [];
 
@@ -132,7 +135,7 @@ public abstract partial class SharedItemSystem : EntitySystem
         if (args.Handled)
             return;
 
-        args.Handled = _handsSystem.TryPickup(args.User, uid, null, animateUser: false);
+        args.Handled = TryPickupDoAfter(uid, args.User);
     }
 
     private void AddPickupVerb(EntityUid uid, ItemComponent component, GetVerbsEvent<InteractionVerb> args)
@@ -366,4 +369,46 @@ public abstract partial class SharedItemSystem : EntitySystem
 
         return ProtoMan.Index(compA.Size).CompareTo(ProtoMan.Index(compB.Size));
     }
+
+    // Pinwheel-stt
+    public bool TryPickupDoAfter(
+        Entity<ItemComponent?> ent,
+        EntityUid user,
+        float mult = 1f)
+    {
+        if (!Resolve(ent, ref ent.Comp)
+            || !ProtoMan.TryIndex(ent.Comp.Size, out var size))
+            return false;
+
+        var ev = new DoAfterArgs(
+            EntityManager,
+            user,
+            size.BasePickupTime * mult,
+            new ItemPickupDoAfterEvent(),
+            ent,
+            ent)
+        {
+            BlockDuplicate = false,
+            BreakOnHandChange = false,
+            BreakOnMove = false,
+            MovementThreshold = 1.5f,
+        };
+
+        return _doAfter.TryStartDoAfter(ev);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnPickupDoafter(Entity<ItemComponent> ent, ref ItemPickupDoAfterEvent args)
+    {
+        if (args.Cancelled)
+            return;
+
+        args.Handled = _handsSystem.TryPickup(args.User, ent.Owner, animateUser: false);
+    }
+    // Pinwheel-end
 }
+
+// Pinwheel
+[Serializable, NetSerializable]
+public sealed partial class ItemPickupDoAfterEvent : SimpleDoAfterEvent
+{}

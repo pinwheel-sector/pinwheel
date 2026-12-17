@@ -176,6 +176,12 @@ public abstract partial class SharedStorageSystem : EntitySystem
         args.PushMarkup(Loc.GetString("storage-component-on-examine-size",
             ("size", ItemSystem.GetItemSizeLocale(GetMaxItemSize((ent.Owner, ent.Comp))))),
             priority: -3); // 1 less than ItemComp
+
+        // TODO: make this conf. w/ comp. default instead of magic number
+        if (ent.Comp.PickupModifier != 1f)
+            args.PushMarkup(Loc.GetString("storage-component-on-examine-pickup-modifier",
+                ("mod", (100 * ent.Comp.PickupModifier))), // percentage
+                priority: -4);
     }
     // Pinwheel-end
 
@@ -723,7 +729,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
                 LogImpact.Low,
                 $"{ToPrettyString(player):player} is attempting to take {ToPrettyString(item):item} out of {ToPrettyString(storage):storage}");
 
-            if (_sharedHandsSystem.TryPickupAnyHand(player, item, handsComp: player.Comp)
+            if (ItemSystem.TryPickupDoAfter(item.Owner, player, storage.Comp.PickupModifier) // Pinwheel
                 && storage.Comp.StorageRemoveSound != null
                 && !_tag.HasTag(player, storage.Comp.SilentStorageUserTag))
             {
