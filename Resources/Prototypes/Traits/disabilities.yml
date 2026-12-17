@@ -68,19 +68,6 @@
     - TraitStatusEffectMuted
 
 - type: trait
-  id: Paracusia
-  name: trait-paracusia-name
-  description: trait-paracusia-desc
-  category: Disabilities
-  components:
-    - type: Paracusia
-      minTimeBetweenIncidents: 0.1
-      maxTimeBetweenIncidents: 300
-      maxSoundDistance: 7
-      sounds:
-        collection: Paracusia
-
-- type: trait
   id: PainNumbness
   name: trait-painnumbness-name
   description: trait-painnumbness-desc
