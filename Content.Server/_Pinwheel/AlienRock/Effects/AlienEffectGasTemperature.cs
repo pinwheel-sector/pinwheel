@@ -9,15 +9,12 @@ namespace Content.Server._Pinwheel.AlienRock.Effects;
 [RegisterComponent]
 public sealed partial class AlienEffectGasTemperatureComponent : Component
 {
-    /// <summary>
-    /// Whether temperature is meant to go up. False means it goes Down
-    /// </summary>
+    /// <summary>Mutliply strength by this much. Used for sign.</summary>
     [DataField]
-    public bool Heating = true;
+    public int Factor = 1;
 
-    /// <summary>
-    /// Strength to adjust the tile temperature by per second. I have no idea what unit this is in
-    /// </summary>
+    /// <summary>Increment tile temperature by this much per second.</summary>
+    /// <remarks>I have no idea what unit this is in.</remarks>
     [DataField]
     public float Strength = 20;
 }
@@ -28,31 +25,6 @@ public sealed partial class AlienEffectGasTemperatureSystem : EntitySystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
 
-    private void AdjustStrength(Entity<AlienEffectGasTemperatureComponent> ent)
-    {
-        if (!_container.TryGetContainer(ent.Owner, nameof(AlienRockComponent), out var nodes))
-            return;
-
-        // BAD: MAGIC NUMBER
-        var strength = (nodes.Count * 3);
-
-        ent.Comp.Strength = strength;
-    }
-
-    [SubscribeLocalEvent]
-    private void OnEntRemovedFromContainer(Entity<AlienEffectGasTemperatureComponent> ent,
-        ref EntRemovedFromContainerMessage args)
-    {
-        AdjustStrength(ent);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnMapInit(Entity<AlienEffectGasTemperatureComponent> ent,
-        ref MapInitEvent args)
-    {
-        AdjustStrength(ent);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -62,12 +34,39 @@ public sealed partial class AlienEffectGasTemperatureSystem : EntitySystem
         {
             var grid = xform.GridUid;
             var map = xform.MapUid;
-            var sign = gas.Heating ? 1 : -1 ;
             var indices = _xform.GetGridTilePositionOrDefault((uid, xform));
             var mixture = _atmosphere.GetTileMixture(grid, map, indices, true);
 
             if (mixture is { })
-                mixture.Temperature += (sign * gas.Strength) * frameTime;
+                mixture.Temperature += (gas.Factor * gas.Strength) * frameTime;
         }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnEntRemovedFromContainer(
+        Entity<AlienEffectGasTemperatureComponent> ent,
+        ref EntRemovedFromContainerMessage args)
+    {
+        AdjustStrength(ent);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnMapInit(
+        Entity<AlienEffectGasTemperatureComponent> ent,
+        ref MapInitEvent args)
+    {
+        AdjustStrength(ent);
+    }
+
+    private void AdjustStrength(Entity<AlienEffectGasTemperatureComponent> ent)
+    {
+        if (!TryComp(ent.Owner, out AlienRockComponent? rock)
+            || rock.Nodes is null)
+            return;
+
+        // BAD: MAGIC NUMBER
+        var strength = (rock.Nodes.Count * 3);
+
+        ent.Comp.Strength = strength;
     }
 }

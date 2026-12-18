@@ -17,14 +17,18 @@ public abstract partial class SharedAlienDestroyerSystem : EntitySystem
     [Dependency] private DeviceLinkSystem _deviceLink = default!;
 
     [SubscribeLocalEvent]
-    private void OnItemPlaced(Entity<AlienDestroyerComponent> ent, ref ItemPlacedEvent args)
+    private void OnItemPlaced(
+        Entity<AlienDestroyerComponent> ent,
+        ref ItemPlacedEvent args)
     {
         ent.Comp.CurrentArtifact = args.OtherEntity;
         Dirty(ent);
     }
 
     [SubscribeLocalEvent]
-    private void OnItemRemoved(Entity<AlienDestroyerComponent> ent, ref ItemRemovedEvent args)
+    private void OnItemRemoved(
+        Entity<AlienDestroyerComponent> ent,
+        ref ItemRemovedEvent args)
     {
         if (args.OtherEntity != ent.Comp.CurrentArtifact)
             return;
@@ -34,7 +38,9 @@ public abstract partial class SharedAlienDestroyerSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnConsoleMapInit(Entity<AlienDestroyerConsoleComponent> ent, ref MapInitEvent args)
+    private void OnConsoleMapInit(
+        Entity<AlienDestroyerConsoleComponent> ent,
+        ref MapInitEvent args)
     {
         if (!TryComp<DeviceLinkSourceComponent>(ent, out var source))
             return;
@@ -55,9 +61,12 @@ public abstract partial class SharedAlienDestroyerSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnNewLinkConsole(Entity<AlienDestroyerConsoleComponent> ent, ref NewLinkEvent args)
+    private void OnNewLinkConsole(
+        Entity<AlienDestroyerConsoleComponent> ent,
+        ref NewLinkEvent args)
     {
-        if (args.SourcePort != ent.Comp.LinkingPort || !HasComp<AlienDestroyerComponent>(args.Sink))
+        if (args.SourcePort != ent.Comp.LinkingPort
+            || !HasComp<AlienDestroyerComponent>(args.Sink))
             return;
 
         ent.Comp.Destroyer = args.Sink;
@@ -65,9 +74,12 @@ public abstract partial class SharedAlienDestroyerSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnNewLinkDestroyer(Entity<AlienDestroyerComponent> ent, ref NewLinkEvent args)
+    private void OnNewLinkDestroyer(
+        Entity<AlienDestroyerComponent> ent,
+        ref NewLinkEvent args)
     {
-        if (args.SinkPort != ent.Comp.LinkingPort || !HasComp<AlienDestroyerConsoleComponent>(args.Source))
+        if (args.SinkPort != ent.Comp.LinkingPort
+            || !HasComp<AlienDestroyerConsoleComponent>(args.Source))
             return;
 
         ent.Comp.Console = args.Source;
@@ -75,23 +87,30 @@ public abstract partial class SharedAlienDestroyerSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnLinkAttemptConsole(Entity<AlienDestroyerConsoleComponent> ent, ref LinkAttemptEvent args)
+    private void OnLinkAttemptConsole(
+        Entity<AlienDestroyerConsoleComponent> ent,
+        ref LinkAttemptEvent args)
     {
         if (ent.Comp.Destroyer != null)
             args.Cancelled = true;
     }
 
     [SubscribeLocalEvent]
-    private void OnLinkAttemptDestroyer(Entity<AlienDestroyerComponent> ent, ref LinkAttemptEvent args)
+    private void OnLinkAttemptDestroyer(
+        Entity<AlienDestroyerComponent> ent,
+        ref LinkAttemptEvent args)
     {
         if (ent.Comp.Console != null)
             args.Cancelled = true;
     }
 
     [SubscribeLocalEvent]
-    private void OnPortDisconnectedConsole(Entity<AlienDestroyerConsoleComponent> ent, ref SinkPortDisconnectedEvent args)
+    private void OnPortDisconnectedConsole(
+        Entity<AlienDestroyerConsoleComponent> ent,
+        ref SinkPortDisconnectedEvent args)
     {
-        if (args.Port != ent.Comp.LinkingPort || ent.Comp.Destroyer == null)
+        if (args.Port != ent.Comp.LinkingPort
+            || ent.Comp.Destroyer == null)
             return;
 
         ent.Comp.Destroyer = null;
@@ -99,17 +118,22 @@ public abstract partial class SharedAlienDestroyerSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnPortDisconnectedDestroyer(Entity<AlienDestroyerComponent> ent, ref SourcePortDisconnectedEvent args)
+    private void OnPortDisconnectedDestroyer(
+        Entity<AlienDestroyerComponent> ent,
+        ref SourcePortDisconnectedEvent args)
     {
-        if (args.Port != ent.Comp.LinkingPort || ent.Comp.Console == null)
+        if (args.Port != ent.Comp.LinkingPort
+            || ent.Comp.Console == null)
             return;
 
         ent.Comp.Console = null;
         Dirty(ent);
     }
 
-    public bool TryGetDestroyer(Entity<AlienDestroyerConsoleComponent> ent,
-    [NotNullWhen(true)] out Entity<AlienDestroyerComponent>? destroyer)
+    public bool TryGetDestroyer(
+        Entity<AlienDestroyerConsoleComponent> ent,
+        [NotNullWhen(true)]
+        out Entity<AlienDestroyerComponent>? destroyer)
     {
         destroyer = null;
 
@@ -127,8 +151,10 @@ public abstract partial class SharedAlienDestroyerSystem : EntitySystem
         return true;
     }
 
-    public bool TryGetArtifactFromConsole(Entity<AlienDestroyerConsoleComponent> ent,
-        [NotNullWhen(true)] out Entity<AlienRockComponent>? artifact)
+    public bool TryGetArtifactFromConsole(
+        Entity<AlienDestroyerConsoleComponent> ent,
+        [NotNullWhen(true)]
+        out Entity<AlienRockComponent>? artifact)
     {
         artifact = null;
 
@@ -142,8 +168,10 @@ public abstract partial class SharedAlienDestroyerSystem : EntitySystem
         return true;
     }
 
-    public bool TryGetConsole(Entity<AlienDestroyerComponent> ent,
-        [NotNullWhen(true)] out Entity<AlienDestroyerConsoleComponent>? console)
+    public bool TryGetConsole(
+        Entity<AlienDestroyerComponent> ent,
+        [NotNullWhen(true)]
+        out Entity<AlienDestroyerConsoleComponent>? console)
     {
         console = null;
 

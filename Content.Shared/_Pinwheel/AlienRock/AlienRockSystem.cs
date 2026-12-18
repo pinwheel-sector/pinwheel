@@ -26,41 +26,18 @@ public sealed partial class AlienRockSystem : EntitySystem
         InitializeRelay(); // AlienRockSystem.Relay.cs
     }
 
-    private void AdjustAnchor(Entity<AlienRockComponent> ent)
-    {
-        var xform = Transform(ent);
-
-        if (!_container.TryGetContainer(ent.Owner, nameof(AlienRockComponent), out var nodes))
-            return;
-
-        if (nodes.Count == 0)
-        {
-            _xform.Unanchor(ent.Owner, xform);
-            return;
-        }
-
-        _xform.AnchorEntity((ent.Owner, xform));
-    }
-
-    private void AdjustLight(Entity<AlienRockComponent> ent)
-    {
-        if (!_container.TryGetContainer(ent.Owner, nameof(AlienRockComponent), out var nodes))
-            return;
-
-        // BAD: magic numbers city
-        var radius = ((Math.Pow(nodes.Count, 0.7)) + 1.5); // adding 1.5 because lights with a smaller radius become increasingly imperceptible
-
-        _light.SetRadius(ent.Owner, (float)radius);
-    }
-
     [SubscribeLocalEvent]
-    private void OnComponentInit(Entity<AlienRockComponent> ent, ref ComponentInit args)
+    private void OnComponentInit(
+        Entity<AlienRockComponent> ent,
+        ref ComponentInit args)
     {
         ent.Comp.Nodes = _container.EnsureContainer<Container>(ent, nameof(AlienRockComponent));
     }
 
     [SubscribeLocalEvent]
-    private void OnMapInit(Entity<AlienRockComponent> ent, ref MapInitEvent args)
+    private void OnMapInit(
+        Entity<AlienRockComponent> ent,
+        ref MapInitEvent args)
     {
         if (ent.Comp.Nodes is null)
             return;
@@ -84,13 +61,41 @@ public sealed partial class AlienRockSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnEntRemovedFromContainer(Entity<AlienRockComponent> ent,
-        ref EntRemovedFromContainerMessage args) // picked up when nodes get deleted
+    private void OnEntRemovedFromContainer( // picked up when nodes get deleted
+        Entity<AlienRockComponent> ent,
+        ref EntRemovedFromContainerMessage args)
     {
         if (!_net.IsServer)
             return; // bandaid fix for artifacts leaving PVS crashing people
 
         AdjustLight(ent);
         AdjustAnchor(ent);
+    }
+
+    private void AdjustAnchor(Entity<AlienRockComponent> ent)
+    {
+        var xform = Transform(ent);
+
+        if (ent.Comp.Nodes is null)
+            return;
+
+        if (ent.Comp.Nodes.Count == 0)
+        {
+            _xform.Unanchor(ent.Owner, xform);
+            return;
+        }
+
+        _xform.AnchorEntity((ent.Owner, xform));
+    }
+
+    private void AdjustLight(Entity<AlienRockComponent> ent)
+    {
+        if (ent.Comp.Nodes is null)
+            return;
+
+        // BAD: magic numbers city
+        var radius = ((Math.Pow(ent.Comp.Nodes.Count, 0.7)) + 1.5); // adding 1.5 because lights with a smaller radius become increasingly imperceptible
+
+        _light.SetRadius(ent.Owner, (float)radius);
     }
 }

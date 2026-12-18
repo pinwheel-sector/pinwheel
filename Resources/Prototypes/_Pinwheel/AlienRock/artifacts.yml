@@ -75,7 +75,7 @@
   - type: PointLight
     color: "#2Af"
   - type: AlienEffectGasTemperature
-    heating: false
+    factor: -1
 
 - type: entity
   parent: BaseAlienRock
