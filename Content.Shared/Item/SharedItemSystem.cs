@@ -21,7 +21,7 @@ public abstract partial class SharedItemSystem : EntitySystem
 {
     [Dependency] private SharedHandsSystem _handsSystem = default!;
     [Dependency] protected SharedContainerSystem Container = default!;
-    [Dependency] protected SharedDoAfterSystem _doAfter = default!;
+    [Dependency] protected SharedDoAfterSystem _doAfter = default!; // Pinwheel
 
     private readonly List<ItemSizePrototype> _sortedSizes = [];
 
