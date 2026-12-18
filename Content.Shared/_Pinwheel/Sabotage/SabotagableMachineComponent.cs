@@ -62,7 +62,7 @@ public sealed partial class SabotagableMachineComponent : Component
     public TimeSpan ToolRemoveTime = TimeSpan.FromSeconds(6);
 
     /// <summary>Reference to tool container.</summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    /// <remarks>This is not a DataField because it gets written to at CompInit which trips serialization tests.</remarks>
     public ContainerSlot? ToolContainer;
 
     /// <summary>Whitelist for inserting the tool.</summary>

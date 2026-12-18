@@ -24,6 +24,6 @@ public sealed partial class AlienRockComponent : Component
     public int NodeCount = 6;
 
     /// <summary>Container holding nodes.</summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    /// <remarks>This is not a DataField because it gets written to at CompInit which trips serialization tests.</remarks>
     public Container? Nodes;
 }
