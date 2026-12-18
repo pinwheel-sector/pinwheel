@@ -19,7 +19,7 @@
         - !type:RoundDurationCondition
           max: 1
         children:
-        - id: MajorAntagTraitors # Pinwheel - traitor remake
+        - id: MajorAntagTraitors # Pinwheel
           weight: 60
           conditions:
           - !type:HasBudgetCondition

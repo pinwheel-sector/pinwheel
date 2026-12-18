@@ -3,11 +3,11 @@
   name: job-name-atmostech
   description: job-description-atmostech
   playTimeTracker: JobAtmosphericTechnician
-  setPreference: false # Pinwheel - gooncave eviction
+  setPreference: false # Pinwheel
   requirements:
   - !type:DepartmentTimeRequirement
     department: Engineering
-    time: 2h # Pinwheel - easy unlocks
+    time: 2h # Pinwheel
   startingGear: AtmosphericTechnicianGear
   icon: "JobIconAtmosphericTechnician"
   supervisors: job-supervisors-ce
