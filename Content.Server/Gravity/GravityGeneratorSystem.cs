@@ -28,15 +28,13 @@ public sealed partial class GravityGeneratorSystem : SharedGravityGeneratorSyste
     [Dependency] private GravitySystem _gravitySystem = default!;
     [Dependency] private SharedPointLightSystem _lights = default!;
     // Pinwheel-stt
-    [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private SharedPhysicsSystem _physics = default!;
-
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private BuckleSystem _buckle = default!;
     [Dependency] private SharedChatSystem _chat = default!;
     [Dependency] private RadioSystem _radio = default!;
     [Dependency] private StunSystem _stuns = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     [Dependency] private IRobustRandom _random = default!;
 
@@ -71,10 +69,6 @@ public sealed partial class GravityGeneratorSystem : SharedGravityGeneratorSyste
                 pointLight);
 
             // Pinwheel-stt
-            if ((grav.DriftNext < _timing.CurTime)
-                && grav.DriftEnabled)
-                DoDrift((uid, grav));
-
             if ((grav.QuakeNext < (_timing.CurTime + grav.QuakeWarning))
                 && grav.SabotageComplete)
                 DoQuakeWarning((uid, grav));
@@ -87,33 +81,6 @@ public sealed partial class GravityGeneratorSystem : SharedGravityGeneratorSyste
     }
 
     // Pinwheel-stt
-    private void DoDrift(Entity<GravityGeneratorComponent> ent)
-    {
-        ent.Comp.DriftNext += ent.Comp.DriftRate;
-
-        var xform = Transform(ent.Owner);
-        var worldPos = _transform.GetWorldPosition(xform);
-
-        // get all entities with GravityDrift
-        var drifters = EntityQueryEnumerator<GravityDriftComponent, TransformComponent>();
-        while (drifters.MoveNext(out var driftUid, out var drift, out var driftXform))
-        {
-            // reset the strength and skip to the next entity if grounded
-            if (driftXform.GridUid != null)
-                {
-                    drift.DriftStrength = 0;
-                    continue;
-                }
-
-            var dir = (_transform.GetWorldPosition(driftXform) - worldPos).Normalized();
-
-            if (drift.DriftStrength < drift.DriftMax)
-                drift.DriftStrength += drift.DriftAdd;
-
-            _physics.ApplyLinearImpulse(driftUid, (-dir * drift.DriftStrength));
-        }
-    }
-
     private void DoQuakeWarning(Entity<GravityGeneratorComponent> ent)
     {
         if (ent.Comp.QuakeWarned)

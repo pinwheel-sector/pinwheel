@@ -4,7 +4,6 @@ using Robust.Shared.GameStates;
 using Content.Shared.Radio;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Timing;
 // Pinwheel-end
 
 namespace Content.Shared.Gravity;
@@ -52,133 +51,76 @@ public sealed partial class GravityGeneratorComponent : Component
     public bool GravityActive = false;
 
     // Pinwheel-stt
-    #region Drift
-    /// <summary>
-    /// Should entities drift in this generator's direction
-    /// </summary>
-    [DataField]
-    [ViewVariables(VVAccess.ReadWrite)]
-    public bool DriftEnabled = false;
-
-    /// <summary>
-    /// How often the drift impulse is applied
-    /// </summary>
-    [DataField]
-    [ViewVariables(VVAccess.ReadWrite)]
-    public TimeSpan DriftRate = TimeSpan.FromSeconds(1);
-
-    /// <summary>
-    /// When the next drift impulse will be applied
-    /// </summary>
-    [DataField]
-    [ViewVariables(VVAccess.ReadOnly)]
-    public TimeSpan DriftNext;
-    #endregion Drift
-
-    #region Sabotage
-    /// <summary>
-    /// The radio channel to whine on when something goes wrong
-    /// </summary>
+    /// <summary>The radio channel to whine on when something goes wrong.</summary>
     [DataField]
     public ProtoId<RadioChannelPrototype> MessageChannel = "Engineering";
 
-    /// <summary>
-    /// Message to use when the maintenance panel is taken off
-    /// </summary>
+    /// <summary>Radio message on panel removal.</summary>
     [DataField]
     public LocId MessageOpen = "sabotage-message-open-gravity";
 
-    /// <summary>
-    /// Message to use when the sabotage doodad is jammed in
-    /// </summary>
+    /// <summary>Radio message on tool insertion.</summary>
     [DataField]
     public LocId MessageStart = "sabotage-message-start-gravity";
 
-    /// <summary>
-    /// Message to use when the sabotage doohickey is removed
-    /// </summary>
+    /// <summary>Radio message on tool removal.</summary>
     [DataField]
     public LocId MessageStop = "sabotage-message-stop-gravity";
 
-    /// <summary>
-    /// Message to use when the sabotage macguffin does its thing
-    /// </summary>
+    /// <summary>Radio message on sabotage completion.</summary>
     [DataField]
     public LocId MessageComplete = "sabotage-message-complete-gravity";
 
-    /// <summary>
-    /// Message to use when warning of an imminent quake
-    /// </summary>
+    /// <summary>Message to use when warning of an imminent quake.</summary>
     [DataField]
     public LocId MessageQuake = "sabotage-message-effect-gravity";
 
-    /// <summary>
-    /// Sound played with sabotage announcement
-    /// </summary>
+    /// <summary>Sound played with sabotage announcement.</summary>
     [DataField]
     public SoundSpecifier? SabotageAnnouncementSound;
 
-    /// <summary>
-    /// Is the sabotage complete. Checked by the objective
-    /// </summary>
+    /// <summary>Is the sabotage complete. Checked by the objective.</summary>
     [DataField, AutoNetworkedField]
     public bool SabotageComplete = false;
 
-    /// <summary>
-    /// How many seconds in advance to warn of a quake
-    /// </summary>
+    /// <summary>How many seconds in advance to warn of a quake.</summary>
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan QuakeWarning = TimeSpan.FromSeconds(2);
 
-    /// <summary>
-    /// Have we warned of the quake yet
-    /// </summary>
+    /// <summary>Have we warned of the quake yet.</summary>
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
     public bool QuakeWarned = false;
 
-    /// <summary>
-    /// When the next quake will happen
-    /// </summary>
+    /// <summary>When the next quake will happen.</summary>
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan QuakeNext;
 
-    /// <summary>
-    /// Minimum time between quakes
-    /// </summary>
+    /// <summary>Minimum time between quakes.</summary>
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan QuakeMin = TimeSpan.FromMinutes(2);
 
-    /// <summary>
-    /// Maximum time between quakes
-    /// </summary>
+    /// <summary>Maximum time between quakes.</summary>
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan QuakeMax = TimeSpan.FromMinutes(20);
 
-    /// <summary>
-    /// Strength of quake throw
-    /// </summary>
+    /// <summary>Strength of quake throw.</summary>
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
     public float QuakeStrength = 4.0f;
 
-    /// <summary>
-    /// Distance, in tiles, to throw objects
-    /// </summary>
+    /// <summary>Distance, in tiles, to throw objects.</summary>
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
     public float QuakeDistance = 3.0f;
 
-    /// <summary>
-    /// Length of time to stun mobs thrown
-    /// </summary>
+    /// <summary>Length of time to stun mobs thrown.</summary>
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan QuakeStunLength = TimeSpan.FromSeconds(3);
-    #endregion Sabotage
     // Pinwheel-end
 }
