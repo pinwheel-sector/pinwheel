@@ -19,7 +19,7 @@ public sealed partial class MapMigrationSystem : EntitySystem
 {
     [Dependency] private IResourceManager _resMan = default!;
 
-    private const string MigrationDir = "/Migrations/"; // Pinwheel - migrations
+    private const string MigrationDir = "/Migrations/"; // Pinwheel
 
     public override void Initialize()
     {
@@ -31,7 +31,7 @@ public sealed partial class MapMigrationSystem : EntitySystem
             return;
 
         // Verify that all of the entries map to valid entity prototypes.
-        // Pinwheel-stt - migrations
+        // Pinwheel-stt
         foreach (var mapping in mappings)
         {
             foreach (var node in mapping.Values)
@@ -42,11 +42,11 @@ public sealed partial class MapMigrationSystem : EntitySystem
                         $"{newId} is not an entity prototype.");
             }
         }
-        // Pinwheel-end - migrations
+        // Pinwheel-end
 #endif
     }
 
-    // Pinwheel-stt - migrations
+    // Pinwheel-stt
     private bool TryReadFile([NotNullWhen(true)] out List<MappingDataNode>? mappings)
     {
         mappings = null;
@@ -93,5 +93,5 @@ public sealed partial class MapMigrationSystem : EntitySystem
             }
         }
     }
-    // Pinwheel-end - migrations
+    // Pinwheel-end
 }
