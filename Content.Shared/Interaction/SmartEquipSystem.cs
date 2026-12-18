@@ -156,7 +156,15 @@ public sealed partial class SmartEquipSystem : EntitySystem
                     return;
                 case null:
                     var removing = storage.Container.ContainedEntities[^1];
-                    _item.TryPickupDoAfter(removing, uid, storage.PickupModifier); // Pinwheel
+                    _item.TryPickupDoAfter(removing, uid, storage.PickupModifier, null); // Pinwheel
+                    /* NOTICE: this used to remove the item from the container bef ^ ore
+                     * placing it in hand, because w/ a closed UI the item gets tr | eated
+                     * as infinitely distant. so we disable range checks with this |
+                     * we can't do the same thing because it just drops to the floor during
+                     * the doafter which is obviously bad. i cba hitting StorageSystem with hammers
+                     * to somehow expose items to the wearer w/o opening the UI so we have to deal
+                     * with this shit. i don't think anybody is ever going to read this comment.
+                     * hi */
                     return;
             }
 

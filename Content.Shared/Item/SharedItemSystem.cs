@@ -352,7 +352,10 @@ public abstract partial class SharedItemSystem : EntitySystem
     public bool TryPickupDoAfter(
         Entity<ItemComponent?> ent,
         EntityUid user,
-        float mult = 1f)
+        float mult = 1f,
+        float? distance = 1.5f) /* TODO: this is a band-aid for SmartEquipSystem taking out of storage w/
+                                 * a closed UI. we disable range checks because the target item is treated
+                                 * as infinitely distant. or something. I didn't bother diagnosing that far*/
     {
         if (!Resolve(ent, ref ent.Comp)
             || !ProtoMan.TryIndex(ent.Comp.Size, out var size))
@@ -367,12 +370,17 @@ public abstract partial class SharedItemSystem : EntitySystem
             user,
             size.BasePickupTime * mult,
             new ItemPickupDoAfterEvent(),
-            eventTarget: ent)
+            eventTarget: ent,
+            target: ent)
         {
             BlockDuplicate = false,
             BreakOnHandChange = false,
             BreakOnMove = false,
             MovementThreshold = 1.5f,
+            DistanceThreshold = distance, /* (contd.) WHICH ISN'T EVEN A PERFECT SOLUTION
+                                           * BECAUSE YOU CAN TAKE THE STORAGE ITEM OFF AND KEEP WALKING AWAY
+                                           * AND TELEKINESE IT THAT WAY
+                                           * godddddddddddddddddd */
         };
 
         return _doAfter.TryStartDoAfter(ev);
