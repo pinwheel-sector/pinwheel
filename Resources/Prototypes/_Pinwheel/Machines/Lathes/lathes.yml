@@ -40,6 +40,10 @@
         density: 190
         mask: [ MachineMask ]
         layer: [ MachineLayer ]
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
