@@ -51,7 +51,8 @@ public sealed partial class GravityGeneratorComponent : Component
     [DataField, AutoNetworkedField, Access(typeof(SharedGravityGeneratorSystem))]
     public bool GravityActive = false;
 
-    // Pinwheel-stt - gravity drift
+    // Pinwheel-stt
+    #region Drift
     /// <summary>
     /// Should entities drift in this generator's direction
     /// </summary>
@@ -72,9 +73,9 @@ public sealed partial class GravityGeneratorComponent : Component
     [DataField]
     [ViewVariables(VVAccess.ReadOnly)]
     public TimeSpan DriftNext;
-    // Pinwheel-end - gravity drift
+    #endregion Drift
 
-    // Pinwheel-stt - traitor sabotage
+    #region Sabotage
     /// <summary>
     /// The radio channel to whine on when something goes wrong
     /// </summary>
@@ -109,7 +110,7 @@ public sealed partial class GravityGeneratorComponent : Component
     /// Message to use when warning of an imminent quake
     /// </summary>
     [DataField]
-    public LocId MessageQuake = "sabotage-message-quake-gravity";
+    public LocId MessageQuake = "sabotage-message-effect-gravity";
 
     /// <summary>
     /// Sound played with sabotage announcement
@@ -178,5 +179,6 @@ public sealed partial class GravityGeneratorComponent : Component
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan QuakeStunLength = TimeSpan.FromSeconds(3);
-    // Pinwheel-end - traitor sabotage
+    #endregion Sabotage
+    // Pinwheel-end
 }
