@@ -8,8 +8,12 @@ using JetBrains.Annotations;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
-using Content.Shared.DoAfter; // Pinwheel
-using Robust.Shared.Serialization; // Pinwheel
+// Pinwheel-stt
+using Content.Shared.DoAfter;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Serialization;
+// Pinwheel-end
 
 namespace Content.Shared.Item;
 
@@ -27,7 +31,6 @@ public abstract partial class SharedItemSystem : EntitySystem
 
         ProtoMan.PrototypesReloaded += OnPrototypesReloaded;
 
-        SubscribeLocalEvent<ItemComponent, GetVerbsEvent<InteractionVerb>>(AddPickupVerb);
         SubscribeLocalEvent<ItemComponent, InteractHandEvent>(OnHandInteract);
         SubscribeLocalEvent<ItemComponent, AfterAutoHandleStateEvent>(OnItemAutoState);
 
@@ -135,32 +138,7 @@ public abstract partial class SharedItemSystem : EntitySystem
         if (args.Handled)
             return;
 
-        args.Handled = TryPickupDoAfter(uid, args.User);
-    }
-
-    private void AddPickupVerb(EntityUid uid, ItemComponent component, GetVerbsEvent<InteractionVerb> args)
-    {
-        if (args.Hands == null ||
-            args.Using != null ||
-            !args.CanAccess ||
-            !args.CanInteract ||
-            !_handsSystem.CanPickupAnyHand(args.User, args.Target, handsComp: args.Hands, item: component))
-            return;
-
-        InteractionVerb verb = new();
-        verb.Act = () => _handsSystem.TryPickupAnyHand(args.User, args.Target, checkActionBlocker: false,
-            handsComp: args.Hands, item: component);
-        verb.Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/pickup.svg.192dpi.png"));
-
-        // if the item already in a container (that is not the same as the user's), then change the text.
-        // this occurs when the item is in their inventory or in an open backpack
-        Container.TryGetContainingContainer((args.User, null, null), out var userContainer);
-        if (Container.TryGetContainingContainer((args.Target, null, null), out var container) && container != userContainer)
-            verb.Text = Loc.GetString("pick-up-verb-get-data-text-inventory");
-        else
-            verb.Text = Loc.GetString("pick-up-verb-get-data-text");
-
-        args.Verbs.Add(verb);
+        args.Handled = TryPickupDoAfter(uid, args.User); // Pinwheel
     }
 
     private void OnExamine(EntityUid uid, ItemComponent component, ExaminedEvent args)
@@ -380,6 +358,10 @@ public abstract partial class SharedItemSystem : EntitySystem
             || !ProtoMan.TryIndex(ent.Comp.Size, out var size))
             return false;
 
+        if (!TryComp(ent, out PhysicsComponent? physics)
+            || physics.BodyType == BodyType.Static)
+            return false;
+
         var ev = new DoAfterArgs(
             EntityManager,
             user,
@@ -402,7 +384,7 @@ public abstract partial class SharedItemSystem : EntitySystem
         if (args.Cancelled)
             return;
 
-        args.Handled = _handsSystem.TryPickup(args.User, ent.Owner, animateUser: false);
+        args.Handled = _handsSystem.TryPickupAnyHand(args.User, ent.Owner, animateUser: false);
     }
     // Pinwheel-end
 }
