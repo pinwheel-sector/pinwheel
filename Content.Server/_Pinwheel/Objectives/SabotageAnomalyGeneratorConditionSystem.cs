@@ -3,21 +3,20 @@ using Content.Server.Objectives.Components;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
 
-namespace Content.Server.Objectives.Systems;
+namespace Content.Server._Pinwheel.Objectives;
+
+[RegisterComponent]
+public sealed partial class SabotageAnomalyGeneratorConditionComponent : Component;
 
 /// <remarks>
 /// TODO: This and <see cref="SabotageMailboxConditionSystem"/> et alii need to be consolidated
 /// </remarks>
-public sealed class SabotageAnomalyGeneratorConditionSystem : EntitySystem
+public sealed partial class SabotageAnomalyGeneratorConditionSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SabotageAnomalyGeneratorConditionComponent, ObjectiveGetProgressEvent>(OnGetProgress);
-    }
-
-    private void OnGetProgress(Entity<SabotageAnomalyGeneratorConditionComponent> ent, ref ObjectiveGetProgressEvent args)
+    [SubscribeLocalEvent]
+    private void OnGetProgress(
+        Entity<SabotageAnomalyGeneratorConditionComponent> ent,
+        ref ObjectiveGetProgressEvent args)
     {
         var enumerator = EntityQueryEnumerator<AnomalyGeneratorComponent>();
         args.Progress = 0f;
