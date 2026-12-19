@@ -21,14 +21,6 @@
   - type: Transform
     noRot: false
   - type: AnomalyVessel
-  - type: ResearchClient
-  - type: ActivatableUI
-    key: enum.ResearchClientUiKey.Key
-  - type: ActivatableUIRequiresPower
-  - type: UserInterface
-    interfaces:
-      enum.ResearchClientUiKey.Key:
-        type: ResearchClientBoundUserInterface
   - type: Machine
     board: AnomalyVesselCircuitboard
   - type: PointLight
@@ -228,4 +220,4 @@
       - SetParticleZeta
       - SetParticleSigma
 
-# the anomaly generator has been moved to it's own file - Pinwheel - traitor sabotage
+# the anomaly generator has been moved to it's own file - Pinwheel

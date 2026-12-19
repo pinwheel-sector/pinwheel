@@ -141,7 +141,7 @@
   - type: DynamicRuleCost
     cost: 200
 
-# traitor gamerules have been moved to their own directory - Pinwheel - traitor remake
+# traitor gamerules have been moved to their own directory - Pinwheel
 
 - type: entity
   id: Revolutionary
@@ -250,7 +250,7 @@
   id: DummyAntag
   prefRoles: # Only Station bound roles.
   - InitialInfected
-  - AntagTraitor # Pinwheel - traitor remake
+  - AntagTraitor # Pinwheel
   - HeadRev
 
 # event schedulers

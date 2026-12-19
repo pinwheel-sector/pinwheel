@@ -18,7 +18,8 @@ public sealed partial class AlienNodeDamageSystem : EntitySystem
     [Dependency] private DamageableSystem _damage = default!;
 
     [SubscribeLocalEvent]
-    private void OnDamageChanged(Entity<AlienNodeDamageComponent> node,
+    private void OnDamageChanged(
+        Entity<AlienNodeDamageComponent> node,
         ref AlienRockRelayedEvent<DamageDealtEvent> rel)
     {
         if (_damage.GetTotalDamage(rel.Artifact) >= node.Comp.DamageThreshold)

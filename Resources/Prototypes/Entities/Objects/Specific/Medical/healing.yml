@@ -258,7 +258,7 @@
   parent: BaseHealingItem
   id: Tourniquet
   name: tourniquet
-  suffix: Full # Pinwheel - good tourniquets
+  suffix: Full # Pinwheel
   description: Stops bleeding! Hopefully.
   components:
     - type: Tag
@@ -272,7 +272,7 @@
     - type: Healing
       damageContainers:
         - Biological
-      # Pinwheel-stt - good tourniquets
+      # Pinwheel-stt
       damage:
         types:
           Piercing: -2
@@ -280,7 +280,7 @@
       bloodlossModifier: -5
       delay: 2
       selfHealPenaltyMultiplier: 1.25
-      # Pinwheel-end - good tourniquets
+      # Pinwheel-end
       healingBeginSound:
         path: "/Audio/Items/Medical/brutepack_begin.ogg"
         params:
@@ -291,13 +291,13 @@
         params:
           volume: 1.0
           variation: 0.125
-    # Pinwheel-stt - good tourniquets
+    # Pinwheel-stt
     - type: Stack
       stackType: Tourniquet
       count: 5
-    # Pinwheel-end - good tourniquets
+    # Pinwheel-end
 
-# Pinwheel-stt - good tourniquets
+# Pinwheel-stt
 - type: entity
   id: Tourniquet1
   parent: Tourniquet
@@ -312,7 +312,7 @@
   name: stack-tourniquet
   icon: { sprite: "/Textures/Objects/Specific/Medical/medical.rsi", state: gauze }
   spawn: Tourniquet
-# Pinwheel-end - good tourniquets
+# Pinwheel-end
 
 - type: entity
   name: roll of gauze

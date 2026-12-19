@@ -1,9 +1,11 @@
-using Content.Shared.Cargo.Prototypes; // Pinwheel - traitor sabotage
-using Content.Shared.Radio; // Pinwheel - traitor sabotage
 using Content.Shared.EntityTable.EntitySelectors;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
-using Robust.Shared.Prototypes; // Pinwheel - traitor sabotage
+// Pinwheel-stt
+using Content.Shared.Cargo.Prototypes;
+using Content.Shared.Radio;
+using Robust.Shared.Prototypes;
+// Pinwheel-end
 
 namespace Content.Shared.Delivery;
 
@@ -45,7 +47,7 @@ public sealed partial class DeliverySpawnerComponent : Component
     [DataField]
     public SoundSpecifier? OpenSound = new SoundCollectionSpecifier("storageRustle");
 
-    // Pinwheel-stt - traitor sabotage
+    // Pinwheel-stt
     /// <summary>
     /// The radio channel to whine on when something goes wrong
     /// </summary>
@@ -81,5 +83,5 @@ public sealed partial class DeliverySpawnerComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool SabotageComplete = false;
-    // Pinwheel-end - traitor sabotage
+    // Pinwheel-end
 }

@@ -80,23 +80,7 @@ namespace Content.Server.Voting.Managers
 
         private void CreateRestartVote(ICommonSession? initiator)
         {
-            StartVote(initiator); // Pinwheel - simple restarts
-            /* // Pinwheel - simple restarts
-            var playerVoteMaximum = _cfg.GetCVar(CCVars.VoteRestartMaxPlayers);
-            var totalPlayers = _playerManager.Sessions.Count(session => session.Status != SessionStatus.Disconnected);
-
-            var ghostVotePercentageRequirement = _cfg.GetCVar(CCVars.VoteRestartGhostPercentage);
-            var ghostVoterPercentage = CalculateEligibleVoterPercentage(VoterEligibility.Ghost);
-
-            if (totalPlayers <= playerVoteMaximum || ghostVoterPercentage >= ghostVotePercentageRequirement)
-            {
-                StartVote(initiator);
-            }
-            else
-            {
-                NotifyNotEnoughGhostPlayers(ghostVotePercentageRequirement, ghostVoterPercentage);
-            }
-            */ // Pinwheel - simple restarts
+            StartVote(initiator); // Pinwheel
         }
 
         /// <summary>
@@ -149,7 +133,6 @@ namespace Content.Server.Voting.Managers
                 {
                     (Loc.GetString("ui-vote-restart-yes"), "yes"),
                     (Loc.GetString("ui-vote-restart-no"), "no"),
-                    // (Loc.GetString("ui-vote-restart-abstain"), "abstain") // Pinwheel - simple restarts
                 },
                 Duration = alone
                     ? TimeSpan.FromSeconds(_cfg.GetCVar(CCVars.VoteTimerAlone))
@@ -173,12 +156,12 @@ namespace Content.Server.Voting.Managers
                 var ratioRequired = _cfg.GetCVar(CCVars.VoteRestartRequiredRatio);
                 if (total > 0 && votesYes / (float) total >= ratioRequired)
                 {
-                    // Pinwheel-stt - simple restarts
+                    // Pinwheel-stt
                     _adminLogger.Add(LogType.Vote, LogImpact.Medium, $"Restart vote succeeded: {votesYes}/{votesNo}");
                     _chatManager.DispatchServerAnnouncement(Loc.GetString("ui-vote-restart-succeeded"));
                     var roundEnd = _entityManager.EntitySysManager.GetEntitySystem<RoundEndSystem>();
                     roundEnd.EndRound();
-                    // Pinwheel-end - simple restarts
+                    // Pinwheel-end
                 }
                 else
                 {
@@ -199,7 +182,7 @@ namespace Content.Server.Voting.Managers
                 if (player != initiator)
                 {
                     // Default everyone to voting No - Pinwheel
-                    vote.CastVote(player, 1); // Pinwheel - simple restarts
+                    vote.CastVote(player, 1); // Pinwheel
                 }
             }
         }
