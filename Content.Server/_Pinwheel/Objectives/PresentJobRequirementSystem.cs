@@ -1,26 +1,31 @@
 using Content.Server.Objectives.Components;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
+using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.Roles.Jobs;
+using Robust.Shared.Prototypes;
 
-namespace Content.Server.Objectives.Systems;
+namespace Content.Server._Pinwheel.Objectives;
 
-/// <summary>
-/// Requires that the supplied job has at least one person present
-/// </summary>
+[RegisterComponent, Access(typeof(PresentJobRequirementSystem))]
+public sealed partial class PresentJobRequirementComponent : Component
+{
+    /// <summary>Job that has to be present for the objective to roll.</summary>
+    [DataField(required: true)]
+    public ProtoId<JobPrototype>? Job = default!;
+}
+
+/// <summary>Requires that the supplied job has at least one person present.</summary>
+/// <remarks>Excludes the objective owner from the check.</remarks>
 public sealed partial class PresentJobRequirementSystem : EntitySystem
 {
     [Dependency] private SharedJobSystem _jobs = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PresentJobRequirementComponent, RequirementCheckEvent>(OnCheck);
-    }
-
-    private void OnCheck(Entity<PresentJobRequirementComponent> ent, ref RequirementCheckEvent args)
+    [SubscribeLocalEvent]
+    private void OnCheck(
+        Entity<PresentJobRequirementComponent> ent,
+        ref RequirementCheckEvent args)
     {
         if (args.Cancelled)
             return;

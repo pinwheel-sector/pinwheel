@@ -103,7 +103,6 @@ public sealed partial class MimePowersSystem : EntitySystem
             RemComp<BlockWritingComponent>(uid);
 
         _alertsSystem.ShowAlert(uid, mimePowers.VowBrokenAlert);
-        // _actionsSystem.RemoveAction(uid, mimePowers.InvisibleWallActionEntity); // Pinwheel - magic isn't real, idiot.
     }
 
     /// <summary>

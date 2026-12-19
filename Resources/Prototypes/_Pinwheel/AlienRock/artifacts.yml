@@ -41,10 +41,6 @@
   - type: AlienRock
     nodeTable: !type:NestedSelector
       tableId: AlienRockNodeTable
-    nodes: # needs to be defined here so UnitializedSaveTest doesn't flip out at the serialized state changing
-      ents: []
-      showEnts: False
-      occludes: True
   - type: Damageable
   - type: Injurable
   - type: Reactive
@@ -75,7 +71,7 @@
   - type: PointLight
     color: "#2Af"
   - type: AlienEffectGasTemperature
-    heating: false
+    factor: -1
 
 - type: entity
   parent: BaseAlienRock

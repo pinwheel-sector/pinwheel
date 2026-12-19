@@ -69,41 +69,29 @@ public sealed partial class AnomalyGeneratorComponent : Component
     [DataField]
     public SoundSpecifier? GeneratingFinishedSound;
 
-    // Pinwheel-stt - traitor sabotage
-    /// <summary>
-    /// Message to use when the sabotage doodad is jammed in
-    /// </summary>
+    // Pinwheel-stt
+    /// <summary>Radio message on tool insertion.</summary>
     [DataField]
     public LocId MessageInsert = "sabotage-message-start-anomaly";
 
-    /// <summary>
-    /// Message to use when the sabotage doohickey is removed
-    /// </summary>
+    /// <summary>Radio message on tool removal.</summary>
     [DataField]
     public LocId MessageRemove = "sabotage-message-stop-anomaly";
 
-    /// <summary>
-    /// Message to use when the sabotage macguffin does its thing
-    /// </summary>
+    /// <summary>Radio message on sabotage completion.</summary>
     [DataField]
     public LocId MessageComplete = "sabotage-message-complete-anomaly";
 
-    /// <summary>
-    /// Sound played with sabotage announcement
-    /// </summary>
+    /// <summary>Sound played with sabotage announcement.</summary>
     [DataField]
     public SoundSpecifier? SabotageAnnouncementSound;
 
-    /// <summary>
-    /// Anomalies to spawn on complete sabotage
-    /// </summary>
+    /// <summary>Anomalies to spawn on complete sabotage.</summary>
     [DataField]
     public int SabotageAnomalyCount = 4;
 
-    /// <summary>
-    /// Is the sabotage complete. Checked by the objective
-    /// </summary>
+    /// <summary>Is the sabotage complete. Checked by the objective.</summary>
     [DataField, AutoNetworkedField]
     public bool SabotageComplete = false;
-    // Pinwheel-end - traitor sabotage
+    // Pinwheel-end
 }

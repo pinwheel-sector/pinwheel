@@ -6,7 +6,7 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 2h # Pinwheel - easy unlocks
+      time: 2h # Pinwheel
   startingGear: WardenGear
   icon: "JobIconWarden"
   supervisors: job-supervisors-hos

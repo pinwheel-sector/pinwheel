@@ -1,9 +1,9 @@
 using Robust.Shared.Configuration;
 
-namespace Content.Shared._Pinwheel.CCVars;
+namespace Content.Shared._Pinwheel.ContentWarning;
 
 [CVarDefs]
-public sealed class CCVars_Pinwheel
+public sealed partial class CCVars_Pinwheel
 {
     /// <summary>
     /// Should the content warning get displayed?

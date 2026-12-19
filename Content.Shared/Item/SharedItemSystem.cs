@@ -374,6 +374,8 @@ public abstract partial class SharedItemSystem : EntitySystem
             target: ent)
         {
             BlockDuplicate = false,
+            CancelDuplicate = true,
+            DuplicateCondition = DuplicateConditions.None,
             BreakOnHandChange = false,
             BreakOnMove = false,
             MovementThreshold = 1.5f,

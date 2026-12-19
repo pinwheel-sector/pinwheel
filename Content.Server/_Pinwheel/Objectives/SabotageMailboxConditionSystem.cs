@@ -3,18 +3,17 @@ using Content.Shared.Delivery;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
 
-namespace Content.Server.Objectives.Systems;
+namespace Content.Server._Pinwheel.Objectives;
 
-public sealed class SabotageMailboxConditionSystem : EntitySystem
+[RegisterComponent]
+public sealed partial class SabotageMailboxConditionComponent : Component;
+
+public sealed partial class SabotageMailboxConditionSystem : EntitySystem
 {
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<SabotageMailboxConditionComponent, ObjectiveGetProgressEvent>(OnGetProgress);
-    }
-
-    private void OnGetProgress(Entity<SabotageMailboxConditionComponent> ent, ref ObjectiveGetProgressEvent args)
+    [SubscribeLocalEvent]
+    private void OnGetProgress(
+        Entity<SabotageMailboxConditionComponent> ent,
+        ref ObjectiveGetProgressEvent args)
     {
         var enumerator = EntityQueryEnumerator<DeliverySpawnerComponent>();
         args.Progress = 0f;
