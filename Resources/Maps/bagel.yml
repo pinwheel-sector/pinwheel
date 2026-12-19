@@ -120250,15 +120250,6 @@ entities:
     - type: Transform
       parent: 60
       pos: -12.5,-11.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
   - uid: 16143
     components:
     - type: Transform
@@ -120278,15 +120269,6 @@ entities:
     - type: Transform
       parent: 60
       pos: -36.5,12.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheScience
   entities:
   - uid: 7081
@@ -120301,15 +120283,6 @@ entities:
     - type: Transform
       parent: 60
       pos: -27.5,-9.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheUniform
   entities:
   - uid: 2934
@@ -120317,15 +120290,6 @@ entities:
     - type: Transform
       parent: 60
       pos: 4.5,-27.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
     - type: MaterialStorage
       materialWhiteList:
       - Cloth

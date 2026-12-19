@@ -48519,15 +48519,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 22.5,14.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheScience
   entities:
   - uid: 1508
@@ -48535,29 +48526,11 @@ entities:
     - type: Transform
       parent: 2
       pos: 54.5,7.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
   - uid: 8479
     components:
     - type: Transform
       parent: 2
       pos: 36.5,33.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheSecurity
   entities:
   - uid: 10398
@@ -48572,15 +48545,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 42.5,29.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineServerCrewmonitor
   entities:
   - uid: 1260
