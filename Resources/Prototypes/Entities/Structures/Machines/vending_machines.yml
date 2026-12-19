@@ -87,7 +87,6 @@
     - Service
   - type: ActiveRadio
     channels:
-    - Common
     - Service
   - type: DoAfter
   - type: Electrified
