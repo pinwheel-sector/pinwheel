@@ -41,6 +41,7 @@ using Content.Shared.Timing.Components;
 using Content.Shared.Timing.Systems;
 using Robust.Shared.Collections;
 using Robust.Shared.Map.Enumerators;
+using Content.Shared.Examine; // Pinwheel
 
 namespace Content.Shared.Storage.EntitySystems;
 
@@ -132,7 +133,6 @@ public abstract partial class SharedStorageSystem : EntitySystem
         SubscribeLocalEvent<StorageComponent, GetVerbsEvent<ActivationVerb>>(AddUiVerb);
         SubscribeLocalEvent<StorageComponent, ComponentGetState>(OnStorageGetState);
         SubscribeLocalEvent<StorageComponent, ComponentInit>(OnComponentInit, before: new[] { typeof(SharedContainerSystem) });
-        SubscribeLocalEvent<StorageComponent, GetVerbsEvent<UtilityVerb>>(AddTransferVerbs);
         SubscribeLocalEvent<StorageComponent, InteractUsingEvent>(OnInteractUsing, after: new[] { typeof(ItemSlotsSystem) });
         SubscribeLocalEvent<StorageComponent, ActivateInWorldEvent>(OnActivate);
         SubscribeLocalEvent<StorageComponent, OpenStorageImplantEvent>(OnImplantActivate);
@@ -167,6 +167,22 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
         CacheDefaultStorageSize();
     }
+
+    // Pinwheel-stt
+    [SubscribeLocalEvent]
+    private void OnExamine(Entity<StorageComponent> ent, ref ExaminedEvent args)
+    {
+        args.PushMarkup(Loc.GetString("storage-component-on-examine-size",
+            ("size", ItemSystem.GetItemSizeLocale(GetMaxItemSize((ent.Owner, ent.Comp))))),
+            priority: -3); // 1 less than ItemComp
+
+        // TODO: make this conf. w/ comp. default instead of magic number
+        if (ent.Comp.PickupModifier != 1f)
+            args.PushMarkup(Loc.GetString("storage-component-on-examine-pickup-modifier",
+                ("mod", (100 * ent.Comp.PickupModifier))), // percentage
+                priority: -4);
+    }
+    // Pinwheel-end
 
     private void OnItemSizeChanged(ref ItemSizeChangedEvent ev)
     {
@@ -434,31 +450,6 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
     public virtual void UpdateUI(Entity<StorageComponent?> entity) { }
 
-    private void AddTransferVerbs(EntityUid uid, StorageComponent component, GetVerbsEvent<UtilityVerb> args)
-    {
-        if (!args.CanAccess || !args.CanInteract)
-            return;
-
-        var entities = component.Container.ContainedEntities;
-
-        if (entities.Count == 0 || !CanInteract(args.User, (uid, component)))
-            return;
-
-        // if the target is storage, add a verb to transfer storage.
-        if (TryComp(args.Target, out StorageComponent? targetStorage)
-            && (!TryComp(args.Target, out LockComponent? targetLock) || !targetLock.Locked))
-        {
-            UtilityVerb verb = new()
-            {
-                Text = Loc.GetString("storage-component-transfer-verb"),
-                IconEntity = GetNetEntity(args.Using),
-                Act = () => TransferEntities(uid, args.Target, args.User, component, null, targetStorage, targetLock)
-            };
-
-            args.Verbs.Add(verb);
-        }
-    }
-
     /// <summary>
     /// Inserts storable entities into this storage container if possible, otherwise return to the hand of the user
     /// </summary>
@@ -712,7 +703,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
                 LogImpact.Low,
                 $"{ToPrettyString(player):player} is attempting to take {ToPrettyString(item):item} out of {ToPrettyString(storage):storage}");
 
-            if (_sharedHandsSystem.TryPickupAnyHand(player, item, handsComp: player.Comp)
+            if (ItemSystem.TryPickupDoAfter(item.Owner, player, storage.Comp.PickupModifier) // Pinwheel
                 && storage.Comp.StorageRemoveSound != null
                 && !_tag.HasTag(player, storage.Comp.SilentStorageUserTag))
             {

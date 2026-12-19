@@ -9,16 +9,8 @@
 ## Technical details
 <!-- Summarize changes or additions to resources, prototypes, components, or systems -->
 
-## Test plan
-<!--
-Describe how you tested the pull request, and how someone reviewing this PR can test it themselves.
--->
-
 ## Media
-<!-- Attach videos or images of in-game changes to demonstrate them working as intended -->
-
-## Testing plan
-<!-- Outline steps to verify all features relevant to the pull request working as intended -->
+<!-- Attach videos or images of in-game changes demonstrating them working as intended -->
 
 ## Known issues
 <!-- Outline any issues relevant to the pull request you're aware of -->

@@ -50,11 +50,6 @@
     Telecrystal: 26
   categories:
   - UplinkPointless
-  conditions:
-  - !type:BuyerWhitelistCondition
-    blacklist:
-      components:
-      - SurplusBundle
 
 - type: listing
   id: UplinkOutlawHat
@@ -138,11 +133,6 @@
     Telecrystal: 20
   categories:
   - UplinkPointless
-  conditions:
-  - !type:BuyerWhitelistCondition
-    blacklist:
-      components:
-      - SurplusBundle
 
 - type: listing
   id: UplinkScarfSyndieRed

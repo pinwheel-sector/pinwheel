@@ -94243,15 +94243,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -10.5,-27.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheCutter
   entities:
   - uid: 7940
@@ -94287,15 +94278,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 3.5,-29.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheUniform
   entities:
   - uid: 15822
@@ -94303,15 +94285,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -14.5,-7.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineMailbox
   entities:
   - uid: 6285

@@ -115073,15 +115073,6 @@ entities:
     - type: Transform
       parent: 15
       pos: -56.5,21.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheMedical
   entities:
   - uid: 4853
@@ -115110,15 +115101,6 @@ entities:
     - type: Transform
       parent: 15
       pos: -46.5,28.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheUniform
   entities:
   - uid: 3988
@@ -115126,15 +115108,6 @@ entities:
     - type: Transform
       parent: 15
       pos: -55.5,-15.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineMailbox
   entities:
   - uid: 15789

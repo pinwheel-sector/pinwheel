@@ -16,6 +16,7 @@
     quickEquip: false
     slots: [ back ]
   - type: Storage
+    pickupModifier: 1.5
     grid:
     - 0,0,7,3
     maxItemSize: Huge

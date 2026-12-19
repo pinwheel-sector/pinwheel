@@ -1,5 +1,3 @@
-using Robust.Shared.Audio.Systems;
-using Robust.Shared.Timing;
 using Content.Shared.Actions;
 using Content.Shared.Coordinates;
 using Content.Shared.Humanoid;
@@ -8,6 +6,8 @@ using Content.Shared.Inventory;
 using Content.Shared.Stealth.Components;
 using Content.Shared.Timing.Components;
 using Content.Shared.Timing.Systems;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._Pinwheel.Whistle;
 
@@ -23,16 +23,10 @@ public sealed partial class WhistleSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<WhistleComponent, GetItemActionsEvent>(OnGetActions);
-        SubscribeLocalEvent<WhistleComponent, UseInHandEvent>(OnUseInHand);
-        SubscribeLocalEvent<WhistleComponent, WhistleActionEvent>(OnWhistleAction);
-    }
-
-    private void OnGetActions(Entity<WhistleComponent> ent, ref GetItemActionsEvent args)
+    [SubscribeLocalEvent]
+    private void OnGetActions(
+        Entity<WhistleComponent> ent,
+        ref GetItemActionsEvent args)
     {
         if (args.SlotFlags == SlotFlags.POCKET)
             return;
@@ -40,35 +34,44 @@ public sealed partial class WhistleSystem : EntitySystem
         args.AddAction(ref ent.Comp.Action, ent.Comp.ActionId);
     }
 
-    public void OnWhistleAction(Entity<WhistleComponent> ent, ref WhistleActionEvent args)
+    [SubscribeLocalEvent]
+    private void OnWhistleAction(
+        Entity<WhistleComponent> ent,
+        ref WhistleActionEvent args)
     {
         if (args.Handled || !_timing.IsFirstTimePredicted)
             return;
 
-        MakeLoudWhistle(ent, args.Performer);
+        if (!TryComp(ent, out UseDelayComponent? delay))
+            return;
+
+        MakeLoudWhistle(ent, delay, args.Performer);
         args.Handled = true;
     }
 
-    public void OnUseInHand(Entity<WhistleComponent> ent, ref UseInHandEvent args)
+    [SubscribeLocalEvent]
+    private void OnUseInHand(
+        Entity<WhistleComponent> ent,
+        ref UseInHandEvent args)
     {
         if (args.Handled || !_timing.IsFirstTimePredicted)
             return;
 
-        MakeLoudWhistle(ent, args.User);
+        if (!TryComp(ent, out UseDelayComponent? delay))
+            return;
 
+        MakeLoudWhistle(ent, delay, args.User);
         args.Handled = true;
     }
 
-    private void MakeLoudWhistle(Entity<WhistleComponent> ent, EntityUid user)
+    private void MakeLoudWhistle(
+        Entity<WhistleComponent> ent,
+        UseDelayComponent delayComp,
+        EntityUid user)
     {
-        StealthComponent? stealth = null;
-
-        if (TryComp<UseDelayComponent>(ent, out var useDelay))
-        {
-            _actions.SetCooldown(ent.Comp.Action, useDelay.Delay);
-            _useDelay.SetLength(user, useDelay.Delay);
-            _useDelay.TryResetDelay((user, useDelay));
-        }
+        _actions.SetCooldown(ent.Comp.Action, delayComp.Delay);
+        _useDelay.SetLength(user, delayComp.Delay);
+        _useDelay.TryResetDelay((ent, delayComp));
 
         _audio.PlayPredicted(ent.Comp.WhistleSound, ent.Owner, user);
 
@@ -76,11 +79,10 @@ public sealed partial class WhistleSystem : EntitySystem
             _entityLookup.GetEntitiesInRange<HumanoidProfileComponent>(_transform.GetMapCoordinates(ent),
             ent.Comp.Distance))
         {
-            //Avoid pinging invisible entities
-            if (TryComp(iterator, out stealth) && stealth.Enabled)
+            if (TryComp(iterator, out StealthComponent? stealth)
+                && stealth.Enabled)
                 continue;
 
-            //We don't want to ping user of whistle
             if (iterator.Owner == user)
                 continue;
 

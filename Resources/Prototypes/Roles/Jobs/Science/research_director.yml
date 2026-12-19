@@ -6,7 +6,7 @@
   requirements:
   - !type:RoleTimeRequirement
     role: JobScientist
-    time: 1h # Pinwheel - easy unlocks
+    time: 1h # Pinwheel
   startingGear: ResearchDirectorGear
   icon: "JobIconResearchDirector"
   supervisors: job-supervisors-captain

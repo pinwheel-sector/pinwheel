@@ -8,6 +8,12 @@ using JetBrains.Annotations;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+// Pinwheel-stt
+using Content.Shared.DoAfter;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Serialization;
+// Pinwheel-end
 
 namespace Content.Shared.Item;
 
@@ -15,6 +21,7 @@ public abstract partial class SharedItemSystem : EntitySystem
 {
     [Dependency] private SharedHandsSystem _handsSystem = default!;
     [Dependency] protected SharedContainerSystem Container = default!;
+    [Dependency] protected SharedDoAfterSystem _doAfter = default!; // Pinwheel
 
     private readonly List<ItemSizePrototype> _sortedSizes = [];
 
@@ -24,7 +31,6 @@ public abstract partial class SharedItemSystem : EntitySystem
 
         ProtoMan.PrototypesReloaded += OnPrototypesReloaded;
 
-        SubscribeLocalEvent<ItemComponent, GetVerbsEvent<InteractionVerb>>(AddPickupVerb);
         SubscribeLocalEvent<ItemComponent, InteractHandEvent>(OnHandInteract);
         SubscribeLocalEvent<ItemComponent, AfterAutoHandleStateEvent>(OnItemAutoState);
 
@@ -132,32 +138,7 @@ public abstract partial class SharedItemSystem : EntitySystem
         if (args.Handled)
             return;
 
-        args.Handled = _handsSystem.TryPickup(args.User, uid, null, animateUser: false);
-    }
-
-    private void AddPickupVerb(EntityUid uid, ItemComponent component, GetVerbsEvent<InteractionVerb> args)
-    {
-        if (args.Hands == null ||
-            args.Using != null ||
-            !args.CanAccess ||
-            !args.CanInteract ||
-            !_handsSystem.CanPickupAnyHand(args.User, args.Target, handsComp: args.Hands, item: component))
-            return;
-
-        InteractionVerb verb = new();
-        verb.Act = () => _handsSystem.TryPickupAnyHand(args.User, args.Target, checkActionBlocker: false,
-            handsComp: args.Hands, item: component);
-        verb.Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/pickup.svg.192dpi.png"));
-
-        // if the item already in a container (that is not the same as the user's), then change the text.
-        // this occurs when the item is in their inventory or in an open backpack
-        Container.TryGetContainingContainer((args.User, null, null), out var userContainer);
-        if (Container.TryGetContainingContainer((args.Target, null, null), out var container) && container != userContainer)
-            verb.Text = Loc.GetString("pick-up-verb-get-data-text-inventory");
-        else
-            verb.Text = Loc.GetString("pick-up-verb-get-data-text");
-
-        args.Verbs.Add(verb);
+        args.Handled = TryPickupDoAfter(uid, args.User); // Pinwheel
     }
 
     private void OnExamine(EntityUid uid, ItemComponent component, ExaminedEvent args)
@@ -366,4 +347,59 @@ public abstract partial class SharedItemSystem : EntitySystem
 
         return ProtoMan.Index(compA.Size).CompareTo(ProtoMan.Index(compB.Size));
     }
+
+    // Pinwheel-stt
+    public bool TryPickupDoAfter(
+        Entity<ItemComponent?> ent,
+        EntityUid user,
+        float mult = 1f,
+        float? distance = 1.5f) /* TODO: this is a band-aid for SmartEquipSystem taking out of storage w/
+                                 * a closed UI. we disable range checks because the target item is treated
+                                 * as infinitely distant. or something. I didn't bother diagnosing that far*/
+    {
+        if (!Resolve(ent, ref ent.Comp)
+            || !ProtoMan.TryIndex(ent.Comp.Size, out var size))
+            return false;
+
+        if (!TryComp(ent, out PhysicsComponent? physics)
+            || physics.BodyType == BodyType.Static)
+            return false;
+
+        var ev = new DoAfterArgs(
+            EntityManager,
+            user,
+            size.BasePickupTime * mult,
+            new ItemPickupDoAfterEvent(),
+            eventTarget: ent,
+            target: ent)
+        {
+            BlockDuplicate = false,
+            CancelDuplicate = true,
+            DuplicateCondition = DuplicateConditions.None,
+            BreakOnHandChange = false,
+            BreakOnMove = false,
+            MovementThreshold = 1.5f,
+            DistanceThreshold = distance, /* (contd.) WHICH ISN'T EVEN A PERFECT SOLUTION
+                                           * BECAUSE YOU CAN TAKE THE STORAGE ITEM OFF AND KEEP WALKING AWAY
+                                           * AND TELEKINESE IT THAT WAY
+                                           * godddddddddddddddddd */
+        };
+
+        return _doAfter.TryStartDoAfter(ev);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnPickupDoafter(Entity<ItemComponent> ent, ref ItemPickupDoAfterEvent args)
+    {
+        if (args.Cancelled)
+            return;
+
+        args.Handled = _handsSystem.TryPickupAnyHand(args.User, ent.Owner, animateUser: false);
+    }
+    // Pinwheel-end
 }
+
+// Pinwheel
+[Serializable, NetSerializable]
+public sealed partial class ItemPickupDoAfterEvent : SimpleDoAfterEvent
+{}

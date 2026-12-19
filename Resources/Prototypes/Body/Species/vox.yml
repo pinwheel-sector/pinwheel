@@ -163,10 +163,6 @@
   id: MobVox
   name: Urist McVox
   components:
-  # Pinwheel-stt - species standards
-  # type: Damageable
-  # damageModifierSet: Vox
-  # Pinwheel-stt - species standards
   - type: Speech
     speechVerb: Vox
     speechSounds: Vox
@@ -324,10 +320,6 @@
 - type: entity
   parent: [ OrganVoxVisual, OrganBaseEyes, OrganVoxInternal ]
   id: OrganVoxEyes
-  components:
-  - type: EyeBlinking
-    eyelidsSprite: /Textures/Mobs/Species/Vox/parts.rsi
-  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseTongue, OrganVoxInternal ]

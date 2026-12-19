@@ -8,7 +8,7 @@
   components:
   # visual
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/gravity_generator_mini.rsi
+    sprite: _Pinwheel/Machines/gravity_generator_mini.rsi
     snapCardinals: true
     layers:
     - state: base

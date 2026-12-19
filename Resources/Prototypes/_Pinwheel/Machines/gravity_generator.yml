@@ -9,7 +9,7 @@
   components:
   # visual
   - type: Sprite
-    sprite: _Pinwheel/Structures/Machines/gravity_generator.rsi
+    sprite: _Pinwheel/Machines/gravity_generator.rsi
     layers:
     - state: base
     - state: panel
@@ -95,12 +95,12 @@
       unpowered: "off"
       off: "off"
       on: "on"
-    driftEnabled: true
     sabotageAnnouncementSound:
       collection: GravityGeneratorAnnouncement
+  - type: GravityDriftTarget
   - type: ContainerContainer
     containers:
-      sabotage_container: !type:ContainerSlot
+      SabotagableMachineComponent: !type:ContainerSlot
   - type: VoiceOverride
     nameOverride: Gravity Generator
     speechVerbOverride: Robotic
@@ -125,6 +125,10 @@
     graph: GravityGeneratorSabotageGraph
     deconstructionTarget: null
     node: panel
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -144,12 +148,12 @@
 - type: soundCollection
   id: GravityGeneratorAmbientBase
   files:
-  - /Audio/_Pinwheel/Structures/Machines/Gravity_Generator/ambient_base.ogg
+  - /Audio/_Pinwheel/Machines/Gravity_Generator/ambient_base.ogg
 
 - type: soundCollection
   id: GravityGeneratorAmbientSabotage
   files:
-  - /Audio/_Pinwheel/Structures/Machines/Gravity_Generator/ambient_sabotage.ogg
+  - /Audio/_Pinwheel/Machines/Gravity_Generator/ambient_sabotage.ogg
 
 - type: soundCollection
   id: GravityGeneratorAnnouncement

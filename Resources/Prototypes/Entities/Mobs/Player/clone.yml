@@ -9,7 +9,6 @@
   id: TraitsMental
   components:
   - Pacified
-  - Paracusia
   - LightweightDrunk
 
 # Traits that root in physical things in your body.
@@ -80,7 +79,6 @@
   - Hands # displacements
   - Puller
   - Vocal # voice sounds
-  - EyeBlinking # for rsiPath and other blinking settings
 
 # for job-specific traits etc.
 - type: cloningSettings

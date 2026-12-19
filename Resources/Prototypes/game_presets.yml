@@ -33,7 +33,7 @@
   showInVote: false
   rules:
     - Nukeops
-    - MajorAntagTraitors # Pinwheel - traitor remake
+    - MajorAntagTraitors # Pinwheel
     - Revolutionary
     - Zombie
     - Xenoborgs
@@ -54,7 +54,7 @@
   showInVote: false #Please god dont do this
   rules:
     - Nukeops
-    - MajorAntagTraitors # Pinwheel - traitor remake
+    - MajorAntagTraitors # Pinwheel
     - Revolutionary
     - Zombie
     - Xenoborgs
@@ -138,7 +138,7 @@
   showInVote: false
   rules:
   - DummyNonAntagChance
-  - MajorAntagTraitors # Pinwheel - traitor remake
+  - MajorAntagTraitors # Pinwheel
   - BasicStationEventScheduler
   - MeteorSwarmScheduler
   - BasicRoundstartVariation

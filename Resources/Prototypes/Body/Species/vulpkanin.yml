@@ -138,7 +138,7 @@
           32:
             sprite: Mobs/Species/Vulpkanin/displacement.rsi
             state: belt
-  # Pinwheel-stt - inhand displacements
+  # Pinwheel-stt
   - type: Hands
     leftHandDisplacement:
       sizeMaps:
@@ -150,7 +150,7 @@
         32:
           sprite: _Pinwheel/Mobs/Species/Vulpkanin/displacement.rsi
           state: hand_r
-  # Pinwheel-end - inhand displacements
+  # Pinwheel-end
 
 - type: entity
   parent:
@@ -319,10 +319,6 @@
 - type: entity
   parent: [ OrganVulpkaninVisual, OrganBaseEyes, OrganVulpkaninInternal ]
   id: OrganVulpkaninEyes
-  components:
-  - type: EyeBlinking
-    eyelidsSprite: /Textures/Mobs/Species/Vulpkanin/parts.rsi
-  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseTongue, OrganVulpkaninInternal ]

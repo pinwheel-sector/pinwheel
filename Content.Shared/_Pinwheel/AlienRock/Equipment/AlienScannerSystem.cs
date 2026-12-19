@@ -47,7 +47,7 @@ public sealed partial class AlienScannerSystem : EntitySystem
         EntityUid actor)
     {
         if (!Resolve(rock.Owner, ref rock.Comp))
-            throw new Exception($"Entity {rock.Owner} has no {typeof(AlienRockComponent)}. How did you even scan it");
+            return;
 
         var scanner = EnsureComp<AlienScannerConnectedComponent>(ent);
         if (scanner.Attached != rock.Owner)
@@ -63,7 +63,7 @@ public sealed partial class AlienScannerSystem : EntitySystem
             Dirty(rock, scanned);
         }
 
-        _ui.TryOpenUi((ent, null), AlienScannerUiKey.Key, actor, predicted: true);
+        _ui.TryOpenUi(ent.Owner, AlienScannerUiKey.Key, actor, predicted: true);
     }
 
     [SubscribeLocalEvent]
@@ -114,7 +114,6 @@ public sealed partial class AlienScannerSystem : EntitySystem
         Attach(ent, args.Target.Value, args.User);
         _audio.PlayPredicted(ent.Comp.SoundEnd, ent.Owner, args.User);
     }
-
 }
 
 [Serializable, NetSerializable]
