@@ -1,26 +1,25 @@
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Power.Components;
 using Content.Shared.Gravity;
-// Pinwheel-stt - gravity drift
-using Robust.Shared.Physics.Systems;
-using Robust.Shared.Timing;
-using System.Numerics;
-// Pinwheel-end - gravity drift
-// Pinwheel-stt - traitor sabotage
+// Pinwheel-stt
 using Content.Server.Buckle.Systems;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Stunnable;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Chat;
+using Content.Shared.Speech.Components;
 using Content.Shared.Throwing;
 using Content.Shared._Pinwheel.Sabotage;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Dynamics;
+using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
-// Pinwheel-end - traitor sabotage
+using Robust.Shared.Timing;
+using System.Numerics;
+// Pinwheel-end
 
 namespace Content.Server.Gravity;
 
@@ -28,18 +27,14 @@ public sealed partial class GravityGeneratorSystem : SharedGravityGeneratorSyste
 {
     [Dependency] private GravitySystem _gravitySystem = default!;
     [Dependency] private SharedPointLightSystem _lights = default!;
-    // Pinwheel-stt - gravity drift
-    [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private SharedPhysicsSystem _physics = default!;
-
+    // Pinwheel-stt
     [Dependency] private IGameTiming _timing = default!;
-    // Pinwheel-end - gravity drift
-    // Pinwheel-stt - traitor sabotage
     [Dependency] private BuckleSystem _buckle = default!;
     [Dependency] private SharedChatSystem _chat = default!;
     [Dependency] private RadioSystem _radio = default!;
     [Dependency] private StunSystem _stuns = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     [Dependency] private IRobustRandom _random = default!;
 
@@ -47,7 +42,7 @@ public sealed partial class GravityGeneratorSystem : SharedGravityGeneratorSyste
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
     [Dependency] private EntityQuery<MovedByPressureComponent> _movedByPressureQuery = default!;
     [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
-    // Pinwheel-end - traitor sabotage
+    // Pinwheel-end
 
     public override void Initialize()
     {
@@ -56,25 +51,12 @@ public sealed partial class GravityGeneratorSystem : SharedGravityGeneratorSyste
         SubscribeLocalEvent<GravityGeneratorComponent, EntParentChangedMessage>(OnParentChanged);
         SubscribeLocalEvent<GravityGeneratorComponent, ChargedMachineActivatedEvent>(OnActivated);
         SubscribeLocalEvent<GravityGeneratorComponent, ChargedMachineDeactivatedEvent>(OnDeactivated);
-        // Pinwheel-stt - traitor sabotage
-        SubscribeLocalEvent<GravityGeneratorComponent, SabotagableMachineOpenedEvent>(OnMachineOpened);
-        SubscribeLocalEvent<GravityGeneratorComponent, SabotageStartEvent>(OnSabotageStart);
-        SubscribeLocalEvent<GravityGeneratorComponent, SabotageStopEvent>(OnSabotageStop);
-        SubscribeLocalEvent<GravityGeneratorComponent, SabotageCompleteEvent>(OnSabotageComplete);
-        // Pinwheel-end - traitor sabotage
     }
 
-    // Pinwheel-stt - traitor sabotage
-    // TODO: this shit should either be interpreted or in the component
-    private Color messageColor = new Color(255, 115, 60); // engineering radio color
-    private string senderName = "Gravity Generator";
-    // Pinwheel-end - traitor sabotage
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-
-        var curTime = _timing.CurTime; // Pinwheel - gravity drift
 
         var query = EntityQueryEnumerator<GravityGeneratorComponent, PowerChargeComponent>();
         while (query.MoveNext(out var uid, out var grav, out var charge))
@@ -87,71 +69,45 @@ public sealed partial class GravityGeneratorSystem : SharedGravityGeneratorSyste
                 pointLight);
 
             // Pinwheel-stt
-            if ((grav.DriftNext < curTime) && grav.DriftEnabled)
-                HandleDrift((uid, grav));
+            if ((grav.QuakeNext < (_timing.CurTime + grav.QuakeWarning))
+                && grav.SabotageComplete)
+                DoQuakeWarning((uid, grav));
 
-            if ((grav.QuakeNext < (curTime + grav.QuakeWarning)) && grav.SabotageComplete)
-                HandleQuakeWarning((uid, grav));
-
-            if ((grav.QuakeNext < curTime) && grav.SabotageComplete)
-                HandleQuake((uid, grav));
+            if ((grav.QuakeNext < _timing.CurTime)
+                && grav.SabotageComplete)
+                DoQuake((uid, grav));
             // Pinwheel-end
         }
     }
 
-    // Pinwheel-stt - gravity drift
-    private void HandleDrift(Entity<GravityGeneratorComponent> ent)
-    {
-        ent.Comp.DriftNext += ent.Comp.DriftRate;
-
-        var xform = Transform(ent.Owner);
-        var worldPos = _transform.GetWorldPosition(xform);
-
-        // get all entities with GravityDrift
-        var drifters = EntityQueryEnumerator<GravityDriftComponent, TransformComponent>();
-        while (drifters.MoveNext(out var driftUid, out var drift, out var driftXform))
-        {
-            // reset the strength and skip to the next entity if grounded
-            if (driftXform.GridUid != null)
-                {
-                    drift.DriftStrength = 0;
-                    continue;
-                }
-
-            var dir = (_transform.GetWorldPosition(driftXform) - worldPos).Normalized();
-
-            if (drift.DriftStrength < drift.DriftMax)
-                drift.DriftStrength += drift.DriftAdd;
-
-            _physics.ApplyLinearImpulse(driftUid, (-dir * drift.DriftStrength));
-        }
-    }
-    // Pinwheel-end - gravity drift
-
-    // Pinwheel-stt - traitor sabotage
-    private void HandleQuakeWarning(Entity<GravityGeneratorComponent> ent)
+    // Pinwheel-stt
+    private void DoQuakeWarning(Entity<GravityGeneratorComponent> ent)
     {
         if (ent.Comp.QuakeWarned)
-            return; // don't spam the announcements
+            return;
 
-        string message = Loc.GetString(ent.Comp.MessageQuake);
-        _chat.DispatchStationAnnouncement(ent,
-            message,
-            sender: senderName, // TODO: de-hardcode this, somehow
+        if (!ProtoMan.TryIndex(ent.Comp.MessageChannel, out var channel)
+            || !TryComp(ent, out VoiceOverrideComponent? voice))
+            return;
+
+        _chat.DispatchStationAnnouncement(
+            ent,
+            Loc.GetString(ent.Comp.MessageQuake),
+            voice.NameOverride,
             announcementSound: ent.Comp.SabotageAnnouncementSound,
-            colorOverride: messageColor); // TODO: de-hardcode this too
+            colorOverride: channel.Color);
 
         ent.Comp.QuakeWarned = true;
     }
 
-    private void HandleQuake(Entity<GravityGeneratorComponent> ent)
+    private void DoQuake(Entity<GravityGeneratorComponent> ent)
     {
-        var curTime = _timing.CurTime;
         var randTime = _random.Next(ent.Comp.QuakeMin, ent.Comp.QuakeMax);
         var xform = Transform(ent);
 
-        ent.Comp.QuakeNext = (curTime + randTime);
+        ent.Comp.QuakeNext = (_timing.CurTime + randTime);
 
+        _gravitySystem.StartGridShake(xform.ParentUid);
         ThrowEntitiesOnGrid(xform.ParentUid, ent);
 
         ent.Comp.QuakeWarned = false;
@@ -175,7 +131,9 @@ public sealed partial class GravityGeneratorSystem : SharedGravityGeneratorSyste
         return GridQueryCallback(ref state, in owner);
     }
 
-    private void ThrowEntitiesOnGrid(EntityUid gridUid, Entity<GravityGeneratorComponent> generator)
+    private void ThrowEntitiesOnGrid(
+        EntityUid gridUid,
+        Entity<GravityGeneratorComponent> generator)
     { // ripped in large part from ShuttleSystem.Impact.cs
 
         var xform = Transform(generator);
@@ -212,7 +170,7 @@ public sealed partial class GravityGeneratorSystem : SharedGravityGeneratorSyste
                 doSpin: true);
         }
     }
-    // Pinwheel-end - traitor sabotage
+    // Pinwheel-end
 
     private void OnActivated(Entity<GravityGeneratorComponent> ent, ref ChargedMachineActivatedEvent args)
     {
@@ -248,48 +206,70 @@ public sealed partial class GravityGeneratorSystem : SharedGravityGeneratorSyste
         }
     }
 
-// Pinwheel-stt - traitor sabotage
-    private void OnMachineOpened(Entity<GravityGeneratorComponent> ent, ref SabotagableMachineOpenedEvent args)
+// Pinwheel-stt
+    [SubscribeLocalEvent]
+    private void OnMachineOpened(
+        Entity<GravityGeneratorComponent> ent,
+        ref SabotagableMachineOpenedEvent args)
     {
         string message = Loc.GetString(ent.Comp.MessageOpen);
         _radio.SendRadioMessage(ent, message, ent.Comp.MessageChannel, ent);
     }
 
-    private void OnSabotageStart(Entity<GravityGeneratorComponent> ent, ref SabotageStartEvent args)
+    [SubscribeLocalEvent]
+    private void OnSabotageStart(
+        Entity<GravityGeneratorComponent> ent,
+        ref SabotageStartEvent args)
     {
-        string message = Loc.GetString(ent.Comp.MessageStart);
-        _chat.DispatchStationAnnouncement(ent,
-            message,
-            sender: senderName, // TODO: de-hardcode this, somehow
+        if (!ProtoMan.TryIndex(ent.Comp.MessageChannel, out var channel)
+            || !TryComp(ent, out VoiceOverrideComponent? voice))
+            return;
+
+        _chat.DispatchStationAnnouncement(
+            ent,
+            Loc.GetString(ent.Comp.MessageStart),
+            voice.NameOverride,
             announcementSound: ent.Comp.SabotageAnnouncementSound,
-            colorOverride: messageColor); // TODO: de-hardcode this too
+            colorOverride: channel.Color);
     }
 
-    private void OnSabotageStop(Entity<GravityGeneratorComponent> ent, ref SabotageStopEvent args)
+    [SubscribeLocalEvent]
+    private void OnSabotageStop(
+        Entity<GravityGeneratorComponent> ent,
+        ref SabotageStopEvent args)
     {
-        string message = Loc.GetString(ent.Comp.MessageStop);
-        _chat.DispatchStationAnnouncement(ent,
-            message,
-            sender: senderName, // TODO: de-hardcode this, somehow
+        if (!ProtoMan.TryIndex(ent.Comp.MessageChannel, out var channel)
+            || !TryComp(ent, out VoiceOverrideComponent? voice))
+            return;
+
+        _chat.DispatchStationAnnouncement(
+            ent,
+            Loc.GetString(ent.Comp.MessageStop),
+            voice.NameOverride,
             announcementSound: ent.Comp.SabotageAnnouncementSound,
-            colorOverride: messageColor); // TODO: de-hardcode this too
+            colorOverride: channel.Color);
     }
 
-    private void OnSabotageComplete(Entity<GravityGeneratorComponent> ent, ref SabotageCompleteEvent args)
+    [SubscribeLocalEvent]
+    private void OnSabotageComplete(
+        Entity<GravityGeneratorComponent> ent,
+        ref SabotageCompleteEvent args)
     {
-        var curTime = _timing.CurTime;
+        if (!ProtoMan.TryIndex(ent.Comp.MessageChannel, out var channel)
+            || !TryComp(ent, out VoiceOverrideComponent? voice))
+            return;
+
         var randTime = _random.Next(ent.Comp.QuakeMin, ent.Comp.QuakeMax);
 
-        ent.Comp.QuakeNext = (curTime + randTime);
-
+        ent.Comp.QuakeNext = (_timing.CurTime + randTime);
         ent.Comp.SabotageComplete = true;
 
-        string message = Loc.GetString(ent.Comp.MessageComplete);
-        _chat.DispatchStationAnnouncement(ent,
-            message,
-            sender: senderName, // TODO: de-hardcode this, somehow
+        _chat.DispatchStationAnnouncement(
+            ent,
+            Loc.GetString(ent.Comp.MessageComplete),
+            voice.NameOverride,
             announcementSound: ent.Comp.SabotageAnnouncementSound,
-            colorOverride: messageColor); // TODO: de-hardcode this too
+            colorOverride: channel.Color);
     }
-// Pinwheel-end - traitor sabotage
+// Pinwheel-end
 }

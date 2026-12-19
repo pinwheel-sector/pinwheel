@@ -24,6 +24,7 @@
   id: ClothingBeltStorageBase
   components:
   - type: Storage
+    pickupModifier: 0.5 # Pinwheel
     maxItemSize: Normal
     defaultStorageOrientation: Vertical
     grid:

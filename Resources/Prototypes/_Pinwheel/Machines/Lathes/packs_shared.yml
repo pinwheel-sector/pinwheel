@@ -1,0 +1,51 @@
+## Ammo
+# oh boy, i sure hope the comments don't get outdated when someone comes around and rewrites guns!
+- type: latheRecipePack
+  id: LathePackAmmoCrew
+  recipes:
+  # boxes
+  - RecipeAmmoBox20 # lecter
+  - RecipeAmmoBox35 # mk 58, drozd, WT550
+  - RecipeAmmoBox45 # inspector
+  - RecipeAmmoBox50 # kammerer, enforcer
+  - RecipeAmmoClip20Rifle # lecter
+  - RecipeAmmoClip35Pistol # mk 58
+  - RecipeAmmoClip35Smg # drozd
+  - RecipeAmmoClip35Topload # WT550
+  - RecipeAmmoClip45Loader # inspector
+
+- type: latheRecipePack
+  id: LathePackAmmoSyndicate
+  recipes:
+  - RecipeAmmoBox20 # estoc
+  - RecipeAmmoBox25 # cobra
+  - RecipeAmmoBox30 # L6
+  - RecipeAmmoBox35 # viper, C20-r
+  - RecipeAmmoBox50 # bulldog
+  - RecipeAmmoBox60 # hristov
+  - RecipeAmmoClip20Rifle # estoc
+  - RecipeAmmoClip25Pistol # cobra
+  - RecipeAmmoClip30Box # L6
+  - RecipeAmmoClip35Machinepistol # viper
+  - RecipeAmmoClip35Smg # C20-r
+  - RecipeAmmoClip50Drum # bulldog
+
+# utilities
+- type: latheRecipePack
+  id: LathePackSharedLights
+  recipes:
+  - RecipeLightBulbDim
+  - RecipeLightBulbFluorescent
+  - RecipeLightBulbLed
+  - RecipeLightBulbService
+  - RecipeLightBulbWarm
+  - RecipeLightTubeExterior
+  - RecipeLightTubeFluorescent
+  - RecipeLightTubeLed
+  - RecipeLightTubeSodium
+
+- type: latheRecipePack
+  id: LathePackSharedPowercells
+  recipes:
+  - RecipePowercellMedium
+  - RecipePowercellSmall

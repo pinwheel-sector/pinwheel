@@ -12,15 +12,11 @@ namespace Content.Shared._Pinwheel.AlienRock.Equipment;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class AlienDestroyerConsoleComponent : Component
 {
-    /// <summary>
-    /// The destroyer we are linked to, if any
-    /// </summary>
+    /// <summary>The destroyer we are linked to, if any.</summary>
     [DataField, AutoNetworkedField]
     public EntityUid? Destroyer;
 
-    /// <summary>
-    /// The machine linking port for linking the console with the analyzer.
-    /// </summary>
+    /// <summary>The device port linking to the analyzer.</summary>
     [DataField]
     public ProtoId<SourcePortPrototype> LinkingPort = "ArtifactDestroyerSource";
 }
@@ -31,33 +27,23 @@ public sealed partial class AlienDestroyerConsoleComponent : Component
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class AlienDestroyerComponent : Component
 {
-    /// <summary>
-    /// The current artifact placed on this analyzer, if any
-    /// </summary>
+    /// <summary>The current artifact placed on this analyzer, if any/</summary>
     [DataField, AutoNetworkedField]
     public EntityUid? CurrentArtifact;
 
-    /// <summary>
-    /// The console we are linked to, if any
-    /// </summary>
+    /// <summary>The console we are linked to, if any.</summary>
     [ViewVariables, AutoNetworkedField]
     public EntityUid? Console;
 
-    /// <summary>
-    /// Sound to play when destroying artifacts
-    /// </summary>
+    /// <summary>Sound on artifact destruction.</summary>
     [DataField]
     public SoundSpecifier? DestroySound = new SoundCollectionSpecifier();
 
-    /// <summary>
-    /// Effect to spawn in place of an artifact when destroying them
-    /// </summary>
+    /// <summary>Effect to spawn in place of an artifact when destroying it.</summary>
     [DataField]
     public EntProtoId DestroyEffect = "EffectEmpPulse";
 
-    /// <summary>
-    /// The machine linking port for linking the analyzer with the console
-    /// </summary>
+    /// <summary>The device port linking to the console.</summary>
     [DataField]
     public ProtoId<SinkPortPrototype> LinkingPort = "ArtifactDestroyerSink";
 }

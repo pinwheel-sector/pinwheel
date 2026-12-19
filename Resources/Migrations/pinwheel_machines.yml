@@ -1,0 +1,96 @@
+## cargo
+CargoMailTeleporter: MachineMailbox
+
+ComputerSalvageJobBoard: null
+SalvageJobBoardComputerCircuitboard: null
+
+ComputerSalvageExpedition: null
+SalvageExpeditionsComputerCircuitboard: null
+
+SalvageLocator: null
+SalvageMagnet: null
+SalvageMagnetMachineCiruitboard: null
+
+## engineering
+GravityGenerator: MachineGravityGenerator
+GravityGeneratorMini: MachineGravityGeneratorMini
+
+## lathes
+Biogenerator: MachineLatheBiogenerator
+CutterMachine: MachineLatheCutter
+ExosuitFabricator: MachineLatheRobotics
+MedicalTechFab: MachineLatheMedical
+Protolathe: MachineLatheScience
+SecurityTechFab: MachineLatheSecurity
+UniformPrinter: MachineLatheUniform
+AmmoTechFab: null
+
+Autolathe: null
+AutolatheMachineCircuitboard: null
+
+CircuitImprinter: null
+CircuitImprinterMachineCircuitboard: null
+
+AutolatheHyperConvection: null
+Biofabricator: null
+OreProcessor: null
+OreProcessorIndustrial: null
+ProtolatheHyperConvection: null
+Sheetifier: null
+
+CircuitImprinterHyperConvection: null
+MachineFlatpacker: null
+ProtolatheMachineCircuitboard: null
+
+## medical
+CrewMonitoringServer: MachineServerCrewmonitor
+CrewMonitoringServerMachineCircuitboard: null
+CrewMonitoringServerFlatpack: null
+
+DiseaseDiagnoser: null
+Vaccinator: null
+
+BiomassReclaimer: null
+CloningPod: null
+ComputerCloningConsole: null
+MedicalScanner: null
+
+## science
+ResearchAndDevelopmentServer: null
+ResearchAndDevelopmentServerMachineCircuitboard: null
+
+ComputerResearchAndDevelopment: null
+ResearchComputerCircuitboard: null
+
+ComputerTechnologyDiskTerminal: null
+TechDiskComputerBoard: null
+
+MachineArtifactAnalyzer: MachineArtifactDestroyer
+ArtifactAnalyzerMachineCircuitboard: BoardArtifactDestroyer
+ComputerAnalysisConsole: ComputerArtifactDestroyer
+AnalysisComputerCircuitboard: BoardComputerArtifactDestroyer
+NodeScanner: DeviceAlienScanner
+
+CrateArtifactContainer: null
+HandheldArtifactContainer: null
+ArtifactFragment1: null
+
+ResearchDisk: null # not actually machines but i don't want to make these their own file 
+ResearchDisk5000: null
+ResearchDisk10000: null
+ResearchDiskDebug: null
+
+TechnologyDisk: null
+TechnologyDiskT1: null
+TechnologyDiskT2: null
+TechnologyDiskT3: null
+TechnologyDiskArsenal: null
+TechnologyDiskCivilianServices: null
+TechnologyDiskExperimental: null
+TechnologyDiskIndustrial: null
+TechnologyDiskRare: null
+
+## wizard
+VendingMachineMagivend: null
+WizardCommsComputerCircuitBoard: null
+WizardComputerComms: null

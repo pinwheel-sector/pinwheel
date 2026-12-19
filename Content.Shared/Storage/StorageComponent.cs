@@ -74,6 +74,13 @@ namespace Content.Shared.Storage
         [DataField]
         public TimeSpan OpenUiCooldown = TimeSpan.Zero;
 
+        // Pinwheel
+        /// <summary>
+        /// Multiplier on the DoAfter time for taking items out.
+        /// </summary>
+        [DataField]
+        public float PickupModifier = 1f;
+
         /// <summary>
         /// Can insert stuff by clicking the storage entity with it.
         /// </summary>

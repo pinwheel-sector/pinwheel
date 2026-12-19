@@ -1,0 +1,70 @@
+## admin
+WeaponForceGunAdmin: null
+WeaponTetherGunAdmin: null
+WeaponLauncherMultipleRocket: null
+
+## toys
+FoamCrossbow: null
+WeaponRifleFoam: null
+BoxDonkSoftBox: null
+BoxDonkSoftBase: null
+MagazineFoamBox: null
+BulletFoam: null
+GrenadeFoamDart: null
+CrateFunFoamGuns: null
+
+RevolverCapGun: null
+RevolverCapGunFake: null
+CartridgeCap: null
+BoxCartridgeCap: null
+SpeedLoaderCap: null
+Capfruit: null
+FoodRealCapfruit: null
+FoodFakeCapfruit: null
+FakeCapfruitPlants: null
+RealCapfruitPlants: null
+RealCapfruitSeeds: null
+
+FoamBlade: null
+FoamCutlass: null
+ToySword: null
+ToyHammer: null
+CardSword: null
+
+CardHelmet: null
+CardArmour: null
+CardShield: null
+
+SnapPop: null
+SnapPopBox: null
+SnapPopExplosive: null
+
+WebShield: null
+
+SingularityToy: null
+TeslaToy: null
+ToyNuke: null
+
+## shields
+ClockworkShield: null
+MirrorShield: null
+WoodenBuckler: null
+MakeshiftShield: null
+TelescopicShield: null
+
+## wizard
+Mjollnir: null
+RGBStaff: null
+SingularityHammer: null
+
+WeaponStaffHealing: null
+WeaponStaffPolymorphDoor: null
+
+WeaponWandCluwne: null
+WeaponWandDeath: null
+WeaponWandFireball: null
+WeaponWandLocker: null
+WeaponWandPolymorphBread: null
+WeaponWandPolymorphCarp: null
+WeaponWandPolymorphDoor: null
+WeaponWandPolymorphMonkey: null

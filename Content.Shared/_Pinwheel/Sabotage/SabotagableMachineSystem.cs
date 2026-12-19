@@ -9,6 +9,7 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
+using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Pinwheel.Sabotage;
@@ -30,76 +31,58 @@ public sealed partial class SabotagableMachineSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        // player interactions
-        SubscribeLocalEvent<SabotagableMachineComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<SabotagableMachineComponent, InteractHandEvent>(OnInteractHand);
-        SubscribeLocalEvent<SabotagableMachineComponent, ActivatableUIOpenAttemptEvent>(OnUIOpenAttempt);
-        SubscribeLocalEvent<SabotagableMachineComponent, SabotagableMachineOpenedEvent>(OnMachineOpened);
-        // do-afters
-        SubscribeLocalEvent<SabotagableMachineComponent, SabotageToolInsertDoAfterEvent>(OnInsertDoAfter);
-        SubscribeLocalEvent<SabotagableMachineComponent, SabotageToolRemoveDoAfterEvent>(OnRemoveDoAfter);
-        // external factors
-        SubscribeLocalEvent<SabotagableMachineComponent, PowerChangedEvent>(OnPowerChanged);
-        // progress events
-        /* // these currently aren't needed for anything internally
-        SubscribeLocalEvent<SabotagableMachineComponent, SabotageStartEvent>(OnSabotageStart);
-        SubscribeLocalEvent<SabotagableMachineComponent, SabotageStopEvent>(OnSabotageStop);
-        */
-        SubscribeLocalEvent<SabotagableMachineComponent, SabotagePausedEvent>(OnSabotagePaused);
-        SubscribeLocalEvent<SabotagableMachineComponent, SabotageUnPausedEvent>(OnSabotageUnPaused);
-        SubscribeLocalEvent<SabotagableMachineComponent, SabotageCompleteEvent>(OnSabotageComplete);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        var curTime = _timing.CurTime;
-
         var query = EntityQueryEnumerator<SabotagableMachineComponent>();
         while (query.MoveNext(out var uid, out var machine))
         {
-            if (machine.StatusSabotaged || !_power.IsPowered(uid))
+            if (machine.StatusSabotaged
+                || !_power.IsPowered(uid))
                 continue; // skip if we're already sabotaged or we're missing power
 
-            if ((curTime < machine.SabotageComplete) || (!machine.StatusSabotaging))
+            if ((_timing.CurTime < machine.SabotageComplete)
+                || (!machine.StatusSabotaging))
                 continue; // skip if we're not being sabotaged or it's not done yet
 
             var ev = new SabotageCompleteEvent();
-
             RaiseLocalEvent(uid, ev);
         }
     }
 
-    private void OnInteractUsing(Entity<SabotagableMachineComponent> ent, ref InteractUsingEvent args)
+    [SubscribeLocalEvent]
+    private void OnComponentInit(
+        Entity<SabotagableMachineComponent> ent,
+        ref ComponentInit args)
+    {
+        ent.Comp.ToolContainer = _container.EnsureContainer<ContainerSlot>(
+            ent, nameof(SabotagableMachineComponent));
+    }
+
+    [SubscribeLocalEvent]
+    private void OnInteractUsing(
+        Entity<SabotagableMachineComponent> ent,
+        ref InteractUsingEvent args)
     {
         if (args.Handled || ent.Comp.StatusClosed)
-            return; // cancel if handled or closed
-
-        if (!_container.TryGetContainer(ent.Owner, ent.Comp.ToolContainerId, out var container))
-            return; // cancel if we don't have a container
+            return;
 
         if (!_whitelist.IsValid(ent.Comp.ToolWhitelist, args.Used))
-            return; // cancel if not our sabotage tool
+            return;
 
         var ev = new SabotageStartEvent();
 
-        if (ent.Comp.ToolInsertTime == null)
-            ProcessTool(ent, true, ev, args.User, args.Used); // if we don't have a doafter just cram it in
-
         var doAfter = new DoAfterArgs(
             EntityManager,
             args.User,
-            ent.Comp.ToolInsertTime!.Value,
+            ent.Comp.ToolInsertTime,
             new SabotageToolInsertDoAfterEvent(),
-            ent.Owner,
+            eventTarget: ent.Owner,
+            target: ent.Owner,
             used: args.Used)
             {
-                BreakOnHandChange = true,
+                BreakOnHandChange = false,
                 BreakOnDropItem = true,
                 BreakOnMove = true,
                 BreakOnWeightlessMove = true,
@@ -110,30 +93,31 @@ public sealed partial class SabotagableMachineSystem : EntitySystem
         _doAfter.TryStartDoAfter(doAfter);
     }
 
-    private void OnInteractHand(Entity<SabotagableMachineComponent> ent, ref InteractHandEvent args)
+    [SubscribeLocalEvent]
+    private void OnInteractHand(
+        Entity<SabotagableMachineComponent> ent,
+        ref InteractHandEvent args)
     {
         if (args.Handled || ent.Comp.StatusClosed)
-            return; // cancel if handled or closed
+            return;
 
-        if (!_container.TryGetContainer(ent.Owner, ent.Comp.ToolContainerId, out var container))
-            return; // cancel if we don't have a container
+        if (ent.Comp.ToolContainer is null)
+            return;
 
-        if (container.ContainedEntities.Count < 1)
-            return; // cancel if the container is empty
+        if (ent.Comp.ToolContainer.ContainedEntities.Count < 1)
+            return;
 
         var ev = new SabotageStopEvent();
 
-        if (ent.Comp.ToolRemoveTime == null)
-            ProcessTool(ent, false, ev, args.User); // if we don't have a doafter just yank it out
-
         var doAfter = new DoAfterArgs(
             EntityManager,
             args.User,
-            ent.Comp.ToolRemoveTime!.Value,
+            ent.Comp.ToolRemoveTime,
             new SabotageToolRemoveDoAfterEvent(),
-            ent.Owner)
+            eventTarget: ent.Owner,
+            target: ent.Owner)
             {
-                BreakOnHandChange = true,
+                BreakOnHandChange = false,
                 BreakOnDropItem = true,
                 BreakOnMove = true,
                 BreakOnWeightlessMove = true,
@@ -144,41 +128,50 @@ public sealed partial class SabotagableMachineSystem : EntitySystem
         _doAfter.TryStartDoAfter(doAfter);
     }
 
-    private void OnUIOpenAttempt(Entity<SabotagableMachineComponent> ent, ref ActivatableUIOpenAttemptEvent args)
-    {
+    [SubscribeLocalEvent]
+    private void OnUIOpenAttempt(
+        Entity<SabotagableMachineComponent> ent,
+        ref ActivatableUIOpenAttemptEvent args)
+    { /* skip opening the UI when stopping the sabotage is more important
+       * doesn't actually work if ToolRemoveTime = 0 */
         if (args.Cancelled)
-            return; // exit if cancelled
+            return;
 
-        if (!_container.TryGetContainer(ent.Owner, ent.Comp.ToolContainerId, out var container))
-            return; // exit if we don't have a container
+        if (ent.Comp.ToolContainer is null)
+            return;
 
-        if (container.Count > 0)
-            args.Cancel(); // stop the UI if we need to start the removal doafter instead
+        if (ent.Comp.ToolContainer.Count > 0)
+            args.Cancel();
     }
 
-    private void OnMachineOpened(Entity<SabotagableMachineComponent> ent, ref SabotagableMachineOpenedEvent args)
+    [SubscribeLocalEvent]
+    private void OnMachineOpened(
+        Entity<SabotagableMachineComponent> ent,
+        ref SabotagableMachineOpenedEvent args)
     {
         ent.Comp.StatusClosed = false;
     }
 
-    private void OnPowerChanged(Entity<SabotagableMachineComponent> ent, ref PowerChangedEvent args)
+    [SubscribeLocalEvent]
+    private void OnPowerChanged(
+        Entity<SabotagableMachineComponent> ent,
+        ref PowerChangedEvent args)
     {
-        if (!ent.Comp.StatusSabotaging || !ent.Comp.PauseWithPower)
+        if (!ent.Comp.StatusSabotaging
+            || !ent.Comp.PauseWithPower)
             return;
-
-        var curTime = _timing.CurTime;
 
         EntityEventArgs ev = default!;
 
         switch (args.Powered)
         {
-            case true: // if we're regaining power
-                ent.Comp.SabotageComplete = (curTime + ent.Comp.SabotageTimeStored); // restore our time
+            case true: // restore our time
+                ent.Comp.SabotageComplete = (_timing.CurTime + ent.Comp.SabotageTimeStored);
                 ev = new SabotageUnPausedEvent();
                 break;
 
-            case false: // if we're losing power
-                ent.Comp.SabotageTimeStored = (ent.Comp.SabotageComplete - curTime); // store our remaining time
+            case false: // store our remaining time
+                ent.Comp.SabotageTimeStored = (ent.Comp.SabotageComplete - _timing.CurTime);
                 ev = new SabotagePausedEvent();
                 break;
         }
@@ -186,104 +179,114 @@ public sealed partial class SabotagableMachineSystem : EntitySystem
         RaiseLocalEvent(ent, (object)ev);
     }
 
-    private void OnInsertDoAfter(Entity<SabotagableMachineComponent> ent, ref SabotageToolInsertDoAfterEvent args)
+    [SubscribeLocalEvent]
+    private void OnInsertDoAfter(
+        Entity<SabotagableMachineComponent> ent,
+        ref SabotageToolInsertDoAfterEvent args)
     {
-        if (args.Cancelled)
-            return; // cancel if cancelled
+        if (args.Cancelled
+            || args.Used is null)
+            return;
+
+        if (ent.Comp.ToolContainer is null)
+            return;
+
+        ent.Comp.StatusSabotaging = true;
+        ent.Comp.SabotageComplete = (_timing.CurTime + ent.Comp.SabotageLength);
+
+        _audio.PlayPredicted(ent.Comp.SoundInsert, ent.Owner, args.User);
+        UpdateAmbience(ent, true);
+
+        _appearance.SetData(ent, SabotagableMachineVisuals.ToolState, true);
+        _appearance.SetData(ent, SabotagableMachineVisuals.LightState, true);
+        _container.Insert(args.Used.Value, ent.Comp.ToolContainer);
 
         var ev = new SabotageStartEvent();
-
-        ProcessTool(ent, true, ev, args.User, args.Used);
+        RaiseLocalEvent(ent.Owner, ev);
     }
 
-    private void OnRemoveDoAfter(Entity<SabotagableMachineComponent> ent, ref SabotageToolRemoveDoAfterEvent args)
+    [SubscribeLocalEvent]
+    private void OnRemoveDoAfter(
+        Entity<SabotagableMachineComponent> ent,
+        ref SabotageToolRemoveDoAfterEvent args)
     {
         if (args.Cancelled)
-            return; // cancel if cancelled
+            return;
+
+        if (ent.Comp.ToolContainer is null)
+            return;
+
+        ent.Comp.StatusSabotaging = false;
+
+        _audio.PlayPredicted(ent.Comp.SoundRemove, ent.Owner, args.User);
+        UpdateAmbience(ent, false);
+
+        foreach (var tool in ent.Comp.ToolContainer.ContainedEntities)
+        {
+            _appearance.SetData(ent, SabotagableMachineVisuals.ToolState, false);
+            _appearance.SetData(ent, SabotagableMachineVisuals.LightState, false);
+            _hands.TryPickupAnyHand(args.User, tool);
+        }
 
         var ev = new SabotageStopEvent();
-
-        ProcessTool(ent, false, ev, args.User);
+        RaiseLocalEvent(ent.Owner, ev);
     }
 
-    /* // see subscription
-    private void OnSabotageStart(Entity<SabotagableMachineComponent> ent, ref SabotageStartEvent args)
+    /* // These are currently not needed for anything internally
+    [SubscribeLocalEvent]
+    private void OnSabotageStart(
+        Entity<SabotagableMachineComponent> ent,
+        ref SabotageStartEvent args)
     {
-        ProcessAmbient(ent, true);
+        UpdateAmbience(ent, true);
     }
 
-    private void OnSabotageStop(Entity<SabotagableMachineComponent> ent, ref SabotageStopEvent args)
+    [SubscribeLocalEvent]
+    private void OnSabotageStop(
+        Entity<SabotagableMachineComponent> ent,
+        ref SabotageStopEvent args)
     {
-        ProcessAmbient(ent, false);
+        UpdateAmbience(ent, false);
     }
     */
 
-    private void OnSabotagePaused(Entity<SabotagableMachineComponent> ent, ref SabotagePausedEvent args)
+    [SubscribeLocalEvent]
+    private void OnSabotagePaused(
+        Entity<SabotagableMachineComponent> ent,
+        ref SabotagePausedEvent args)
     {
         _appearance.SetData(ent, SabotagableMachineVisuals.LightState, false);
-        ProcessAmbient(ent, false);
+        UpdateAmbience(ent, false);
     }
 
-    private void OnSabotageUnPaused(Entity<SabotagableMachineComponent> ent, ref SabotageUnPausedEvent args)
+    [SubscribeLocalEvent]
+    private void OnSabotageUnPaused(
+        Entity<SabotagableMachineComponent> ent,
+        ref SabotageUnPausedEvent args)
     {
         _appearance.SetData(ent, SabotagableMachineVisuals.LightState, true);
-        ProcessAmbient(ent, true);
+        UpdateAmbience(ent, true);
     }
 
-    private void OnSabotageComplete(Entity<SabotagableMachineComponent> ent, ref SabotageCompleteEvent args)
+    [SubscribeLocalEvent]
+    private void OnSabotageComplete(
+        Entity<SabotagableMachineComponent> ent,
+        ref SabotageCompleteEvent args)
     {
         ent.Comp.StatusSabotaging = false;
         ent.Comp.StatusSabotaged = true;
 
         _appearance.SetData(ent, SabotagableMachineVisuals.LightState, false);
 
-        ProcessAmbient(ent, false);
+        UpdateAmbience(ent, false);
 
         if (_net.IsServer)
             _audio.PlayPvs(ent.Comp.SoundComplete, ent.Owner);
     }
 
-    private void ProcessTool(
+    private void UpdateAmbience(
         Entity<SabotagableMachineComponent> ent,
-        bool inserting,
-        EntityEventArgs raisedEvent,
-        EntityUid? user = null,
-        EntityUid? used = null)
-    {
-        if (!_container.TryGetContainer(ent.Owner, ent.Comp.ToolContainerId, out var container))
-            return; // starting w/o a container shouldn't be possible but we need the ^ out var
-
-        _appearance.SetData(ent, SabotagableMachineVisuals.ToolState, inserting);
-
-        switch (inserting)
-        {
-            case true:
-            var curTime = _timing.CurTime;
-            ent.Comp.SabotageComplete = (curTime + ent.Comp.SabotageLength);
-            _container.Insert(used!.Value, container);
-            break;
-
-            case false:
-            foreach (var tool in container.ContainedEntities)
-            {
-                _hands.TryPickupAnyHand(user!.Value, tool);
-            }
-            break;
-        }
-
-        if (ent.Comp.StatusSabotaged)
-            return; // cancel if the sabotage is complete. can't jack it twice
-
-        var sound = inserting ? ent.Comp.SoundInsert : ent.Comp.SoundRemove;
-        _appearance.SetData(ent, SabotagableMachineVisuals.LightState, inserting);
-        _audio.PlayPredicted(sound, ent.Owner, user);
-        ProcessAmbient(ent, inserting);
-
-        ent.Comp.StatusSabotaging = inserting;
-        RaiseLocalEvent(ent.Owner, (object)raisedEvent);
-    }
-
-    private void ProcessAmbient(Entity<SabotagableMachineComponent> ent, bool sabotaging)
+        bool sabotaging)
     {
         var sound = sabotaging ? ent.Comp.SoundAmbientSabotage : ent.Comp.SoundAmbientBase;
 
@@ -297,3 +300,30 @@ public sealed partial class SabotagableMachineSystem : EntitySystem
         _ambient.SetSound(ent.Owner, sound);
     }
 }
+
+/// <summary>Raised on tool insertion.</summary>
+public sealed class SabotageStartEvent : EntityEventArgs;
+
+/// <summary>Raised on tool removal.</summary>
+public sealed class SabotageStopEvent : EntityEventArgs;
+
+/// <summary>Raised on power loss.</summary>
+public sealed class SabotagePausedEvent : EntityEventArgs;
+
+/// <summary>Raised on power gain.</summary>
+public sealed class SabotageUnPausedEvent : EntityEventArgs;
+
+/// <summary>Self explanatory.</summary>
+public sealed class SabotageCompleteEvent : EntityEventArgs;
+
+/// <summary>Raised by construction graphs to unlock the container.</summary>
+[DataDefinition]
+public sealed partial class SabotagableMachineOpenedEvent : EntityEventArgs;
+
+/// <summary>Self explanatory.</summary>
+[Serializable, NetSerializable]
+public sealed partial class SabotageToolInsertDoAfterEvent : SimpleDoAfterEvent;
+
+/// <summary>Self explanatory.</summary>
+[Serializable, NetSerializable]
+public sealed partial class SabotageToolRemoveDoAfterEvent : SimpleDoAfterEvent;

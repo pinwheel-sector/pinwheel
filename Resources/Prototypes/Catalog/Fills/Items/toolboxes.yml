@@ -221,8 +221,6 @@
         weight: 5
       - id: BarberScissors
         weight: 0.75
-      - id: DrinkSpaceLube
-      - id: DrinkSpaceGlue
       - !type:NestedSelector
         tableId: RandomBikeHornTable
         weight: 0.75
@@ -231,14 +229,6 @@
         weight: 1.25
       - id: RubberStampCaptain # ~1/100
         weight: 0.2
-    - !type:GroupSelector # Common clown consumables
-      children:
-      - !type:NestedSelector
-        tableId: SlipTable
-      - id: TrashBananaPeel
-      - id: FoodBanana
-      - id: FoodPieBananaCream
-        weight: 0.75
 
 - type: entityTable
   id: ClownOtherJobTable

@@ -24,17 +24,6 @@ public sealed partial class GravitySystem : SharedGravitySystem
         if (args.Sprite == null)
             return;
 
-        /* // Pinwheel
-        if (args.TryGetData<PowerChargeStatus>(PowerChargeVisuals.State, out var state))
-        {
-            if (comp.SpriteMap.TryGetValue(state, out var spriteState))
-            {
-                var layer = _sprite.LayerMapGet((uid, args.Sprite), GravityGeneratorVisualLayers.Base);
-                _sprite.LayerSetRsiState((uid, args.Sprite), layer, spriteState);
-            }
-        }
-        */ // Pinwheel
-
         if (args.TryGetData<float>(PowerChargeVisuals.Charge, out var charge))
         {
             var layer = _sprite.LayerMapGet((uid, args.Sprite), GravityGeneratorVisualLayers.Core);
