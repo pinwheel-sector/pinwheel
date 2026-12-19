@@ -21,14 +21,6 @@
   - type: Transform
     noRot: false
   - type: AnomalyVessel
-  - type: ResearchClient
-  - type: ActivatableUI
-    key: enum.ResearchClientUiKey.Key
-  - type: ActivatableUIRequiresPower
-  - type: UserInterface
-    interfaces:
-      enum.ResearchClientUiKey.Key:
-        type: ResearchClientBoundUserInterface
   - type: Machine
     board: AnomalyVesselCircuitboard
   - type: PointLight
