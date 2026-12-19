@@ -1,0 +1,382 @@
+# StructureGirderSteelBroken
+# StructureGirderSteel
+# StructureGirderReinforced
+# StructureWallSteel
+# StructureWallReinforced
+# StructureWallWood
+# GraphStationGirder
+
+## Girders
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - StructureHealthBarrierStrong
+  id: StructureGirderSteelBroken
+  name: broken girder
+  description: "A large structural assembly made of steel.\nIt's completely wrecked, not posing any obstacle, it needs to be scrapped and remade before it can be considered a wall."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/girder_steel_broken.rsi
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ MachineMask ]
+        layer: [ GlassAirlockLayer ]
+        density: 60
+        hard: false
+  - type: Construction
+    graph: GraphStationGirder
+    node: NodeGirderBroken
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - &SoundMetalBreak !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 2
+
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - StructureHealthBarrier
+  id: StructureGirderSteel
+  name: girder
+  description: "A large structural assembly made of steel.\nIt needs another layer of metal before it can be considered a wall."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/girder_steel.rsi
+  - type: Construction
+    graph: GraphStationGirder
+    node: NodeGirderSteel
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - *SoundMetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeGirderBroken
+
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - StructureHealthBarrier
+  id: StructureGirderReinforced
+  name: reinforced girder
+  description: "A large structural assembly made of steel, inlaid with plasteel beams.\nIt needs another layer of metal before it can be considered a wall."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/girder_reinforced.rsi
+  - type: Construction
+    graph: GraphStationGirder
+    node: NodeGirderReinforced
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - *SoundMetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeGirderSteel
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetPlasteel1:
+            min: 0
+            max: 2
+
+## Walls
+- type: entity
+  parent:
+  - BaseStructureWallPinwheel
+  - PropIconSmoothWall
+  - StructureHealthWall
+  id: StructureWallSteel
+  name: steel wall
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/wall_steel.rsi
+    layers:
+    - state: rust
+      map: [ "enum.StructureRustVisuals.Rust" ]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.StructureRustVisuals.Rust:
+        enum.StructureRustVisuals.Rust:
+          False: { visible: false }
+          True: { visible: true }
+  - type: StructureRust
+    rusted: false
+  - type: WallReplacementMarker # used by variation gamerules for rusting
+  - type: Construction
+    graph: GraphStationGirder
+    node: NodeWallSteel
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 250
+      behaviors:
+      - &SoundMetalSlam !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+          params:
+            volume: -4
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeGirderSteel
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 1
+
+- type: entity
+  parent: StructureWallSteel
+  id: StructureWallSteelRust
+  suffix: Rusted
+  components:
+  - type: StructureRust
+    rusted: true
+
+- type: entity
+  parent:
+  - BaseStructureWallPinwheel
+  - PropIconSmoothWall
+  - StructureHealthWallStrong
+  id: StructureWallReinforced
+  name: reinforced wall
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/wall_reinforced.rsi
+    layers:
+    - state: rust
+      map: [ "enum.StructureRustVisuals.Rust" ]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.StructureRustVisuals.Rust:
+        enum.StructureRustVisuals.Rust:
+          False: { visible: false }
+          True: { visible: true }
+      enum.ReinforcedWallVisuals.DeconstructionStage:
+        ReinforcedWallVisualLayers.Deconstruction:
+          -1: { visible: false }
+          1: { state: deconstruct, visible: true } # TODO: this is using a placeholder sprite
+  - type: ReinforcedWallReplacementMarker
+  - type: Construction
+    graph: GraphStationGirder
+    node: NodeWallReinforced
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 350
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeGirderReinforced
+      - *SoundMetalSlam
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetPlasteel1:
+            min: 0
+            max: 1
+  - type: RadiationBlocker
+    resistance: 5
+
+- type: entity
+  parent: StructureWallReinforced
+  id: StructureWallReinforcedRust
+  suffix: Rusted
+  components:
+  - type: StructureRust
+    rusted: true
+
+- type: entity
+  parent:
+  - BaseStructureWallPinwheel
+  - PropIconSmoothWall
+  - StructureHealthWallWeak
+  id: StructureWallWood
+  name: wood wall
+  description: "Keeps the air in and the space out.\nHopefully."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/wall_wood.rsi
+  - type: Construction
+    graph: GraphStationGirder
+    node: NodeWallWood
+  - type: Damageable
+    damageModifierSet: WoodMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroyHeavy
+          params:
+            volume: -4
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeGirderSteel
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 0
+            max: 1
+
+## Construction
+- type: constructionGraph
+  id: GraphStationGirder
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: NodeGirderSteel
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Steel
+              amount: 2
+              doAfter: 1
+
+    - node: NodeGirderBroken
+      entity: StructureGirderSteelBroken
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Welding
+              doAfter: 2
+
+    - node: NodeGirderSteel
+      entity: StructureGirderSteel
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+        - to: NodeWallSteel
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Steel
+              amount: 2
+              doAfter: 2
+
+        - to: NodeWallWood
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 2
+
+        - to: NodeGirderReinforced
+          completed:
+            - !type:SnapToGrid
+              southRotation: false
+          steps:
+            - material: Plasteel
+              amount: 2
+              doAfter: 2
+
+    - node: NodeGirderReinforced
+      entity: StructureGirderReinforced
+      edges:
+        - to: NodeWallReinforced
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Plasteel
+              amount: 2
+              doAfter: 2
+
+    - node: NodeWallSteel
+      entity: StructureWallSteel
+      edges:
+        - to: NodeGirderSteel
+          completed:
+            - !type:GivePrototype
+              prototype: SheetSteel1
+              amount: 2
+          steps:
+            - tool: Welding
+              doAfter: 10
+
+    - node: NodeWallWood
+      entity: StructureWallWood
+      edges:
+        - to: NodeGirderSteel
+          completed:
+            - !type:GivePrototype
+              prototype: MaterialWoodPlank1
+              amount: 2
+          steps:
+            - tool: Prying
+              doAfter: 10
+
+        - to: NodeGirderSteel
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+            - !type:SpawnPrototype
+              prototype: SheetPlasteel1
+              amount: 2
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: NodeWallReinforced
+      entity: StructureWallReinforced
+      edges:
+        - to: NodeGirderReinforced
+          completed:
+            - !type:GivePrototype
+              prototype: SheetPlasteel1
+              amount: 2
+          steps:
+            - tool: Welding
+              doAfter: 15
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ReinforcedWallVisuals.DeconstructionStage"
+                  data: 1
+            - tool: Prying
+              doAfter: 5
+
+- type: construction
+  parent: BaseStructureFullTile
+  id: ConstructionGirder
+  graph: GraphStationGirder
+  targetNode: NodeGirderSteel

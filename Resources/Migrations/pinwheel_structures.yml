@@ -1,0 +1,75 @@
+# TODO: MapLoader fucking hates you and errors out if a noRot entity is serialized w/ rotation
+# until that is somehow mitigated this needs to wait
+
+## other
+
+#Grille:         StructureGrille
+#GrilleBroken:   StructureGrilleBroken
+#GrilleDiagonal: StructureGrille
+
+## walls
+
+#Girder:                                 StructureGirderSteel
+#ReinforcedGirder:                       StructureGirderReinforced
+
+#WallSolid:                              StructureWallSteel
+#WallSolidDiagonal:                      StructureWallSteel
+#WallSolidRust:                          StructureWallSteelRust
+
+#WallReinforced:                         StructureWallReinforced
+#WallReinforcedDiagonal:                 StructureWallReinforced
+#WallReinforcedRust:                     StructureWallReinforcedRust
+
+#WallShuttle:                            StructureWallShuttle
+#WallShuttleDiagonal:                    StructureWallShuttle
+
+#WallPlastitanium:                       StructureWallPlastitainum
+#WallPlastitaniumDiagonal:               StructureWallPlastitanium
+#WallPlastitaniumIndestructible:         StructureWallPlastitainum
+#WallPlastitaniumDiagonalIndestructible: StructureWallPlastitanium
+
+## windows
+
+#Window:                                   StructureWindowGlass
+#WindowDiagonal:                           StructureWindowGlass
+
+#ReinforcedWindow:                         StructureWindowReinforced
+#ReinforcedWindowDiagonal:                 StructureWindowReinforced
+
+#PlasmaWindow:                             StructureWindowPlasma
+#PlasmaWindowDiagonal:                     StructureWindowPlasma
+
+#ReinforcedPlasmaWindow:                   StructureWindowPlasma
+#ReinforcedPlasmaWindowDiagonal:           StructureWindowPlasma
+
+#UraniumWindow:                            StructureWindowUranium
+#UraniumWindowDiagonal:                    StructureWindowUranium
+
+#ReinforcedUraniumWindow:                  StructureWindowUranium
+#ReinforcedUraniumWindowDiagonal:          StructureWindowUranium
+
+#PlastitaniumWindow:                       StructureWindowPlastitanium
+#PlastitaniumWindowDiagonal:               StructureWindowPlastitanium
+#PlastitaniumWindowIndestructible:         StructureWindowPlastitanium
+#PlastitaniumWindowDiagonalIndestructible: StructureWindowPlastitanium
+
+#WindowDirectional:                        StructureThindowGlass
+#WindowDirectionalCorner:                  null
+
+#WindowReinforcedDirectional:              StructureThindowReinforced
+#WindowReinforcedDirectionalCorner:        null
+
+#WindowFrostedDirectional:                 StructureThindowReinforced
+#WindowFrostedDirectionalCorner:           null
+
+#PlasmaWindowDirectional:                  StructureThindowPlasma
+#PlasmaWindowDirectionalCorner:            null
+
+#PlasmaReinforcedWindowDirectional:        StructureThindowPlasma
+#PlasmaReinforcedWindowDirectionalCorner:  null
+
+#UraniumWindowDirectional:                 StructureThindowUranium
+#UraniumWindowDirectionalCorner:           null
+
+#UraniumReinforcedWindowDirectional :      StructureThindowUranium
+#UraniumReinforcedWindowDirectionalCorner: null
