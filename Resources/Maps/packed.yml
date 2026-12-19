@@ -77716,15 +77716,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 35.5,21.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
   - uid: 13653
     components:
     - type: Transform
@@ -77744,15 +77735,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 50.5,8.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheScience
   entities:
   - uid: 5238
@@ -77760,15 +77742,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 53.5,21.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheSecurity
   entities:
   - uid: 8508
@@ -77776,15 +77749,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 42.5,35.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheUniform
   entities:
   - uid: 10283
@@ -77792,15 +77756,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 20.5,-4.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineMailbox
   entities:
   - uid: 15478

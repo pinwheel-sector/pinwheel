@@ -109536,15 +109536,6 @@ entities:
     - type: Transform
       parent: 30
       pos: -44.5,70.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
   - uid: 14278
     components:
     - type: Transform
@@ -109590,15 +109581,6 @@ entities:
     - type: Transform
       parent: 30
       pos: -37.5,55.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheUniform
   entities:
   - uid: 5708
@@ -109606,15 +109588,6 @@ entities:
     - type: Transform
       parent: 30
       pos: 1.5,31.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
     - type: MaterialStorage
       materialWhiteList:
       - Cloth
