@@ -16,7 +16,7 @@ public sealed partial class AlienNodeToolUseComponent : Component
     public ProtoId<ToolQualityPrototype> Quality = default!;
 
     [DataField]
-    public float Delay = 6.0f; // NOT A TIMESPAN BECAUSE SharedToolSystem DOESN'T ACCEPT TIMESPANS GRRRRRRRRR
+    public TimeSpan Delay = TimeSpan.FromSeconds(6);
 
     [DataField]
     public int Fuel = 0;
@@ -27,7 +27,8 @@ public sealed partial class AlienNodeToolUseSystem : EntitySystem
     [Dependency] private SharedToolSystem _tool = default!;
 
     [SubscribeLocalEvent]
-    private void OnToolUseComplete(Entity<AlienNodeToolUseComponent> node,
+    private void OnToolUseComplete(
+        Entity<AlienNodeToolUseComponent> node,
         ref AlienRockRelayedEvent<AlienNodeToolUseDoAfterEvent> rel)
     {
         if (rel.Args.Cancelled)
@@ -38,7 +39,8 @@ public sealed partial class AlienNodeToolUseSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnInteractUsing(Entity<AlienNodeToolUseComponent> node,
+    private void OnInteractUsing(
+        Entity<AlienNodeToolUseComponent> node,
         ref AlienRockRelayedEvent<InteractUsingEvent> rel)
     {
         if (!TryComp<ToolComponent>(rel.Args.Used, out var tool))
@@ -47,7 +49,7 @@ public sealed partial class AlienNodeToolUseSystem : EntitySystem
         rel.Args.Handled = _tool.UseTool(rel.Args.Used,
             rel.Args.User,
             rel.Artifact,
-            node.Comp.Delay,
+            node.Comp.Delay.Seconds,
             [node.Comp.Quality],
             new AlienNodeToolUseDoAfterEvent(GetNetEntity(node)),
             fuel: node.Comp.Fuel,

@@ -3,11 +3,11 @@
   name: job-name-chemist
   description: job-description-chemist
   playTimeTracker: JobChemist
-  setPreference: false # Pinwheel - gooncave eviction
+  setPreference: false # Pinwheel
   requirements:
     - !type:DepartmentTimeRequirement
       department: Medical
-      time: 2h # Pinwheel - easy unlocks
+      time: 2h # Pinwheel
   startingGear: ChemistGear
   icon: "JobIconChemist"
   supervisors: job-supervisors-cmo

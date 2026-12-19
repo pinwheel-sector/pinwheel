@@ -1,14 +1,16 @@
 using Content.Client.Gameplay;
 using Content.Client.Lobby;
-using Content.Shared._Pinwheel.CCVars;
+using Content.Shared._Pinwheel.ContentWarning;
 using Robust.Client;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Shared.Configuration;
 
 namespace Content.Client._Pinwheel.ContentWarning;
 
-public sealed partial class ContentWarningUIController
-    : UIController, IOnStateEntered<LobbyState>, IOnStateEntered<GameplayState>
+public sealed partial class ContentWarningUIController :
+    UIController,
+    IOnStateEntered<LobbyState>,
+    IOnStateEntered<GameplayState>
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IGameController _gameController = default!;

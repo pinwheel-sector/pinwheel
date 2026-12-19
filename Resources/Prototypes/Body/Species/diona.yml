@@ -46,7 +46,7 @@
           32:
             sprite: Mobs/Species/Human/displacement.rsi
             state: jumpsuit-female
-  # Pinwheel-stt - inhand displacements
+  # Pinwheel-stt
   - type: Hands
     leftHandDisplacement:
       sizeMaps:
@@ -58,7 +58,7 @@
         32:
           sprite: _Pinwheel/Mobs/Species/Diona/displacement.rsi
           state: hand_r
-  # Pinwheel-end - inhand displacements
+  # Pinwheel-end
   - type: InitialBody
     organs:
       Torso: OrganDionaTorso
@@ -273,9 +273,6 @@
     data:
       sprite: Mobs/Customization/eyes.rsi
       state: diona
-  - type: EyeBlinking
-    eyelidsSprite: /Textures/Mobs/Species/Diona/parts.rsi
-  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseLungs, OrganDionaInternal, OrganDionaMetabolizer ]

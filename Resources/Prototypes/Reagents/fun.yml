@@ -35,14 +35,14 @@
   flavor: fiber
   color: "#808080"
   metabolisms:
-    Metabolites: # Pinwheel - species standards
+    Metabolites: # Pinwheel
       effects:
       - !type:Satiate
         satiationType: Hunger
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Moth ]
-      # Pinwheel-stt - species standards
+      # Pinwheel-stt
       - !type:PopupMessage
         conditions:
         - !type:MetabolizerTypeCondition
@@ -58,7 +58,7 @@
         - !type:MetabolizerTypeCondition
           type: [ Moth ]
           inverted: true
-      # Pinwheel-end - species standards
+      # Pinwheel-end
 
 - type: reagent
   id: BuzzochloricBees

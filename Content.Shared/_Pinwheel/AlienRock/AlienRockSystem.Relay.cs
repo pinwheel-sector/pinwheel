@@ -19,18 +19,24 @@ public sealed partial class AlienRockSystem
         SubscribeLocalEvent<AlienRockComponent, ReactionEntityEvent>(RefRelayEvent);
     }
 
-    private void RelayEvent<T>(Entity<AlienRockComponent> ent, ref T args) where T : EntityEventArgs
+    private void RelayEvent<T>(
+        Entity<AlienRockComponent> ent,
+        ref T args) where T : EntityEventArgs
     {
         CoreRelayEvent(ent, ref args);
     }
 
-    private void RefRelayEvent<T>(Entity<AlienRockComponent> ent, ref T args)
+    private void RefRelayEvent<T>(
+        Entity<AlienRockComponent> ent,
+        ref T args)
     {
         var ev = CoreRelayEvent(ent, ref args);
         args = ev.Args;
     }
 
-    private AlienRockRelayedEvent<T> CoreRelayEvent<T>(Entity<AlienRockComponent> ent, ref T args)
+    private AlienRockRelayedEvent<T> CoreRelayEvent<T>(
+        Entity<AlienRockComponent> ent,
+        ref T args)
     {
         var ev = new AlienRockRelayedEvent<T>(args, ent.Owner);
 
@@ -52,7 +58,6 @@ public sealed partial class AlienRockSystem
 public sealed class AlienRockRelayedEvent<TEvent> : EntityEventArgs
 {
     public TEvent Args;
-
     public EntityUid Artifact;
 
     public AlienRockRelayedEvent(TEvent args, EntityUid artifact)

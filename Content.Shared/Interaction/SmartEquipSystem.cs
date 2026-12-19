@@ -12,6 +12,7 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Player;
+using Content.Shared.Item; // Pinwheel
 
 namespace Content.Shared.Interaction;
 
@@ -28,6 +29,7 @@ public sealed partial class SmartEquipSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private SharedItemSystem _item = default!; // Pinwheel
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -154,8 +156,15 @@ public sealed partial class SmartEquipSystem : EntitySystem
                     return;
                 case null:
                     var removing = storage.Container.ContainedEntities[^1];
-                    _container.RemoveEntity(slotItem, removing);
-                    _hands.TryPickup(uid, removing, handsComp: hands);
+                    _item.TryPickupDoAfter(removing, uid, storage.PickupModifier, null); // Pinwheel
+                    /* NOTICE: this used to remove the item from the container bef ^ ore
+                     * placing it in hand, because w/ a closed UI the item gets tr | eated
+                     * as infinitely distant. so we disable range checks with this |
+                     * we can't do the same thing because it just drops to the floor during
+                     * the doafter which is obviously bad. i cba hitting StorageSystem with hammers
+                     * to somehow expose items to the wearer w/o opening the UI so we have to deal
+                     * with this shit. i don't think anybody is ever going to read this comment.
+                     * hi */
                     return;
             }
 

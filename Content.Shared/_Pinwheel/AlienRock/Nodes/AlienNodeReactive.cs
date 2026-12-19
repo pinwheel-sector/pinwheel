@@ -16,29 +16,27 @@ public sealed partial class AlienNodeReactiveComponent : Component
 
     /// <summary>
     /// Reagents that are required in quantity <see cref="MinQuantity"/> to activate trigger.
-    /// If any of them are present in required amount - activation will be triggered.
+    /// If any of them are present in required amount, activation will be triggered.
     /// </summary>
     [DataField]
     public HashSet<ProtoId<ReagentPrototype>> Reagents = new();
 
     /// <summary>
     /// ReagentGroups that are required in quantity <see cref="MinQuantity"/> to activate trigger.
-    /// If any of them are present in required amount - activation will be triggered.
+    /// If any of them are present in required amount, activation will be triggered.
     /// </summary>
     [DataField]
     public HashSet<ProtoId<ReactiveGroupPrototype>> ReactiveGroups = new();
 
-    /// <summary>
-    /// Min amount of reagent to trigger.
-    /// </summary>
     [DataField]
-    public FixedPoint2 MinQuantity = 5f;
+    public FixedPoint2 MinQuantity = 4f;
 }
 
 public sealed partial class AlienNodeReactiveSystem : EntitySystem
 {
     [SubscribeLocalEvent]
-    private void OnReaction(Entity<AlienNodeReactiveComponent> node,
+    private void OnReaction(
+        Entity<AlienNodeReactiveComponent> node,
         ref AlienRockRelayedEvent<ReactionEntityEvent> rel)
     {
         if (!node.Comp.ReactionMethods.Contains(rel.Args.Method))
@@ -56,7 +54,9 @@ public sealed partial class AlienNodeReactiveSystem : EntitySystem
         PredictedQueueDel(node.Owner);
     }
 
-    private static bool ReagentHaveReactiveGroup(ReactionEntityEvent args, AlienNodeReactiveComponent comp)
+    private static bool ReagentHaveReactiveGroup(
+        ReactionEntityEvent args,
+        AlienNodeReactiveComponent comp)
     {
         var reactiveReagentEffectEntries = args.Reagent.ReactiveEffects;
         if (reactiveReagentEffectEntries == null)

@@ -4,20 +4,22 @@ using Content.Shared.DeviceNetwork.Systems;
 using Content.Shared.Medical.CrewMonitoring;
 using Content.Shared.Medical.SuitSensors;
 using Robust.Shared.Timing;
-using Robust.Shared.Containers; // Pinwheel - server sabotage
-using Content.Server.Radio.EntitySystems; // Pinwheel - traitor sabotage
-using Content.Shared.Power.EntitySystems; // Pinwheel - traitor sabotage
-using Content.Shared._Pinwheel.Sabotage; // Pinwheel - traitor sabotage
+// Pinwheel-stt
+using Content.Server.Radio.EntitySystems;
+using Content.Shared.Power.EntitySystems;
+using Content.Shared._Pinwheel.Sabotage;
+using Robust.Shared.Containers;
+// Pinwheel-end
 
 namespace Content.Server.Medical.CrewMonitoring;
 
 public sealed partial class CrewMonitoringServerSystem : EntitySystem
 {
-    [Dependency] private SharedPowerReceiverSystem _power = default!; // Pinwheel - traitor sabotage
-    [Dependency] private RadioSystem _radio = default!; // Pinwheel - traitor sabotage
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private DeviceNetworkSystem _deviceNetworkSystem = default!;
     [Dependency] private SingletonDeviceNetServerSystem _singletonServerSystem = default!;
+    [Dependency] private SharedPowerReceiverSystem _power = default!; // Pinwheel
+    [Dependency] private RadioSystem _radio = default!; // Pinwheel
 
     private const float UpdateRate = 3f;
     private float _updateDiff;
@@ -27,10 +29,6 @@ public sealed partial class CrewMonitoringServerSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<CrewMonitoringServerComponent, ComponentRemove>(OnRemove);
         SubscribeLocalEvent<CrewMonitoringServerComponent, DeviceNetServerDisconnectedEvent>(OnDisconnected);
-        // Pinwheel-stt - traitor sabotage
-        SubscribeLocalEvent<CrewMonitoringServerComponent, SabotagableMachineOpenedEvent>(OnMachineOpened);
-        SubscribeLocalEvent<CrewMonitoringServerComponent, SabotageStopEvent>(OnSabotageStop); // technically true
-        // Pinwheel-end - traitor sabotage
     }
 
     public override void Update(float frameTime)
@@ -115,25 +113,31 @@ public sealed partial class CrewMonitoringServerSystem : EntitySystem
         component.SensorStatus.Clear();
     }
 
-    // Pinwheel-stt - traitor sabotage
-    private void OnMachineOpened(Entity<CrewMonitoringServerComponent> ent, ref SabotagableMachineOpenedEvent args)
+    // Pinwheel-stt
+    [SubscribeLocalEvent]
+    private void OnMachineOpened(
+        Entity<CrewMonitoringServerComponent> ent,
+        ref SabotagableMachineOpenedEvent args)
     {
         if (!_power.IsPowered(ent.Owner))
-            return; // cancel if unpowered
+            return;
 
         string message = Loc.GetString(ent.Comp.MessageOpen);
         _radio.SendRadioMessage(ent, message, ent.Comp.MessageChannel, ent);
     }
 
-    private void OnSabotageStop(Entity<CrewMonitoringServerComponent> ent, ref SabotageStopEvent args)
+    [SubscribeLocalEvent]
+    private void OnSabotageStop(
+        Entity<CrewMonitoringServerComponent> ent,
+        ref SabotageStopEvent args)
     {
         ent.Comp.Sabotaged = true;
 
         if (!_power.IsPowered(ent.Owner))
-            return; // cancel if unpowered
+            return;
 
         string message = Loc.GetString(ent.Comp.MessageRemove);
         _radio.SendRadioMessage(ent, message, ent.Comp.MessageChannel, ent);
     }
-    // Pinwheel-end - traitor sabotage
+    // Pinwheel-end
 }

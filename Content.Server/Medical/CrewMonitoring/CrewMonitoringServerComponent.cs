@@ -1,8 +1,8 @@
 using Content.Shared.DeviceNetwork;
 using Content.Shared.Medical.SuitSensors;
-using Content.Shared.Radio; // Pinwheel - traitor sabotage
 using Robust.Shared.Map;
-using Robust.Shared.Prototypes; // Pinwheel - traitor sabotage
+using Content.Shared.Radio; // Pinwheel
+using Robust.Shared.Prototypes; // Pinwheel
 
 namespace Content.Server.Medical.CrewMonitoring;
 
@@ -24,29 +24,21 @@ public sealed partial class CrewMonitoringServerComponent : Component
     [DataField]
     public float SensorTimeout = 10f;
 
-    // Pinwheel-stt - traitor sabotage
-    /// <summary>
-    /// Has this server been sabotaged
-    /// </summary>
+    // Pinwheel-stt
+    /// <summary>Has this server been sabotaged.</summary>
     [DataField, ViewVariables(VVAccess.ReadOnly)]
     public bool Sabotaged = false;
 
-    /// <summary>
-    /// The radio channel to whine on when something goes wrong
-    /// </summary>
+    /// <summary>The radio channel to whine on when something goes wrong.</summary>
     [DataField]
     public ProtoId<RadioChannelPrototype> MessageChannel = "Medical";
 
-    /// <summary>
-    /// Message to send when the server's shell is removed
-    /// </summary>
+    /// <summary>Message to send when the server's shell is removed.</summary>
     [DataField]
     public LocId MessageOpen = "sabotage-message-open-servers";
 
-    /// <summary>
-    /// Message to use when the disk is removed
-    /// </summary>
+    /// <summary>Message to use when the disk is removed.</summary>
     [DataField]
     public LocId MessageRemove = "sabotage-message-stop-servers";
-    // Pinwheel-end - traitor sabotage
+    // Pinwheel-end
 }

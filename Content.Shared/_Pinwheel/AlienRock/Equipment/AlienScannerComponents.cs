@@ -9,15 +9,11 @@ namespace Content.Shared._Pinwheel.AlienRock.Equipment;
 [RegisterComponent]
 public sealed partial class AlienScannerComponent : Component
 {
-    /// <summary>
-    /// Update rate of the UI controller
-    /// </summary>
+    /// <summary>Update rate of the UI controller.</summary>
     [DataField]
     public TimeSpan UiUpdateRate = TimeSpan.FromSeconds(1);
 
-    /// <summary>
-    /// How long it takes to scan an artifact
-    /// </summary>
+    /// <summary>How long it takes to scan an artifact.</summary>
     [DataField]
     public TimeSpan DoAfterLength = TimeSpan.FromSeconds(6);
 }
@@ -29,27 +25,19 @@ public sealed partial class AlienScannerComponent : Component
 [AutoGenerateComponentState(true)]
 public sealed partial class AlienScannerConnectedComponent : Component
 {
-    /// <summary>
-    /// Rock the scanner is currently scanning
-    /// </summary>
+    /// <summary>Rock the scanner is currently scanning.</summary>
     [DataField, AutoNetworkedField]
     public EntityUid Attached;
 
-    /// <summary>
-    /// Maximum range from the artifact, in tiles, before we disconnect
-    /// </summary>
+    /// <summary>Maximum range from the artifact, in tiles, before we disconnect.</summary>
     [DataField]
     public int Range = 3;
 
-    /// <summary>
-    /// Update rate of checking range from attached artifact
-    /// </summary>
+    /// <summary> Update rate of range check to attached artifact.</summary>
     [DataField]
     public TimeSpan UpdateRate = TimeSpan.FromSeconds(1);
 
-    /// <summary>
-    /// Next UI update time
-    /// </summary>
+    /// <summary>Next UI update time </summary>
     [DataField]
     public TimeSpan UpdateNext = TimeSpan.Zero;
 }
@@ -61,15 +49,13 @@ public sealed partial class AlienScannerConnectedComponent : Component
 [AutoGenerateComponentState(true)]
 public sealed partial class AlienRockScannedComponent : Component
 {
-    /// <summary>
-    /// Scanner the rock is being scanned by
-    /// </summary>
+    /// <summary>Scanner the rock is being scanned by</summary>
     [DataField, AutoNetworkedField]
     public EntityUid Attached;
 }
 
 [Serializable, NetSerializable]
-public enum AlienScannerUiKey : byte
+public enum AlienScannerUiKey
 {
     Key
 }

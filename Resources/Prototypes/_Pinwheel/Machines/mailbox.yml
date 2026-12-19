@@ -69,7 +69,7 @@
       tableId: RandomDeliveryBasic
   - type: ContainerContainer
     containers:
-      sabotage_container: !type:ContainerSlot
+      SabotagableMachineComponent: !type:ContainerSlot
   - type: VoiceOverride
     nameOverride: Bluespace Mailbox
     speechVerbOverride: Robotic
@@ -91,6 +91,10 @@
     graph: MailboxSabotageGraph
     deconstructionTarget: null
     node: panel
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
