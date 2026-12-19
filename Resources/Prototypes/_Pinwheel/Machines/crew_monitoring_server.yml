@@ -57,7 +57,7 @@
     powerLoad: 200
   - type: ContainerContainer
     containers:
-      sabotage_container: !type:ContainerSlot
+      SabotagableMachineComponent: !type:ContainerSlot
   - type: SabotagableMachine # EDGE CASE USE
     soundAmbientBase: # system mutes ambience on disk removal if this is undefined
       collection: ServerAmbientBase
@@ -68,7 +68,7 @@
     deconstructionTarget: null
     node: lid
   - type: Damageable
-    damageModifierSet: SteelMod
+    damageModifierSet: SteelStaticMod
   - type: Injurable
     damageContainer: StructuralInorganic
   - type: Destructible
@@ -112,7 +112,7 @@
   - type: CrewMonitoringServer
   - type: ContainerFill
     containers:
-      sabotage_container:
+      SabotagableMachineComponent:
       - CrewmonitorDisk
   - type: GuideHelp
     guides:

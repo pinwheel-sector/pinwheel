@@ -212,7 +212,7 @@
     damage:
       types:
         Heat: 1
-  # Pinwheel-stt - practice visuals
+  # Pinwheel-stt
   - type: HitscanBasicVisuals
     muzzleFlash:
       sprite: _Pinwheel/Projectiles/laser_practice.rsi
@@ -223,7 +223,7 @@
     impactFlash:
       sprite: _Pinwheel/Projectiles/laser_practice.rsi
       state: impact
-  # Pinwheel-end - practice visuals
+  # Pinwheel-end
 
 - type: entity
   parent: BasicHitscan

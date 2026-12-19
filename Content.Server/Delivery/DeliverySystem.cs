@@ -1,6 +1,5 @@
 using Content.Server.Cargo.Systems;
 using Content.Server.Chat.Systems;
-using Content.Server.Radio.EntitySystems; // Pinwheel - traitor sabotage
 using Content.Server.Station.Systems;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
@@ -10,10 +9,11 @@ using Content.Shared.FingerprintReader;
 using Content.Shared.Labels.EntitySystems;
 using Content.Shared.StationRecords;
 using Content.Shared.StationRecords.Systems;
-using Content.Shared._Pinwheel.Sabotage; // Pinwheel - traitor sabotage
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
+using Content.Server.Radio.EntitySystems; // Pinwheel
+using Content.Shared._Pinwheel.Sabotage; // Pinwheel
 
 namespace Content.Server.Delivery;
 
@@ -26,13 +26,13 @@ public sealed partial class DeliverySystem : SharedDeliverySystem
     [Dependency] private CargoSystem _cargo = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private RadioSystem _radio = default!; // Pinwheel - traitor sabotage
     [Dependency] private StationRecordsSystem _records = default!;
     [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private FingerprintReaderSystem _fingerprintReader = default!;
     [Dependency] private LabelSystem _label = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private RadioSystem _radio = default!; // Pinwheel
 
     /// <summary>
     /// Default reason to use if the penalization is triggered
@@ -44,10 +44,6 @@ public sealed partial class DeliverySystem : SharedDeliverySystem
         base.Initialize();
 
         SubscribeLocalEvent<DeliveryComponent, MapInitEvent>(OnMapInit);
-        // Pinwheel-stt - traitor sabotage
-        SubscribeLocalEvent<DeliverySpawnerComponent, SabotagableMachineOpenedEvent>(OnMachineOpened);
-        SubscribeLocalEvent<DeliverySpawnerComponent, SabotageCompleteEvent>(OnSabotageComplete);
-        // Pinwheel-end - traitor sabotage
 
         InitializeSpawning();
     }
@@ -78,14 +74,20 @@ public sealed partial class DeliverySystem : SharedDeliverySystem
         Dirty(ent);
     }
 
-    // Pinwheel-stt - traitor sabotage
-    private void OnMachineOpened(Entity<DeliverySpawnerComponent> ent, ref SabotagableMachineOpenedEvent args)
+    // Pinwheel-stt
+    [SubscribeLocalEvent]
+    private void OnMachineOpened(
+        Entity<DeliverySpawnerComponent> ent,
+        ref SabotagableMachineOpenedEvent args)
     {
         string message = Loc.GetString(ent.Comp.MessageOpen);
         _radio.SendRadioMessage(ent, message, ent.Comp.MessageChannel, ent);
     }
 
-    private void OnSabotageComplete(Entity<DeliverySpawnerComponent> ent, ref SabotageCompleteEvent args)
+    [SubscribeLocalEvent]
+    private void OnSabotageComplete(
+        Entity<DeliverySpawnerComponent> ent,
+        ref SabotageCompleteEvent args)
     {
         var xform = Transform(ent);
 
@@ -107,7 +109,7 @@ public sealed partial class DeliverySystem : SharedDeliverySystem
 
         _radio.SendRadioMessage(ent, message, ent.Comp.MessageChannel, ent);
     }
-    // Pinwheel-end - traitor sabotage
+    // Pinwheel-end
 
     protected override void GrantSpesoReward(Entity<DeliveryComponent?> ent)
     {

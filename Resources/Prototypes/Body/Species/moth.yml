@@ -108,7 +108,7 @@
           32:
             sprite: Mobs/Species/Moth/displacement.rsi
             state: shoes
-  # Pinwheel-stt - inhand displacements
+  # Pinwheel-stt
   - type: Hands
     leftHandDisplacement:
       sizeMaps:
@@ -120,7 +120,7 @@
         32:
           sprite: _Pinwheel/Mobs/Species/Moth/displacement.rsi
           state: hand_r
-  # Pinwheel-end - inhand displacements
+  # Pinwheel-end
   - type: InitialBody
     organs:
       Torso: OrganMothTorso
@@ -153,10 +153,6 @@
   id: MobMoth
   name: Urist McFluff
   components:
-  # Pinwheel-stt - species standards
-  # type: Damageable
-  # damageModifierSet: Moth
-  # Pinwheel-end - species standards
   - type: ZombieAccentOverride
     accent: zombieMoth
   - type: Speech
@@ -285,10 +281,6 @@
 - type: entity
   parent: [ OrganMothVisual, OrganBaseEyes, OrganMothInternal ]
   id: OrganMothEyes
-  components:
-  - type: EyeBlinking
-    eyelidsSprite: /Textures/Mobs/Species/Moth/parts.rsi
-  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseTongue, OrganMothInternal ]

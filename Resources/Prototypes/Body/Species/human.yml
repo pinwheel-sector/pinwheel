@@ -62,7 +62,7 @@
           32:
             sprite: Mobs/Species/Human/displacement.rsi
             state: jumpsuit-female
-  # Pinwheel-stt - inhand displacements
+  # Pinwheel-stt
   - type: Hands
     leftHandDisplacement:
       sizeMaps:
@@ -74,7 +74,7 @@
         32:
           sprite: _Pinwheel/Mobs/Species/Human/displacement.rsi
           state: hand_r
-  # Pinwheel-end - inhand displacements
+  # Pinwheel-end
   - type: InitialBody
     organs:
       Torso: OrganHumanTorso
@@ -204,9 +204,6 @@
   - type: VisualOrgan
     data:
       sprite: Mobs/Customization/eyes.rsi
-  - type: EyeBlinking
-    eyelidsSprite: /Textures/Mobs/Species/Human/parts.rsi
-  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseTongue, OrganHumanInternal ]

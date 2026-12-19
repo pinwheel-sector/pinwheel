@@ -95,12 +95,12 @@
       unpowered: "off"
       off: "off"
       on: "on"
-    driftEnabled: true
     sabotageAnnouncementSound:
       collection: GravityGeneratorAnnouncement
+  - type: GravityDriftTarget
   - type: ContainerContainer
     containers:
-      sabotage_container: !type:ContainerSlot
+      SabotagableMachineComponent: !type:ContainerSlot
   - type: VoiceOverride
     nameOverride: Gravity Generator
     speechVerbOverride: Robotic
@@ -125,6 +125,10 @@
     graph: GravityGeneratorSabotageGraph
     deconstructionTarget: null
     node: panel
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:

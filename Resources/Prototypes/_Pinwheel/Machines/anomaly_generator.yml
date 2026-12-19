@@ -29,7 +29,7 @@
       map: [ "enum.AnomalyGeneratorVisualLayers.Base" ]
       shader: unshaded
       visible: false
-    - state: sabotaging # TODO: get someone better at spriting than me to make this not ugly
+    - state: sabotaging
       map: [ "enum.SabotagableMachineVisualLayers.Lights" ]
       shader: unshaded
       visible: false
@@ -63,7 +63,7 @@
     sound:
       collection: AnomalyGeneratorAmbientBase
   # UI
-  - type: ActivatableUI # TODO: after sabotage the UI opens at the same time you try to remove the tool which is bad
+  - type: ActivatableUI
     key: enum.AnomalyGeneratorUiKey.Key
   - type: ActivatableUIRequiresAccess
   - type: ActivatableUIRequiresPower
@@ -103,7 +103,7 @@
   - type: OreSiloClient
   - type: ContainerContainer
     containers:
-      sabotage_container: !type:ContainerSlot
+      SabotagableMachineComponent: !type:ContainerSlot
   - type: VoiceOverride
     nameOverride: Anomaly Generator
     speechVerbOverride: Robotic
@@ -127,6 +127,10 @@
     graph: AnomalyGeneratorSabotageGraph
     deconstructionTarget: null
     node: panel
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:

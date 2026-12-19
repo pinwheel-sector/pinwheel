@@ -53022,15 +53022,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 1.5,-5.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheMedical
   entities:
   - uid: 4304
@@ -53038,15 +53029,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 24.5,-24.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheRobotics
   entities:
   - uid: 8350
@@ -53054,15 +53036,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 4.5,6.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheScience
   entities:
   - uid: 8351
@@ -53070,15 +53043,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 5.5,6.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheSecurity
   entities:
   - uid: 295
@@ -53086,15 +53050,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 10.5,-13.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineLatheUniform
   entities:
   - uid: 9610
@@ -53102,15 +53057,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 20.5,25.5
-    - type: TechnologyDatabase
-      unlockedTechnologies: []
-      unlockedRecipes: []
-      supportedDisciplines:
-      - Industrial
-      - Arsenal
-      - Experimental
-      - CivilianServices
-      currentTechnologyCards: []
 - proto: MachineMailbox
   entities:
   - uid: 7454
