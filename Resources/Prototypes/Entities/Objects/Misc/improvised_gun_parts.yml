@@ -12,10 +12,6 @@
     - type: Sprite
       sprite: Objects/Misc/modular_receiver.rsi
       state: icon
-    - type: Tag
-      tags:
-      - ModularReceiver
-      - Metal
 
 - type: entity
   parent: BaseItem
@@ -29,13 +25,6 @@
     - type: Sprite
       sprite: Objects/Misc/rifle_stock.rsi
       state: icon
-    - type: Construction
-      graph: RifleStockGraph
-      node: riflestock
-    - type: Tag
-      tags:
-      - RifleStock
-      - Wooden
 
 - type: entity
   parent: BaseItem
@@ -49,6 +38,3 @@
   - type: Sprite
     sprite: Objects/Misc/lens.rsi
     state: icon
-  - type: Tag
-    tags:
-    - GlassLens

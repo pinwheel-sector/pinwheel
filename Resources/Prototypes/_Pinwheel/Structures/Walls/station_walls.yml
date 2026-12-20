@@ -374,9 +374,3 @@
                   data: 1
             - tool: Prying
               doAfter: 5
-
-- type: construction
-  parent: BaseStructureFullTile
-  id: ConstructionGirder
-  graph: GraphStationGirder
-  targetNode: NodeGirderSteel
