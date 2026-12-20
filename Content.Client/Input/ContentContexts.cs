@@ -89,7 +89,6 @@ namespace Content.Client.Input
                 ContentKeyFunctions.TryPullObject,
                 ContentKeyFunctions.MovePulledObject,
                 ContentKeyFunctions.ReleasePulledObject,
-                ContentKeyFunctions.OpenCraftingMenu,
                 ContentKeyFunctions.OpenInventoryMenu,
                 ContentKeyFunctions.SmartEquipBackpack,
                 ContentKeyFunctions.SmartEquipBelt,
