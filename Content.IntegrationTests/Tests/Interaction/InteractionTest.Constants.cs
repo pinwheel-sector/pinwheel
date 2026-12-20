@@ -21,7 +21,6 @@ public abstract partial class InteractionTest
     protected static readonly EntProtoId Girder = "Girder";
     protected static readonly EntProtoId WallSolid = "WallSolid";
     protected static readonly EntProtoId ReinforcedWindow = "ReinforcedWindow";
-    protected static readonly ProtoId<ConstructionPrototype> Wall = "Wall";
 
     // Tools/steps
     protected const string Wrench = "Wrench";
