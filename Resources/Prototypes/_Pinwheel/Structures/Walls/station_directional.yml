@@ -482,9 +482,3 @@
           steps:
             - tool: Welding
               doAfter: 6
-
-- type: construction
-  parent: BaseStructureFullTile
-  id: ConstructionThinframe
-  graph: GraphStationThinframe
-  targetNode: NodeThinframeSteel

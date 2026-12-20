@@ -87,9 +87,3 @@
           steps:
             - tool: Cutting
               doAfter: 2
-
-- type: construction
-  parent: BaseStructureFullTile
-  id: ConstructionGrille
-  graph: GraphGrille
-  targetNode: NodeGrille

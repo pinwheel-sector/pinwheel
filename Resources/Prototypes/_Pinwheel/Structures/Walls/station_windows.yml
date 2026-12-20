@@ -425,9 +425,3 @@
                   data: 1
             - tool: Prying
               doAfter: 2
-
-- type: construction
-  parent: BaseStructureFullTile
-  id: ConstructionFrame
-  graph: GraphStationFrame
-  targetNode: NodeFrameSteel
