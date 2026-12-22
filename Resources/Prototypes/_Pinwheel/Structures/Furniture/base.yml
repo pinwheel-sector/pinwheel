@@ -42,6 +42,8 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepHull
+  - type: PlacementReplacement
+    key: table
   - type: Tag
     tags:
     - ForceFixRotations

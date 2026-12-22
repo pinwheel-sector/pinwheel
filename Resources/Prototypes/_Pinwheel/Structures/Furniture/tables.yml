@@ -1,85 +1,84 @@
-# StructureTableframeSteelBroken
-# StructureTableframeSteel
+# StructureTableframe
 # StructureTableframeReinforced
 # StructureTableSteel
 # StructureTableReinforced
 # StructureTableWood
 # GraphTableframe
 
-## Tables
+## Tableframes
 - type: entity
   parent:
-  - BaseStructureTableframe
-  - StructureHealthBarrier
-  id: StructureTableFrame
+  - BaseStructureGirder
+  - StructureHealthFurniture
+  id: StructureTableframe
   name: table frame
-  description: "A large structural assembly made of steel.\nIt needs another layer of metal before it can be considered a Table."
+  description: "A thin structural assembly made of steel.\nIt needs a layer of material overtop before it can be considered a table."
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Furniture/Tables/Tableframe_steel.rsi
+    sprite: _Pinwheel/Structures/Furniture/Tables/frame_table.rsi
+  - type: Fixtures
+    fixtures: &FrameFixture
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ TableMask ]
+        layer: [ TableLayer ]
+        density: 30
+        hard: false
+  - type: PlacementReplacement
+    key: table
   - type: Construction
     graph: GraphTableframe
-    node: NodeTableframeSteel
+    node: NodeTableframe
   - type: Destructible
     thresholds:
-    - trigger:
+    - trigger: &ThresholdFurniture
         !type:DamageTrigger
-        damage: 80
+        damage: 40
       behaviors:
-      - *SoundMetalBreak
-      - !type:ChangeConstructionNodeBehavior
-        node: NodeTableframeBroken
+      - &SoundMetalBreak !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - &SpawnRods !type:SpawnEntitiesBehavior
+        spawn:
+          PartRodMetal1:
+            min: 0
+            max: 2
 
 - type: entity
   parent:
-  - BaseStructureTableframe
-  - StructureHealthBarrier
-  id: StructureCounterFrameReinforced
+  - BaseStructureGirder
+  - StructureHealthFurniture
+  id: StructureTableframeReinforced
   name: counter frame
-  description: "A large structural assembly made of steel, inlaid with plasteel beams.\nIt needs another layer of metal before it can be considered a Table."
+  description: "A thin structural assembly made of steel.\nIt needs a layer of material overtop before it can be considered a counter."
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Furniture/Tables/Tableframe_reinforced.rsi
+    sprite: _Pinwheel/Structures/Furniture/Tables/frame_table.rsi # TODO: dedicated counter frame sprite
+  - type: Fixtures
+    fixtures: *FrameFixture
+  - type: PlacementReplacement
+    key: table
   - type: Construction
     graph: GraphTableframe
     node: NodeTableframeReinforced
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 80
+    - trigger: *ThresholdFurniture
       behaviors:
       - *SoundMetalBreak
-      - !type:ChangeConstructionNodeBehavior
-        node: NodeTableframeSteel
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          SheetPlasteel1:
-            min: 0
-            max: 2
+      - *SpawnRods
 
 ## Tables
 - type: entity
   parent:
   - BaseStructureTable
-  - StructureHealthBarrierWeak
+  - StructureHealthFurniture
   id: StructureTableSteel
-  name: steel Table
+  name: steel table
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Furniture/Tables/Table_steel.rsi
-    layers:
-    - state: rust
-      map: [ "enum.StructureRustVisuals.Rust" ]
-      visible: false
-  - type: GenericVisualizer
-    visuals:
-      enum.StructureRustVisuals.Rust:
-        enum.StructureRustVisuals.Rust:
-          False: { visible: false }
-          True: { visible: true }
-  - type: StructureRust
-    rusted: false
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_steel.rsi
   - type: Construction
     graph: GraphTableframe
     node: NodeTableSteel
@@ -87,9 +86,7 @@
     damageModifierSet: SteelStaticMod
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 250
+    - trigger: *ThresholdFurniture
       behaviors:
       - &SoundMetalSlam !type:PlaySoundBehavior
         sound:
@@ -97,7 +94,7 @@
           params:
             volume: -4
       - !type:ChangeConstructionNodeBehavior
-        node: NodeTableframeSteel
+        node: NodeTableframe
       - !type:SpawnEntitiesBehavior
         spawn:
           SheetSteel1:
@@ -107,12 +104,12 @@
 - type: entity
   parent:
   - BaseStructureTable
-  - StructureHealthBarrierWeak
+  - StructureHealthFurniture
   id: StructureTableReinforced
-  name: reinforced Table
+  name: reinforced table
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Furniture/Tables/Table_reinforced.rsi
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_reinforced.rsi
   - type: Construction
     graph: GraphTableframe
     node: NodeTableReinforced
@@ -120,30 +117,26 @@
     damageModifierSet: PlasteelStaticMod
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 350
+    - trigger: *ThresholdFurniture
       behaviors:
       - !type:ChangeConstructionNodeBehavior
         node: NodeTableframeReinforced
       - *SoundMetalSlam
       - !type:SpawnEntitiesBehavior
         spawn:
-          SheetPlasteel1:
+          SheetMetalRod1:
             min: 0
             max: 1
 
 - type: entity
   parent:
-  - BaseStructureTablePinwheel
-  - PropIconSmoothTable
-  - StructureHealthTableWeak
+  - BaseStructureTable
+  - StructureHealthFurniture
   id: StructureTableWood
-  name: wood Table
-  description: "Keeps the air in and the space out.\nHopefully."
+  name: wood table
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Furniture/Tables/Table_wood.rsi
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_wood.rsi
   - type: Construction
     graph: GraphTableframe
     node: NodeTableWood
@@ -151,9 +144,7 @@
     damageModifierSet: WoodMod
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 150
+    - trigger: *ThresholdFurniture
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -161,7 +152,7 @@
           params:
             volume: -4
       - !type:ChangeConstructionNodeBehavior
-        node: NodeTableframeSteel
+        node: NodeTableframe
       - !type:SpawnEntitiesBehavior
         spawn:
           MaterialWoodPlank1:
@@ -174,31 +165,9 @@
   start: start
   graph:
     - node: start
-      edges:
-        - to: NodeTableframeSteel
-          completed:
-            - !type:SnapToGrid
-              southRotation: true
-          steps:
-            - material: Steel
-              amount: 2
-              doAfter: 1
 
-    - node: NodeTableframeBroken
-      entity: StructureTableframeSteelBroken
-      edges:
-        - to: start
-          completed:
-            - !type:SpawnPrototype
-              prototype: SheetSteel1
-              amount: 2
-            - !type:DeleteEntity {}
-          steps:
-            - tool: Welding
-              doAfter: 2
-
-    - node: NodeTableframeSteel
-      entity: StructureTableframeSteel
+    - node: NodeTableframe
+      entity: StructureTableframe
       edges:
         - to: start
           completed:
@@ -233,7 +202,7 @@
             - !type:SnapToGrid
               southRotation: false
           steps:
-            - material: Plasteel
+            - material: MetalRod
               amount: 2
               doAfter: 2
 
@@ -245,26 +214,26 @@
             - !type:SnapToGrid
               southRotation: true
           steps:
-            - material: Plasteel
+            - material: MetalRod
               amount: 2
               doAfter: 2
 
     - node: NodeTableSteel
       entity: StructureTableSteel
       edges:
-        - to: NodeTableframeSteel
+        - to: NodeTableframe
           completed:
             - !type:GivePrototype
               prototype: SheetSteel1
               amount: 2
           steps:
             - tool: Welding
-              doAfter: 10
+              doAfter: 5
 
     - node: NodeTableWood
       entity: StructureTableWood
       edges:
-        - to: NodeTableframeSteel
+        - to: NodeTableframe
           completed:
             - !type:GivePrototype
               prototype: MaterialWoodPlank1
@@ -273,15 +242,15 @@
             - tool: Prying
               doAfter: 10
 
-        - to: NodeTableframeSteel
+        - to: NodeTableframe
           completed:
             - !type:SnapToGrid
               southRotation: true
             - !type:SpawnPrototype
-              prototype: SheetPlasteel1
+              prototype: SheetMetalRod1
               amount: 2
           steps:
-            - tool: Screwing
+            - tool: Prying
               doAfter: 2
 
     - node: NodeTableReinforced
@@ -290,14 +259,8 @@
         - to: NodeTableframeReinforced
           completed:
             - !type:GivePrototype
-              prototype: SheetPlasteel1
+              prototype: SheetMetalRod1
               amount: 2
           steps:
             - tool: Welding
-              doAfter: 15
-              completed:
-                - !type:VisualizerDataInt
-                  key: "enum.ReinforcedTableVisuals.DeconstructionStage"
-                  data: 1
-            - tool: Prying
               doAfter: 5
