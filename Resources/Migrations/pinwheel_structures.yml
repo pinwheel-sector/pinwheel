@@ -1,6 +1,43 @@
 # TODO: MapLoader fucking hates you and errors out if a noRot entity is serialized w/ rotation
 # until that is somehow mitigated this needs to wait
 
+## materials
+SheetBrass:               SheetSteel
+SheetBrass1:              SheetSteel1
+SheetBrass10:             SheetSteel10
+
+SheetClockworkGlass:      SheetGlass
+SheetClockworkGlass1:     SheetGlass1
+SheetRGlass:              SheetGlass
+SheetRGlass1:             SheetGlass1
+SheetRPGlass:             SheetPGlass
+SheetRPGlass1:            SheetPGlass1
+SheetRUGlass:             SheetUGlass
+SheetRUGlass1:            SheetUGlass1
+
+MaterialBananium:         SheetSteel
+MaterialBananium1:        SheetSteel1
+MaterialDurathread:       MaterialCloth
+MaterialDurathread1:      MaterialCloth1
+MaterialSheetMeat:        null
+MaterialSheetMeat1:       null
+SheetPaper:               MaterialCardboard
+SheetPaper1:              MaterialCardboard1
+
+MaterialBones:            null
+MaterialBones1:           null
+MaterialGoliathHide:      null
+MaterialGoliathHide1:     null
+MaterialGunpowder:        null
+MaterialHideBear:         null
+MaterialHideCorgi:        null
+MaterialToothSharkminnow: null
+MaterialToothSpaceCarp:   null
+MaterialToothSpaceCarp1:  null
+
+ShardGlassClockwork:      ShardGlass
+ShardGlassReinforced:     ShardGlass
+
 ## other
 
 #Grille:         StructureGrille
