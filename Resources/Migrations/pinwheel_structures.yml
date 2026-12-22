@@ -38,6 +38,30 @@ MaterialToothSpaceCarp1:  null
 ShardGlassClockwork:      ShardGlass
 ShardGlassReinforced:     ShardGlass
 
+BananiumOre:              null
+BananiumOre1:             null
+Coal:                     null
+Coal1:                    null
+Coal5:                    null
+Coal10:                   null
+Coal15:                   null
+DiamondOre:               null
+DiamondOre1:              null
+GoldOre:                  null
+GoldOre1:                 null
+SaltOre:                  null
+SaltOre1:                 null
+SilverOre:                null
+SilverOre1:               null
+SpaceQuartz:              null
+SpaceQuartz1:             null
+SteelOre:                 null
+SteelOre1:                null
+PlasmaOre:                null
+PlasmaOre1:               null
+UraniumOre:               null
+UraniumOre1:              null
+
 # might as well keep these here
 CrateMaterialBrass:       CrateMaterialSteel
 CrateMaterialPaper:       CrateMaterialCardboard
