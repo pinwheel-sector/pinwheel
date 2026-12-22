@@ -92,7 +92,7 @@
             volume: 10
       - !type:SpawnEntitiesBehavior
         spawn:
-          ShardGlassReinforced:
+          ShardGlass:
             min: 1
             max: 2
       - !type:ChangeConstructionNodeBehavior
@@ -195,6 +195,6 @@
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
-          ShardGlassReinforced:
+          ShardGlass:
             min: 1
             max: 1

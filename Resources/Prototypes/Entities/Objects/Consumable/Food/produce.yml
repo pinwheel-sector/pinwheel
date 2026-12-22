@@ -150,7 +150,7 @@
     plantId: PapercanePlants
   - type: ToolRefinable
     refineResult:
-    - id: SheetPaper1
+    - id: MaterialCardboard1
       amount: 2
 
 - type: entity

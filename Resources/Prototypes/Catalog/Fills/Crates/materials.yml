@@ -60,18 +60,6 @@
 
 - type: entity
   parent: CrateGenericSteel
-  id: CrateMaterialBrass
-  name: brass crate
-  description: 90 sheets of brass.
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage:
-        id: SheetBrass
-        amount: 3
-
-- type: entity
-  parent: CrateGenericSteel
   id: CrateMaterialPlasteel
   name: plasteel crate
   description: 30 sheets of plasteel.
@@ -124,18 +112,6 @@
     containers:
       entity_storage:
         id: MaterialCardboard
-        amount: 3
-
-- type: entity
-  parent: CrateGenericSteel
-  id: CrateMaterialPaper
-  name: paper crate
-  description: 90 sheets of paper.
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage:
-        id: SheetPaper
         amount: 3
 
 - type: entityTable

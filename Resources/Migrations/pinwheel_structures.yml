@@ -1,6 +1,71 @@
 # TODO: MapLoader fucking hates you and errors out if a noRot entity is serialized w/ rotation
 # until that is somehow mitigated this needs to wait
 
+## materials
+SheetBrass:               SheetSteel
+SheetBrass1:              SheetSteel1
+SheetBrass10:             SheetSteel10
+
+SheetClockworkGlass:      SheetGlass
+SheetClockworkGlass1:     SheetGlass1
+SheetRGlass:              SheetGlass
+SheetRGlass1:             SheetGlass1
+SheetRPGlass:             SheetPGlass
+SheetRPGlass1:            SheetPGlass1
+SheetRUGlass:             SheetUGlass
+SheetRUGlass1:            SheetUGlass1
+
+MaterialBananium:         SheetSteel
+MaterialBananium1:        SheetSteel1
+MaterialDurathread:       MaterialCloth
+MaterialDurathread1:      MaterialCloth1
+MaterialSheetMeat:        null
+MaterialSheetMeat1:       null
+SheetPaper:               MaterialCardboard
+SheetPaper1:              MaterialCardboard1
+
+MaterialBones:            null
+MaterialBones1:           null
+MaterialGoliathHide:      null
+MaterialGoliathHide1:     null
+MaterialGunpowder:        null
+MaterialHideBear:         null
+MaterialHideCorgi:        null
+MaterialToothSharkminnow: null
+MaterialToothSpaceCarp:   null
+MaterialToothSpaceCarp1:  null
+
+ShardGlassClockwork:      ShardGlass
+ShardGlassReinforced:     ShardGlass
+
+BananiumOre:              null
+BananiumOre1:             null
+Coal:                     null
+Coal1:                    null
+Coal5:                    null
+Coal10:                   null
+Coal15:                   null
+DiamondOre:               null
+DiamondOre1:              null
+GoldOre:                  null
+GoldOre1:                 null
+SaltOre:                  null
+SaltOre1:                 null
+SilverOre:                null
+SilverOre1:               null
+SpaceQuartz:              null
+SpaceQuartz1:             null
+SteelOre:                 null
+SteelOre1:                null
+PlasmaOre:                null
+PlasmaOre1:               null
+UraniumOre:               null
+UraniumOre1:              null
+
+# might as well keep these here
+CrateMaterialBrass:       CrateMaterialSteel
+CrateMaterialPaper:       CrateMaterialCardboard
+
 ## other
 
 #Grille:         StructureGrille

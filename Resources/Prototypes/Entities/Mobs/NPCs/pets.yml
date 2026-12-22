@@ -59,7 +59,6 @@
     refineResult:
     - id: FoodMeatCorgi
       amount: 2
-    - id: MaterialHideCorgi
   - type: Tag
     tags:
     - CannotSuicide
@@ -88,7 +87,6 @@
     - id: FoodMeatCorgi
       amount: 2
     - id: SheetSteel1
-    - id: MaterialHideCorgi
 
 - type: entity
   parent: MobCorgiIan
@@ -170,7 +168,6 @@
     refineResult:
     - id: FoodMeatCorgi
       amount: 2
-    - id: MaterialHideCorgi
 
 - type: entity
   parent: [ BaseUniquePet, MobCat ]

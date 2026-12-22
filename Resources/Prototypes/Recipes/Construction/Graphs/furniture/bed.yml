@@ -30,7 +30,7 @@
             - material: Plasteel
               amount: 2
               doAfter: 1
-            - material: Durathread
+            - material: Cloth
               amount: 2
               doAfter: 1
     - node: bed
@@ -67,7 +67,7 @@
               prototype: SheetPlasteel1
               amount: 2
             - !type:SpawnPrototype
-              prototype: MaterialDurathread1
+              prototype: MaterialCloth1
               amount: 2
           steps:
             - tool: Screwing

@@ -1067,13 +1067,13 @@
     - item: AnomalyLocatorWideUnpowered
     - item: HandLabeler
     - hand:
-        emptyRepresentative: SheetRGlass
+        emptyRepresentative: SheetGlass
         emptyLabel: borg-slot-construction-empty
         whitelist:
           tags:
           - ConstructionMaterial
     - hand:
-        emptyRepresentative: SheetRPGlass
+        emptyRepresentative: SheetPGlass
         emptyLabel: borg-slot-construction-empty
         whitelist:
           tags:

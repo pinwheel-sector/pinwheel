@@ -115,47 +115,6 @@
 
 - type: entity
   parent: ShardBase
-  id: ShardGlassReinforced
-  name: reinforced glass shard
-  description: A small piece of reinforced glass.
-  components:
-  - type: Sprite
-    color: "#96cdef"
-  - type: MeleeWeapon
-    damage:
-      types:
-        Slash: 4.5
-  - type: ToolRefinable
-    refineResult:
-    - id: SheetGlass1
-    - id: PartRodMetal1
-  - type: PhysicalComposition
-    materialComposition:
-      Glass: 50
-      Steel: 25
-  - type: DamageOnTrigger
-    damage:
-      types:
-        Piercing: 5.5
-  - type: Tag
-    tags:
-      - ReinforcedGlassShard
-      - Trash
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Silicon
-        Quantity: 5
-      - ReagentId: Iron
-        Quantity: 2.25
-      - ReagentId: Carbon
-        Quantity: 0.25
-  - type: Construction
-    graph: ReinforcedShivConstruct
-    node: start
-
-- type: entity
-  parent: ShardBase
   id: ShardGlassPlasma
   name: plasma glass shard
   description: A small piece of plasma glass.
@@ -233,31 +192,3 @@
   - type: Construction
     graph: UraniumShivConstruct
     node: start
-
-- type: entity
-  parent: ShardBase
-  id: ShardGlassClockwork
-  name: clockwork glass shard
-  description: A small piece of brass-infused glass.
-  components:
-  - type: Sprite
-    color: "#e0aa36"
-  - type: ToolRefinable
-    refineResult:
-    - id: SheetGlass1
-    - id: SheetBrass1
-  - type: PhysicalComposition
-    materialComposition:
-      Glass: 50
-      Brass: 50
-  - type: DamageOnTrigger
-    damage:
-      types:
-        Piercing: 5
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Silicon
-        Quantity: 5
-      - ReagentId: Brass
-        Quantity: 5

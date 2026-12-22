@@ -18,7 +18,6 @@
   - Command
   materials:
     Cloth: 300
-    Durathread: 100
 
 - type: latheRecipe
   abstract: true
@@ -28,7 +27,6 @@
   completetime: 3.2 # don't ask why its faster than a jumpsuit??
   materials:
     Cloth: 500
-    Durathread: 200
 
 - type: latheRecipe
   abstract: true
@@ -39,7 +37,6 @@
   - Command
   materials:
     Cloth: 500
-    Durathread: 300
 
 - type: latheRecipe
   abstract: true
@@ -59,7 +56,6 @@
   - Command
   materials:
     Cloth: 100
-    Durathread: 50
 
 - type: latheRecipe
   abstract: true

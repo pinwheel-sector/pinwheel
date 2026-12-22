@@ -40,6 +40,6 @@
           collection: MetalBreak
       - !type:SpawnEntitiesBehavior
         spawn:
-          SheetBrass1:
+          SheetSteel1:
             min: 1
             max: 2

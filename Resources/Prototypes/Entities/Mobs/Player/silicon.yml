@@ -219,7 +219,7 @@
           collection: MetalBreak
       - !type:SpawnEntitiesBehavior
         spawn:
-          ShardGlassReinforced:
+          ShardGlass:
             min: 1
             max: 2
           SheetPlasteel:

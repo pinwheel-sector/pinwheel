@@ -70,19 +70,10 @@
       steps:
       - tool: Prying
         doAfter: 2
-    - to: statue
-      steps:
-      - material: SpaceCarpTooth
-        amount: 5
-        doAfter: 3
   - node: statue
     entity: CarpStatue
     edges:
     - to: eyes
-      completed:
-      - !type:SpawnPrototype
-        prototype: MaterialToothSpaceCarp1
-        amount: 5
       steps:
       - tool: Prying
         doAfter: 5
