@@ -74,7 +74,7 @@
             - !type:SetStackCount
               amount: 4
           steps:
-            - material: MeatSheets
+            - material: Steel
               amount: 1
     - node: fleshTile
       entity: FloorTileItemFlesh

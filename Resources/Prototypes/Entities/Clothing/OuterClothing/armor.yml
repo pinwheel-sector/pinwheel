@@ -441,9 +441,6 @@
   - type: ExplosionResistance
     damageCoefficient: 0.6
   - type: GroupExamine
-  - type: Construction
-    graph: BoneArmor
-    node: armor
   - type: ProtectedFromStepTriggers
     slots: WITHOUT_POCKET
 

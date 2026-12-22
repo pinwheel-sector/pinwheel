@@ -13,7 +13,6 @@
   id: BaseSpecifiedBedsheetRecipe
   materials:
     Cloth: 150
-    Durathread: 50
 
   #Base bedsheets
 

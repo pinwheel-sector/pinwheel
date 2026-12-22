@@ -74,7 +74,7 @@
       conditions:
       - !type:EntityAnchored {}
       steps:
-      - material: ReinforcedGlass
+      - material: Glass
         amount: 1
         doAfter: 2
     - to: wired
@@ -95,7 +95,7 @@
       conditions:
       - !type:EntityAnchored {}
       steps:
-      - material: ReinforcedGlass
+      - material: Glass
         amount: 1
         doAfter: 2
       - tool: Screwing
@@ -108,7 +108,7 @@
         pickup: true
         emptyAtUser: true
       - !type:SpawnPrototype
-        prototype: SheetRGlass1
+        prototype: SheetGlass1
         amount: 1
       steps:
       - tool: Prying
@@ -132,7 +132,7 @@
       - !type:AllWiresCut
       completed:
       - !type:SpawnPrototype
-        prototype: SheetRGlass1
+        prototype: SheetGlass1
         amount: 1
       steps:
       - tool: Prying

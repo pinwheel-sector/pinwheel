@@ -124,9 +124,6 @@
   suffix: Coal
   description: An ore vein rich with coal.
   components:
-  - type: OreVein
-    oreChance: 1.0
-    currentOre: OreCoal
   - type: Sprite
     layers:
     - state: rock_coal
@@ -139,9 +136,6 @@
   suffix: Gold
   description: An ore vein rich with gold.
   components:
-  - type: OreVein
-    oreChance: 1.0
-    currentOre: OreGold
   - type: Sprite
     layers:
     - state: rock_gold
@@ -154,9 +148,6 @@
   suffix: Diamond
   description: An ore vein rich with diamonds.
   components:
-  - type: OreVein
-    oreChance: 1.0
-    currentOre: OreDiamond
   - type: Sprite
     layers:
     - state: rock_diamond
@@ -169,9 +160,6 @@
   suffix: Plasma
   description: An ore vein rich with plasma.
   components:
-  - type: OreVein
-    oreChance: 1.0
-    currentOre: OrePlasma
   - type: Sprite
     layers:
     - state: rock_phoron
@@ -184,9 +172,6 @@
   suffix: Quartz
   description: An ore vein rich with quartz.
   components:
-  - type: OreVein
-    oreChance: 1.0
-    currentOre: OreSpaceQuartz
   - type: Sprite
     layers:
     - state: rock_quartz
@@ -199,9 +184,6 @@
   suffix: Silver
   description: An ore vein rich with silver.
   components:
-  - type: OreVein
-    oreChance: 1.0
-    currentOre: OreSilver
   - type: Sprite
     layers:
     - state: rock_silver
@@ -214,9 +196,6 @@
   suffix: Steel
   description: An ore vein rich with iron.
   components:
-  - type: OreVein
-    oreChance: 1.0
-    currentOre: OreSteel
   - type: Sprite
     layers:
     - state: rock_tin
@@ -229,9 +208,6 @@
   suffix: Uranium
   description: An ore vein rich with uranium.
   components:
-  - type: OreVein
-    oreChance: 1.0
-    currentOre: OreUranium
   - type: Sprite
     layers:
     - state: rock_uranium
@@ -244,9 +220,6 @@
   suffix: Salt
   description: An ore vein rich with salt.
   components:
-  - type: OreVein
-    oreChance: 1.0
-    currentOre: OreSalt
   - type: Sprite
     layers:
     - state: rock_salt
@@ -258,10 +231,6 @@
   id: BaseVeinRandom
   suffix: 33% Random Ores
   description: A vein rich with strange artifacts.
-  components:
-  - type: OreVein
-    oreChance: 0.33
-    oreRarityPrototypeId: RandomOreDistributionStandard
 
 #endregion
 #region Asteroid Rock
@@ -291,9 +260,6 @@
   parent: AsteroidRockCoal
   id: AsteroidRockCoalCrab
   suffix: Coal Crab
-  components:
-  - type: OreVein
-    currentOre: OreCoalCrab
 
 - type: entity
   parent: [ BaseVeinGold, AsteroidRock ]
@@ -303,9 +269,6 @@
   parent: AsteroidRockGold
   id: AsteroidRockGoldCrab
   suffix: Gold Crab
-  components:
-  - type: OreVein
-    currentOre: OreGoldCrab
 
 - type: entity
   parent: [ BaseVeinDiamond, AsteroidRock ]
@@ -323,9 +286,6 @@
   parent: AsteroidRockQuartz
   id: AsteroidRockQuartzCrab
   suffix: Quartz Crab
-  components:
-  - type: OreVein
-    currentOre: OreQuartzCrab
 
 - type: entity
   parent: [ BaseVeinSilver, AsteroidRock ]
@@ -335,9 +295,6 @@
   parent: AsteroidRockSilver
   id: AsteroidRockSilverCrab
   suffix: Silver Crab
-  components:
-  - type: OreVein
-    currentOre: OreSilverCrab
 
 # Yes I know it drops steel but we may get smelting at some point
 - type: entity
@@ -348,9 +305,6 @@
   parent: AsteroidRockTin
   id: AsteroidRockTinCrab
   suffix: Iron Crab
-  components:
-  - type: OreVein
-    currentOre: OreIronCrab
 
 - type: entity
   parent: [ BaseVeinUranium, AsteroidRock ]
@@ -360,9 +314,6 @@
   parent: AsteroidRockUranium
   id: AsteroidRockUraniumCrab
   suffix: Uranium Crab
-  components:
-  - type: OreVein
-    currentOre: OreUraniumCrab
 
 - type: entity
   parent: [ BaseVeinSalt, AsteroidRock ]

@@ -102,7 +102,7 @@
       - *SoundMetalBreak
       - !type:SpawnEntitiesBehavior
         spawn:
-          SheetBrass1:
+          SheetSteel1:
             min: 2
             max: 4
 

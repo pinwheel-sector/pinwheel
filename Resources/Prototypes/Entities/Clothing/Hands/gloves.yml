@@ -478,9 +478,6 @@
     state: brassknuckleduster
   - type: Clothing
     sprite: Clothing/Hands/Gloves/KnuckleDusters/brassknuckleduster.rsi
-  - type: Construction
-    graph: ClothingHandsKnuckleDustersBrass
-    node: icon
   - type: Tag
     tags:
     - WhitelistChameleon

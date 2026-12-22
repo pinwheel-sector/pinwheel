@@ -38,6 +38,10 @@ MaterialToothSpaceCarp1:  null
 ShardGlassClockwork:      ShardGlass
 ShardGlassReinforced:     ShardGlass
 
+# might as well keep these here
+CrateMaterialBrass:       CrateMaterialSteel
+CrateMaterialPaper:       CrateMaterialCardboard
+
 ## other
 
 #Grille:         StructureGrille
