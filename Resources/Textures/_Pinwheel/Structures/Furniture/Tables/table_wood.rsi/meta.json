@@ -11,35 +11,35 @@
       "name": "full"
     },
     {
-      "name": "state_0",
+      "name": "smooth-00",
       "directions": 4
     },
     {
-      "name": "state_1",
+      "name": "smooth-01",
       "directions": 4
     },
     {
-      "name": "state_2",
+      "name": "smooth-02",
       "directions": 4
     },
     {
-      "name": "state_3",
+      "name": "smooth-03",
       "directions": 4
     },
     {
-      "name": "state_4",
+      "name": "smooth-04",
       "directions": 4
     },
     {
-      "name": "state_5",
+      "name": "smooth-05",
       "directions": 4
     },
     {
-      "name": "state_6",
+      "name": "smooth-06",
       "directions": 4
     },
     {
-      "name": "state_7",
+      "name": "smooth-07",
       "directions": 4
     }
   ]

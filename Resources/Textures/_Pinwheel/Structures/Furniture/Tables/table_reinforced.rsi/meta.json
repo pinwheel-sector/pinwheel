@@ -8,156 +8,39 @@
   "copyright": "Taken from https://github.com/discordia-space/CEV-Eris/blob/0b3ab17dbad632ddf738b63900ef8df1926bba47/icons/obj/tables.dmi",
   "states": [
     {
-      "name": "full",
-      "delays": [
-        [
-          1
-        ]
-      ]
+      "name": "full"
     },
     {
-      "name": "state_0",
-      "directions": 4,
-      "delays": [
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ]
-      ]
+      "name": "smooth-00",
+      "directions": 4
     },
     {
-      "name": "state_1",
-      "directions": 4,
-      "delays": [
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ]
-      ]
+      "name": "smooth-01",
+      "directions": 4
     },
     {
-      "name": "state_2",
-      "directions": 4,
-      "delays": [
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ]
-      ]
+      "name": "smooth-02",
+      "directions": 4
     },
     {
-      "name": "state_3",
-      "directions": 4,
-      "delays": [
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ]
-      ]
+      "name": "smooth-03",
+      "directions": 4
     },
     {
-      "name": "state_4",
-      "directions": 4,
-      "delays": [
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ]
-      ]
+      "name": "smooth-04",
+      "directions": 4
     },
     {
-      "name": "state_5",
-      "directions": 4,
-      "delays": [
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ]
-      ]
+      "name": "smooth-05",
+      "directions": 4
     },
     {
-      "name": "state_6",
-      "directions": 4,
-      "delays": [
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ]
-      ]
+      "name": "smooth-06",
+      "directions": 4
     },
     {
-      "name": "state_7",
-      "directions": 4,
-      "delays": [
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ],
-        [
-          1.0
-        ]
-      ]
+      "name": "smooth-07",
+      "directions": 4
     }
   ]
 }

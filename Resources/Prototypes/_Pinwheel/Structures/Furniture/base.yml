@@ -1,49 +1,53 @@
-#BaseStructureTable
+#BaseFurnitureTable
 
 - type: entity
   abstract: true
-  parent: BaseStructure
-  id: BaseStructureTable
-  name: table
-  description: A square piece of metal standing on four metal legs.
+  parent:
+  - BaseStructure
+  id: BaseFurnitureTable
+  description: A solid surface on legs you put things on.
+  placement:
+    mode: SnapgridCenter
+    snap: [ Wall ] # TODO: no
   components:
-  - type: Damageable
-    damageModifierSet: Metallic
-  - type: Injurable
-    damageContainer: StructuralInorganic
-  - type: PlaceableSurface
+  # visual
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_steel.rsi
+    drawdepth: Objects
+    snapCardinals: true
+  # state: full # TODO: IconSmooth is so fucking fragile
+  - type: Icon
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_steel.rsi
+    state: full
+  - type: SpriteFade
+  - type: Clickable
+  - type: Appearance
+  # physics
   - type: Fixtures
     fixtures:
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45"
+          bounds: "-0.5,-0.5,0.5,0.5"
         density: 55
-        mask: # tables should collide with other tables
-        - TableMask
-        layer:
-        - TableLayer
-  - type: SpriteFade
-  - type: Sprite
-  - type: Icon
-    state: full
-  - type: IconSmooth
-    key: table
-    states:
-    - !type:CornerSpriteSmoothing
-      mask: [ table ]
-      base: state_
-  - type: Climbable
-  - type: Bonkable
-    bonkDamage:
-      types:
-        Blunt: 4
-  - type: Clickable
+        mask: [ TableMask ]
+        layer: [ TableLayer ]
+  - type: PlaceableSurface
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepHull
   - type: PlacementReplacement
     key: table
+  # functional
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Climbable
+  - type: Bonkable
+    bonkDamage:
+      types:
+        Blunt: 4
   - type: Tag
     tags:
     - ForceFixRotations

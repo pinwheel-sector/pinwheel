@@ -1,8 +1,8 @@
-# StructureTableframe
-# StructureTableframeReinforced
-# StructureTableSteel
-# StructureTableReinforced
-# StructureTableWood
+# FurnitureTableframe
+# FurnitureTableframeReinforced
+# FurnitureTableSteel
+# FurnitureTableReinforced
+# FurnitureTableWood
 # GraphTableframe
 
 ## Tableframes
@@ -10,12 +10,20 @@
   parent:
   - BaseStructureGirder
   - StructureHealthFurniture
-  id: StructureTableframe
+  id: FurnitureTableframe
   name: table frame
   description: "A thin structural assembly made of steel.\nIt needs a layer of material overtop before it can be considered a table."
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Furniture/Tables/frame_table.rsi
+  - type: Icon
+    sprite: _Pinwheel/Structures/Furniture/Tables/frame_table.rsi
+  - type: IconSmooth
+    key: table_frame
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_frame ]
+      base: smooth-0
   - type: Fixtures
     fixtures: &FrameFixture
       fix1:
@@ -49,12 +57,20 @@
   parent:
   - BaseStructureGirder
   - StructureHealthFurniture
-  id: StructureTableframeReinforced
+  id: FurnitureTableframeReinforced
   name: counter frame
   description: "A thin structural assembly made of steel.\nIt needs a layer of material overtop before it can be considered a counter."
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Furniture/Tables/frame_table.rsi # TODO: dedicated counter frame sprite
+  - type: Icon
+    sprite: _Pinwheel/Structures/Furniture/Tables/frame_table.rsi
+  - type: IconSmooth
+    key: counter_frame
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ counter_frame ]
+      base: smooth-0
   - type: Fixtures
     fixtures: *FrameFixture
   - type: PlacementReplacement
@@ -72,14 +88,21 @@
 ## Tables
 - type: entity
   parent:
-  - BaseStructureTable
+  - BaseFurnitureTable
   - StructureHealthFurniture
-  id: StructureTableSteel
+  id: FurnitureTableSteel
   name: steel table
-  description: "A simple table made out of steel.\nlt simple, cheap and holds the dinner plates what to want more?"
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Furniture/Tables/table_steel.rsi
+  - type: Icon
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_steel.rsi
+  - type: IconSmooth
+    key: table_steel
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_steel ]
+      base: smooth-0
   - type: Construction
     graph: GraphTableframe
     node: NodeTableSteel
@@ -104,14 +127,19 @@
 
 - type: entity
   parent:
-  - BaseStructureTable
+  - BaseFurnitureTable
   - StructureHealthFurniture
-  id: StructureTableReinforced
-  description: "A tougher table that can hold much more weight./nlt comonly sean in engeniering closets and suply bays."
+  id: FurnitureTableReinforced
   name: reinforced table
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Furniture/Tables/table_reinforced.rsi
+  - type: IconSmooth
+    key: table_reinforced
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_reinforced ]
+      base: smooth-0
   - type: Construction
     graph: GraphTableframe
     node: NodeTableReinforced
@@ -122,7 +150,7 @@
     - trigger: *ThresholdFurniture
       behaviors:
       - !type:ChangeConstructionNodeBehavior
-        node: NodeTableframeReinforced
+        node: NodeTableframe
       - *SoundMetalSlam
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -132,14 +160,19 @@
 
 - type: entity
   parent:
-  - BaseStructureTable
+  - BaseFurnitureTable
   - StructureHealthFurniture
-  id: StructureTableWood
+  id: FurnitureTableWood
   name: wood table
-  description: "Much more cosy than rough steel./nlt brings a warm atmosphear to bars and restaurants."
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Furniture/Tables/table_wood.rsi
+  - type: IconSmooth
+    key: table_wood
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_wood ]
+      base: smooth-0
   - type: Construction
     graph: GraphTableframe
     node: NodeTableWood
@@ -170,7 +203,7 @@
     - node: start
 
     - node: NodeTableframe
-      entity: StructureTableframe
+      entity: FurnitureTableframe
       edges:
         - to: start
           completed:
@@ -210,7 +243,7 @@
               doAfter: 2
 
     - node: NodeTableframeReinforced
-      entity: StructureTableframeReinforced
+      entity: FurnitureTableframeReinforced
       edges:
         - to: NodeTableReinforced
           completed:
@@ -220,9 +253,9 @@
             - material: MetalRod
               amount: 2
               doAfter: 2
-##Deconstruction
+
     - node: NodeTableSteel
-      entity: StructureTableSteel
+      entity: FurnitureTableSteel
       edges:
         - to: NodeTableframe
           completed:
@@ -234,7 +267,7 @@
               doAfter: 5
 
     - node: NodeTableWood
-      entity: StructureTableWood
+      entity: FurnitureTableWood
       edges:
         - to: NodeTableframe
           completed:
@@ -257,7 +290,7 @@
               doAfter: 2
 
     - node: NodeTableReinforced
-      entity: StructureTableReinforced
+      entity: FurnitureTableReinforced
       edges:
         - to: NodeTableframeReinforced
           completed:
