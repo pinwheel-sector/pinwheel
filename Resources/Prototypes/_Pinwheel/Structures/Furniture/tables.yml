@@ -76,6 +76,7 @@
   - StructureHealthFurniture
   id: StructureTableSteel
   name: steel table
+  description: "A simple table made out of steel.\nlt simple, cheap and holds the dinner plates what to want more?"
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Furniture/Tables/table_steel.rsi
@@ -106,6 +107,7 @@
   - BaseStructureTable
   - StructureHealthFurniture
   id: StructureTableReinforced
+  description: "A tougher table that can hold much more weight./nlt comonly sean in engeniering closets and suply bays."
   name: reinforced table
   components:
   - type: Sprite
@@ -124,7 +126,7 @@
       - *SoundMetalSlam
       - !type:SpawnEntitiesBehavior
         spawn:
-          SheetMetalRod1:
+          PartRodMetal1:
             min: 0
             max: 1
 
@@ -134,6 +136,7 @@
   - StructureHealthFurniture
   id: StructureTableWood
   name: wood table
+  description: "Much more cosy than rough steel./nlt brings a warm atmosphear to bars and restaurants."
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Furniture/Tables/table_wood.rsi
@@ -217,7 +220,7 @@
             - material: MetalRod
               amount: 2
               doAfter: 2
-
+##Deconstruction
     - node: NodeTableSteel
       entity: StructureTableSteel
       edges:
@@ -247,7 +250,7 @@
             - !type:SnapToGrid
               southRotation: true
             - !type:SpawnPrototype
-              prototype: SheetMetalRod1
+              prototype: PartRodMetal1
               amount: 2
           steps:
             - tool: Prying
@@ -259,7 +262,7 @@
         - to: NodeTableframeReinforced
           completed:
             - !type:GivePrototype
-              prototype: SheetMetalRod1
+              prototype: PartRodMetal1
               amount: 2
           steps:
             - tool: Welding

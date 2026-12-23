@@ -3,7 +3,7 @@
 - type: entity
   abstract: true
   parent: BaseStructure
-  id: TableBase
+  id: BaseStructureTable
   name: table
   description: A square piece of metal standing on four metal legs.
   components:
