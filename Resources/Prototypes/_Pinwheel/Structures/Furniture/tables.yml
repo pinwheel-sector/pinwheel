@@ -112,51 +112,18 @@
     thresholds:
     - trigger: *ThresholdFurniture
       behaviors:
-      - &SoundMetalSlam !type:PlaySoundBehavior
-        sound:
-          collection: MetalSlam
-          params:
-            volume: -4
-      - !type:ChangeConstructionNodeBehavior
-        node: NodeTableframe
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          SheetSteel1:
-            min: 0
-            max: 1
-
-- type: entity
-  parent:
-  - BaseFurnitureTable
-  - StructureHealthFurniture
-  id: FurnitureTableReinforced
-  name: reinforced table
-  components:
-  - type: Sprite
-    sprite: _Pinwheel/Structures/Furniture/Tables/table_reinforced.rsi
-  - type: IconSmooth
-    key: table_reinforced
-    states:
-    - !type:CornerSpriteSmoothing
-      mask: [ table_reinforced ]
-      base: smooth-0
-  - type: Construction
-    graph: GraphTableframe
-    node: NodeTableReinforced
-  - type: Damageable
-    damageModifierSet: PlasteelStaticMod
-  - type: Destructible
-    thresholds:
-    - trigger: *ThresholdFurniture
-      behaviors:
-      - !type:ChangeConstructionNodeBehavior
-        node: NodeTableframe
-      - *SoundMetalSlam
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          PartRodMetal1:
-            min: 0
-            max: 1
+      - *SoundMetalSlam 
+      sound:
+        collection: MetalSlam
+        params:
+          volume: -4
+    - !type:ChangeConstructionNodeBehavior
+      node: NodeTableframe
+    - !type:SpawnEntitiesBehavior
+       spawn:
+         SheetSteel1:
+           min: 0
+           max: 1
 
 - type: entity
   parent:
@@ -195,6 +162,217 @@
             min: 0
             max: 1
 
+- type: entity
+  parent:
+  - BaseFurnitureTable
+  - StructureHealthFurniture
+  id: FurnitureTableGlass
+  name: glass table
+  description: "a modern looking table./nlt looks like it cant hold too much weight."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_glass.rsi
+  - type: Icon
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_glass.rsi
+  - type: GlassTable
+    climberDamage:
+      types:
+        Slash: 15
+    tableDamage:
+      types:
+        Blunt: 25
+    tableMassLimit: 60
+  - type: Damageable
+    damageModifierSet: GlassMod
+  - type: Destructible
+    thresholds:
+    - trigger: *DamageFurnitureWeak
+      behaviors:
+      - *SoundGlassBreak 
+      sound:
+       collection: GlassBreak
+    - !type:SpawnEntitiesBehavior
+      spawn:
+        ShardGlass:
+          min: 1
+          max: 1
+    - *ChangeNodeFrame
+  - type: IconSmooth
+    key: table_glass
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_glass ]
+      base: smooth-0
+  - type: Construction
+    graph: GraphTableframe
+    node: NodeTableGlass
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - *SoundGlassBreak 
+      sound:
+          collection: GlassBrake
+          params:
+            volume: -4
+    - !type:ChangeConstructionNodeBehavior
+      node: NodeTableframe
+    - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 1
+            
+  - type: entity
+  parent:
+  - BaseFurnitureTable
+  - StructureHealthFurniture
+  id: FurnitureTableReinforced
+  name: reinforced table
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_reinforced.rsi
+  - type: IconSmooth
+    key: table_reinforced
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_reinforced ]
+      base: smooth-0
+  - type: Construction
+    graph: GraphTableframe
+    node: NodeTableReinforced
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeTableframe
+      - *SoundMetalSlam
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          PartRodMetal1:
+            min: 0
+            max: 1
+            
+  - type: entity
+    parent:
+    - BaseFurnitureTable
+    - StructureHealthFurniture
+  id: FurnitureTablePlasma
+  name: Plasma glass table
+  description: " a modern looking table made from plasma glass./nlt can withstand more weight than normal glass counterpart."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_plasma.rsi
+  - type: IconSmooth
+    key: table_plasma
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_plasma ]
+      base: smooth-0
+  - type: Construction
+    graph: GraphTableframe
+    node: NodeTableplasma
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeTableframe
+      - *SoundGlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassPlasma:
+            min: 1
+            max: 1
+            PartRodMetal1
+                min: 1
+                max: 1
+ 
+##Counters 
+
+- type: entity
+  parent:
+  - BaseFurnitureTable
+  - StructureHealthFurniture
+  id: FurnitureCounterWood
+  name: wood counter
+  description: "a great place to put drinks./nlt brings a great atmosphere to every bar."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/counter_wood.rsi
+  - type: IconSmooth
+    key: counter_wood
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ counter_wood ]
+      base: smooth-0
+  - type: Construction
+    graph: GraphTableframeReinforced
+    node: NodeCounterWood
+  - type: Damageable
+    damageModifierSet: WoodMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroyHeavy
+          params:
+            volume: -4
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeTableframeReinforced
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 0
+            max: 1
+      
+ - type: entity
+   parent:
+   - BaseFurnitureTable
+   - StructureHealthFurniture
+  id: FurnitureCounterSteel
+  name: steel counter
+  description: "a great place to put drinks./nlt a bit rough and brutaslist but atleast its cheap."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/counter_metal.rsi
+  - type: IconSmooth
+    key: counter_metal
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ counter_metal ]
+      base: smooth-0
+  - type: Construction
+    graph: GraphTableframeReinforced
+    node: NodeCounterSteel
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+         - *SoundMetalSlam !type:PlaySoundBehavior
+          params:
+            volume: -4
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeTableframeReinforced
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 1
+            
 ## Construction
 - type: constructionGraph
   id: GraphTableframe
@@ -232,6 +410,24 @@
             - material: WoodPlank
               amount: 2
               doAfter: 2
+              
+        -to: NodeTableGlass
+          completed:
+           - !type:SnapToGrid
+             southRotation: true
+            steps:
+               -material: Glass
+                 amount: 2
+                 doAfter: 2   
+
+        -to: NodeTableplasma
+          completed:
+           - !type:SnapToGrid
+             southRotation: true
+            steps:
+               -material: Plasma
+                 amount: 2
+                 doAfter: 2                     
 
         - to: NodeTableframeReinforced
           completed:
@@ -253,7 +449,7 @@
             - material: MetalRod
               amount: 2
               doAfter: 2
-
+## decon
     - node: NodeTableSteel
       entity: FurnitureTableSteel
       edges:
