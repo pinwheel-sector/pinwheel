@@ -113,10 +113,6 @@
     - trigger: *ThresholdFurniture
       behaviors:
       - *SoundMetalSlam 
-      sound:
-        collection: MetalSlam
-        params:
-          volume: -4
     - !type:ChangeConstructionNodeBehavior
       node: NodeTableframe
     - !type:SpawnEntitiesBehavior
