@@ -8,13 +8,11 @@
   description: A solid surface on legs you put things on.
   placement:
     mode: SnapgridCenter
-    snap: [ Wall ] # TODO: no
   components:
   # visual
   - type: Sprite
     sprite: _Pinwheel/Structures/Furniture/Tables/table_steel.rsi
     drawdepth: Objects
-    snapCardinals: true
   - type: Icon
     sprite: _Pinwheel/Structures/Furniture/Tables/table_steel.rsi
     state: full

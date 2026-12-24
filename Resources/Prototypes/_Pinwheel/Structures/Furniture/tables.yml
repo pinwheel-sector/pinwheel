@@ -21,8 +21,6 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Furniture/Tables/frame_table.rsi
-  - type: Icon
-    sprite: _Pinwheel/Structures/Furniture/Tables/frame_table.rsi
   - type: IconSmooth
     key: table_frame
     states:
