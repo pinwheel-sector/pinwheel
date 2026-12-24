@@ -35,6 +35,9 @@
         mask: [ TableMask ]
         layer: [ TableLayer ]
 
+  - type: Transform
+    noRot: true
+
   - type: PlaceableSurface
   - type: FootstepModifier
     footstepSoundCollection:

@@ -19,7 +19,6 @@
   name: table frame
   description: "A thin structural assembly made of steel.\nIt needs a layer of material overtop before it can be considered a table."
   components:
-  # visual
   - type: Sprite
     sprite: _Pinwheel/Structures/Furniture/Tables/frame_table.rsi
   - type: Icon
@@ -31,7 +30,6 @@
       mask: [ table_frame ]
       base: smooth-0
 
-  # physics
   - type: Fixtures
     fixtures: &FrameFixture
       fix1:
@@ -42,7 +40,6 @@
         density: 30
         hard: false
 
-  # functional
   - type: PlacementReplacement
     key: table
   - type: Construction
@@ -218,7 +215,7 @@
         Slash: 15
     tableDamage:
       types:
-        Blunt: 25
+        Blunt: 60
     tableMassLimit: 60
 
 - type: entity
@@ -261,7 +258,7 @@
         Slash: 15
     tableDamage:
       types:
-        Blunt: 25
+        Blunt: 60
     tableMassLimit: 60
 
 - type: entity
@@ -409,7 +406,7 @@
         Slash: 15
     tableDamage:
       types:
-        Blunt: 25
+        Blunt: 60
     tableMassLimit: 60
             
 ## Construction
@@ -425,7 +422,7 @@
       edges:
         - to: start
           completed:
-            - !type:SpawnPrototype
+            - !type:GivePrototype
               prototype: PartRodMetal1
               amount: 2
             - !type:DeleteEntity {}
@@ -448,6 +445,15 @@
               southRotation: true
           steps:
             - material: WoodPlank
+              amount: 1
+              doAfter: 2
+
+        - to: NodeTableReinforced
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Plasteel
               amount: 1
               doAfter: 2
               
@@ -481,6 +487,15 @@
     - node: NodeCounterFrame
       entity: FurnitureCounterFrame
       edges:
+        - to: NodeTableFrame
+          completed:
+            - !type:GivePrototype
+              prototype: PartRodMetal1
+              amount: 2
+          steps:
+            - tool: Screwing
+              doAfter: 3
+
         - to: NodeCounterWood
           completed:
             - !type:SnapToGrid
@@ -536,10 +551,34 @@
     - node: NodeTableReinforced
       entity: FurnitureTableReinforced
       edges:
-        - to: NodeCounterFrame
+        - to: NodeTableFrame
           completed:
             - !type:GivePrototype
               prototype: SheetPlasteel1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 3
+
+    - node: NodeTableGlass
+      entity: FurnitureTableGlass
+      edges:
+        - to: NodeTableFrame
+          completed:
+            - !type:GivePrototype
+              prototype: SheetGlass1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 3
+
+    - node: NodeTablePlasma
+      entity: FurnitureTablePlasma
+      edges:
+        - to: NodeTableFrame
+          completed:
+            - !type:GivePrototype
+              prototype: SheetPGlass1
               amount: 1
           steps:
             - tool: Welding
@@ -555,7 +594,7 @@
               prototype: MaterialWoodPlank1
               amount: 1
           steps:
-            - tool: Welding
+            - tool: Prying
               doAfter: 3
 
     - node: NodeCounterSteel
