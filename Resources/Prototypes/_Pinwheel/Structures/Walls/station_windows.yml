@@ -18,6 +18,7 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/frame_steel_broken.rsi
+    state: full
   - type: Fixtures
     fixtures:
       fix1:
@@ -56,6 +57,7 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/frame_steel.rsi
+    state: full
   - type: Construction
     graph: GraphStationFrame
     node: NodeFrameSteel
@@ -89,6 +91,7 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/frame_reinforced.rsi
+    state: full
   - type: Construction
     graph: GraphStationFrame
     node: NodeFrameReinforced

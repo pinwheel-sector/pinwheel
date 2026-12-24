@@ -72,6 +72,39 @@ CrateMaterialPaper:       CrateMaterialCardboard
 #GrilleBroken:   StructureGrilleBroken
 #GrilleDiagonal: StructureGrille
 
+## tables
+# retained
+#TableFrame:           FurnitureTableFrame
+#CounterMetalFrame:    FurnitureCounterFrame
+#CounterWoodFrame:     FurnitureCounterFrame
+#Table:                FurnitureTableSteel
+#TableWood:            FurnitureTableWood
+#TableGlass:           FurnitureTableGlass
+#TablePlasmaGlass:     FurnitureTablePlasma
+#TableReinforced:      FurnitureTableReinforced
+#TableCounterWood:     FurnitureCounterWood
+#TableCounterMetal:    FurnitureCounterSteel
+#TableReinforcedGlass: FurnitureCounterGlass
+
+# obsolete
+#TableBrass:           FurnitureTableSteel
+#TableCard:            FurnitureTableSteel
+#TableCarpet:          FurnitureTableSteel
+#TableStone:           FurnitureTableSteel
+#TableWeb:             FurnitureTableSteel
+#TableXeno:            FurnitureTableSteel
+
+#TableFancyBlack:      FurnitureTableWood
+#TableFancyBlue:       FurnitureTableWood
+#TableFancyCyan:       FurnitureTableWood
+#TableFancyGreen:      FurnitureTableWood
+#TableFancyOrange:     FurnitureTableWood
+#TableFancyPink:       FurnitureTableWood
+#TableFancyPurple:     FurnitureTableWood
+#TableFancyRed:        FurnitureTableWood
+#TableFancySkyBlue:    FurnitureTableWood
+#TableFancyWhite:      FurnitureTableWood
+
 ## walls
 
 #Girder:                                 StructureGirderSteel

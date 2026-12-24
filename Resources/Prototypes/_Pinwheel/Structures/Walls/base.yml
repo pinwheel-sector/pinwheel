@@ -91,7 +91,6 @@
   # visual
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/girder_steel.rsi
-    state: full
     drawdepth: Walls
   - type: Icon
     sprite: _Pinwheel/Structures/Walls/girder_steel.rsi

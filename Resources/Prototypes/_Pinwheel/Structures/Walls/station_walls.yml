@@ -17,6 +17,7 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/girder_steel_broken.rsi
+    state: full
   - type: Fixtures
     fixtures:
       fix1:
@@ -54,6 +55,7 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/girder_steel.rsi
+    state: full
   - type: Construction
     graph: GraphStationGirder
     node: NodeGirderSteel
@@ -77,6 +79,7 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/girder_reinforced.rsi
+    state: full
   - type: Construction
     graph: GraphStationGirder
     node: NodeGirderReinforced
