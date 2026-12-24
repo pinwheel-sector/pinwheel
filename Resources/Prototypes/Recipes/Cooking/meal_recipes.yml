@@ -962,8 +962,6 @@
     FoodBowlBig: 1
     FoodBanana: 1
     ShardGlass: 1
-  stacks:
-    Bananium: 1
 
 - type: microwaveMealRecipe
   id: RecipeMonkeysDelightSoup

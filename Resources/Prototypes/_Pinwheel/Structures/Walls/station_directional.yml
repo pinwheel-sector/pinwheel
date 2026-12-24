@@ -1,0 +1,484 @@
+# StructureThinframeSteelBroken
+# StructureThinframeSteel
+# StructureThinframeReinforced
+# StructureThindowGlass
+# StructureThindowReinforced
+# StructureThindowPlasma
+# StructureThindowUranium
+# GraphStationThinframe
+
+## Frames
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - StructureHealthBarrierStrong
+  id: StructureThinframeSteelBroken
+  name: broken directional window frame
+  description: "A thin structural assembly made of steel.\nIt's completely wrecked, it won't be holding any panes of glass until it's scrapped and remade."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/thinframe_steel_broken.rsi
+    state: full
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: &DirectionalBounds "-0.5,-0.5,0.5,-0.3125" # 6 pixels thick
+        mask: [ MachineMask ]
+        layer: &FrameLayer [ HighImpassable, MidImpassable, LowImpassable ]
+        density: &FrameDensity 60
+        hard: false
+  - type: Transform
+    noRot: false
+  - type: Construction
+    graph: GraphStationThinframe
+    node: NodeThinframeBroken
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - &SoundMetalBreak !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 1
+
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - PropDestructibleOverkillWeakBuffer
+  - StructureHealthBarrierWeak
+  id: StructureThinframeSteel
+  name: directional window frame
+  description: "A thin structural assembly made of steel.\nIt's waiting for panes of glass to slot into it."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/thinframe_steel.rsi
+    state: full
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: *DirectionalBounds
+        mask: [ MachineMask ]
+        layer: *FrameLayer
+        density: *FrameDensity
+        hard: false
+  - type: Transform
+    noRot: false
+  - type: Construction
+    graph: GraphStationThinframe
+    node: NodeThinframeSteel
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - *SoundMetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeThinframeBroken
+
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - PropDestructibleOverkillWeakBuffer
+  - StructureHealthBarrierWeak
+  id: StructureThinframeReinforced
+  name: reinforced directional window frame
+  description: "A thin structural assembly made of steel, meshed with extra rods.\nIt's waiting for panes of glass to slot into it."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/thinframe_reinforced.rsi
+    state: full
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: *DirectionalBounds
+        mask: [ MachineMask ]
+        layer: *FrameLayer
+        density: *FrameDensity
+  - type: Transform
+    noRot: false
+  - type: Construction
+    graph: GraphStationThinframe
+    node: NodeThinframeReinforced
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - *SoundMetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeThinframeSteel
+
+## Windows
+- type: entity
+  parent:
+  - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
+  - StructureHealthBarrierWeak
+  id: StructureThindowGlass
+  name: directional window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/thindow_glass.rsi
+    state: window
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 2
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks_directional.rsi # TODO?: make pinwheel specific?
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: *DirectionalBounds
+        mask: [ MachineMask ]
+        layer: [ GlassLayer ]
+        density: &GlassDensity 125
+  - type: Transform
+    noRot: false
+  - type: Airtight
+    noAirWhenFullyAirBlocked: false
+    airBlockedDirection: [ South ]
+  - type: Construction
+    graph: GraphStationThinframe
+    node: NodeThindowGlass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - &SoundWindowShatter !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeThinframeSteel
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 0
+            max: 1
+
+- type: entity
+  parent:
+  - BaseDeltaPressureReinforcedGlassQuarter
+  - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
+  - StructureHealthBarrier
+  id: StructureThindowReinforced
+  name: directional reinforced window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/thindow_reinforced.rsi
+    state: window
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 2
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks_directional.rsi # TODO?: make pinwheel specific?
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: *DirectionalBounds
+        mask: [ MachineMask ]
+        layer: [ GlassLayer ]
+        density: *GlassDensity
+  - type: Transform
+    noRot: false
+  - type: Damageable
+    damageModifierSet: GlassReinforcedMod
+  - type: Airtight
+    noAirWhenFullyAirBlocked: false
+    airBlockedDirection: [ South ]
+  - type: Construction
+    graph: GraphStationThinframe
+    node: NodeThindowReinforced
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeThinframeSteel
+      - *SoundWindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 0
+            max: 1
+
+- type: entity
+  parent:
+  - BaseDeltaPressureReinforcedPlasmaQuarter
+  - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
+  - StructureHealthBarrier
+  id: StructureThindowPlasma
+  name: directional plasma window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/thindow_plasma.rsi
+    state: window
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 2
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks_directional.rsi # TODO?: make pinwheel specific?
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: *DirectionalBounds
+        mask: [ MachineMask ]
+        layer: [ GlassLayer ]
+        density: *GlassDensity
+  - type: Damageable
+    damageModifierSet: GlassReinforcedPlasmaMod
+  - type: Transform
+    noRot: false
+  - type: Airtight
+    noAirWhenFullyAirBlocked: false
+    airBlockedDirection: [ South ]
+  - type: RadiationBlocker
+    resistance: 1
+  - type: Construction
+    graph: GraphStationThinframe
+    node: NodeThindowPlasma
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeThinframeSteel
+      - *SoundWindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassPlasma:
+            min: 0
+            max: 1
+
+- type: entity
+  parent:
+  - BaseDeltaPressureReinforcedPlasmaQuarter
+  - BaseStructureWindow
+  - PropDestructibleOverkillWeakBuffer
+  - StructureHealthBarrier
+  id: StructureThindowUranium
+  name: directional uranium window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/thindow_uranium.rsi
+    state: window
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 2
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks_directional.rsi # TODO?: make pinwheel specific?
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: *DirectionalBounds
+        mask: [ MachineMask ]
+        layer: [ GlassLayer ]
+        density: *GlassDensity
+  - type: Transform
+    noRot: false
+  - type: Damageable
+    damageModifierSet: GlassReinforcedMod
+  - type: Airtight
+    noAirWhenFullyAirBlocked: false
+    airBlockedDirection: [ South ]
+  - type: RadiationBlocker
+    resistance: 1.3
+  - type: Construction
+    graph: GraphStationThinframe
+    node: NodeThindowUranium
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeThinframeSteel
+      - *SoundWindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassUranium:
+            min: 0
+            max: 1
+
+## Construction
+- type: constructionGraph
+  id: GraphStationThinframe
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: NodeThinframeSteel
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Steel
+              amount: 1
+              doAfter: 1
+
+    - node: NodeThinframeBroken
+      entity: StructureThinframeSteelBroken
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 1
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Welding
+              doAfter: 2
+
+    - node: NodeThinframeSteel
+      entity: StructureThinframeSteel
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 1
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+        - to: NodeThindowGlass
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Glass
+              amount: 1
+              doAfter: 2
+
+        - to: NodeThinframeReinforced
+          completed:
+            - !type:SnapToGrid
+              southRotation: false
+          steps:
+            - material: MetalRod
+              amount: 1
+              doAfter: 2
+
+    - node: NodeThindowGlass
+      entity: StructureThindowGlass
+      edges:
+        - to: NodeThinframeSteel
+          completed:
+            - !type:GivePrototype
+              prototype: SheetGlass1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 5
+
+    - node: NodeThinframeReinforced
+      entity: StructureThinframeReinforced
+      edges:
+        - to: NodeThindowReinforced
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Glass
+              amount: 1
+              doAfter: 2
+
+        - to: NodeThindowPlasma
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: PlasmaGlass
+              amount: 1
+              doAfter: 2
+
+        - to: NodeThindowUranium
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: UraniumGlass
+              amount: 1
+              doAfter: 2
+
+        - to: NodeThinframeSteel
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+            - !type:SpawnPrototype
+              prototype: PartRodMetal1
+              amount: 1
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: NodeThindowReinforced
+      entity: StructureThindowReinforced
+      edges:
+        - to: NodeThinframeReinforced
+          completed:
+            - !type:GivePrototype
+              prototype: SheetGlass1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 6
+
+    - node: NodeThindowPlasma
+      entity: StructureThindowPlasma
+      edges:
+        - to: NodeThinframeReinforced
+          completed:
+            - !type:GivePrototype
+              prototype: SheetPGlass1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 6
+
+    - node: NodeThindowUranium
+      entity: StructureThindowUranium
+      edges:
+        - to: NodeThinframeReinforced
+          completed:
+            - !type:GivePrototype
+              prototype: SheetUGlass1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 6

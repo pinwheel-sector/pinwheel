@@ -7,13 +7,6 @@
 
 - type: stack
   parent: BaseMediumStack
-  id: Durathread
-  name: stack-durathread
-  icon: { sprite: /Textures/Objects/Materials/materials.rsi, state: durathread }
-  spawn: MaterialDurathread1
-
-- type: stack
-  parent: BaseMediumStack
   id: Cotton
   name: stack-cotton
   icon: { sprite: /Textures/Objects/Materials/materials.rsi, state: cotton }

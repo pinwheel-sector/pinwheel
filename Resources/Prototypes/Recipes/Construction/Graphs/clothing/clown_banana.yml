@@ -24,9 +24,6 @@
                 sprite: Objects/Specific/Hydroponics/banana.rsi
                 state: peel
               doAfter: 1
-            - material: Bananium
-              amount: 1
-              doAfter: 1
             - tag: ClownSuit
               name: construction-graph-tag-clown-suit
               icon:
@@ -62,9 +59,6 @@
                 sprite: Objects/Specific/Hydroponics/banana.rsi
                 state: peel
               doAfter: 1
-            - material: Bananium
-              amount: 1
-              doAfter: 1
             - tag: ClownShoes
               name: construction-graph-tag-clown-shoes
               icon:
@@ -99,9 +93,6 @@
               icon:
                 sprite: Objects/Specific/Hydroponics/banana.rsi
                 state: peel
-              doAfter: 1
-            - material: Bananium
-              amount: 1
               doAfter: 1
             - tag: ClownMask
               name: construction-graph-tag-clown-mask

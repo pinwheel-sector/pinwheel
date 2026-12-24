@@ -23,7 +23,7 @@
               doAfter: 1
         - to: chairBrass
           steps:
-            - material: Brass
+            - material: Steel
               amount: 1
               doAfter: 1
         - to: chairOffice
@@ -53,7 +53,7 @@
               doAfter: 1
         - to: chairMeat
           steps:
-            - material: MeatSheets
+            - material: Steel
               amount: 2
               doAfter: 1
         - to: chairFolding
@@ -132,7 +132,7 @@
         - to: start
           completed:
             - !type:SpawnPrototype
-              prototype: SheetBrass1
+              prototype: SheetSteel1
           steps:
             - tool: Screwing
               doAfter: 1
@@ -203,7 +203,7 @@
         - to: start
           completed:
             - !type:SpawnPrototype
-              prototype: MaterialSheetMeat1
+              prototype: SheetSteel1
               amount: 2
           steps:
             - tool: Screwing

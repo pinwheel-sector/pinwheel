@@ -1,0 +1,146 @@
+# StructureGirderShuttleBroken
+# StructureGirderShuttle
+# StructureWallShuttle
+# GraphShuttleGirder
+
+## Girders
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - StructureHealthBarrierStrong
+  id: StructureGirderShuttleBroken
+  categories: [ HideSpawnMenu ]
+  name: broken girder
+  description: "A large structural assembly made of steel.\nIt's completely wrecked, not posing any obstacle, it needs to be scrapped and remade before it can be considered a wall."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/girder_steel_broken.rsi
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ MachineMask ]
+        layer: [ GlassAirlockLayer ]
+        density: 60
+        hard: false
+  - type: Construction
+    graph: GraphShuttleGirder
+    node: NodeGirderBroken
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - &SoundMetalBreak !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 2
+
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - StructureHealthBarrierStrong
+  id: StructureGirderShuttle
+  categories: [ HideSpawnMenu ]
+  name: girder
+  description: "A large structural assembly made of steel.\nIt needs another layer of metal before it can be considered a wall."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/girder_steel.rsi # cba making a unique sprite for this because these are vanishingly rare anyway
+  - type: Construction
+    graph: GraphShuttleGirder
+    node: NodeGirderShuttle
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - *SoundMetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeGirderBroken
+
+## Walls
+- type: entity
+  parent:
+  - BaseStructureWallPinwheel
+  - PropIconSmoothWall
+  - StructureHealthWallStrong
+  id: StructureWallShuttle
+  name: shuttle wall
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/wall_shuttle.rsi
+  - type: Construction
+    graph: GraphShuttleGirder
+    node: NodeWallShuttle
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 350
+      behaviors:
+      - &SoundMetalSlam !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+          params:
+            volume: -4
+      - !type:ChangeConstructionNodeBehavior
+        node: NodeGirderShuttle
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetPlasteel1:
+            min: 0
+            max: 1
+
+## Construction
+- type: constructionGraph
+  id: GraphShuttleGirder
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: NodeGirderShuttle
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Steel
+              amount: 2
+              doAfter: 1
+
+    - node: NodeGirderBroken
+      entity: StructureGirderShuttleBroken
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Welding
+              doAfter: 2
+
+    - node: NodeGirderShuttle
+      entity: StructureGirderShuttle
+      edges:
+        - to: NodeWallShuttle
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Plasteel
+              amount: 2
+              doAfter: 2
+
+    - node: NodeWallShuttle
+      entity: StructureWallShuttle

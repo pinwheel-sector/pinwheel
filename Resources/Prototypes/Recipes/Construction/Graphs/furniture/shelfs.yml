@@ -46,7 +46,7 @@
             - material: Plasteel
               amount: 5
               doAfter: 3
-            - material: ReinforcedGlass
+            - material: Glass
               amount: 5
               doAfter: 2
             - material: Cable
@@ -59,7 +59,7 @@
             - material: Plastic
               amount: 5
               doAfter: 2
-            - material: ReinforcedGlass
+            - material: Glass
               amount: 5
               doAfter: 3
             - material: Cable
@@ -92,7 +92,7 @@
             - material: Plasteel
               amount: 2
               doAfter: 2
-            - material: ReinforcedGlass
+            - material: Glass
               amount: 5
               doAfter: 2
             - material: Plastic
@@ -170,7 +170,7 @@
                 prototype: SheetPlasteel1
                 amount: 5
             - !type:GivePrototype
-                prototype: SheetRGlass1
+                prototype: SheetGlass1
                 amount: 5
             - !type:GivePrototype
                 prototype: CableApcStack1
@@ -191,7 +191,7 @@
                 prototype: SheetPlastic1
                 amount: 5
             - !type:GivePrototype
-                prototype: SheetRGlass1
+                prototype: SheetGlass1
                 amount: 5
             - !type:GivePrototype
                 prototype: CableApcStack1
@@ -252,7 +252,7 @@
                 prototype: SheetPlastic1
                 amount: 5
             - !type:GivePrototype
-                prototype: SheetRGlass1
+                prototype: SheetGlass1
                 amount: 5
             - !type:GivePrototype
                 prototype: CableApcStack1
