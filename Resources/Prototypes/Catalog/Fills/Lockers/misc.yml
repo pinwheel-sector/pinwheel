@@ -101,14 +101,7 @@
   id: MaintenancePlushies
   table: !type:GroupSelector
     children:
-    - id: PlushieLizardJobBoxer
-    - id: PlushieLizardJobClown
-    - id: PlushieLizardJobLibrarian
-    - id: PlushieLizardJobMime
-    - id: PlushieLizardJobMusician
-    - id: PlushieLizardJobPassenger
-    - id: PlushieLizardJobReporter
-    - id: PlushieLizardJobZookeeper
+    - id: PlushieLizard
 
 - type: entity
   id: ClosetMaintenanceFilledRandom
