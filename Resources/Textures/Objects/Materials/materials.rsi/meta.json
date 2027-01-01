@@ -11,20 +11,6 @@
             "name": "ash"
         },
         {
-            "name": "bearpelt"
-        },
-        {
-            "name": "bearpelt_glow",
-            "delays": [
-                [
-                    0.2,
-                    0.2,
-                    0.2,
-                    0.2
-                ]
-            ]
-        },
-        {
             "name": "cardboard"
         },
         {
@@ -57,17 +43,6 @@
         },
         {
             "name": "cloth_3"
-        },
-        {
-            "name": "corgihide"
-        },
-        {
-            "name": "corgihide-inhand-left",
-            "directions": 4
-        },
-        {
-            "name": "corgihide-inhand-right",
-            "directions": 4
         },
         {
             "name": "cotton"
@@ -121,23 +96,6 @@
             "directions": 4
         },
         {
-            "name": "durathread"
-        },
-        {
-            "name": "durathread-inhand-left",
-            "directions": 4
-        },
-        {
-            "name": "durathread-inhand-right",
-            "directions": 4
-        },
-        {
-            "name": "durathread_2"
-        },
-        {
-            "name": "durathread_3"
-        },
-        {
             "name": "peel"
         },
         {
@@ -164,23 +122,6 @@
         {
             "name": "wood-inhand-right",
             "directions": 4
-        },
-        {
-            "name": "bones"
-        },
-        {
-            "name": "bones-inhand-left",
-            "directions": 4
-        },
-        {
-            "name": "bones-inhand-right",
-            "directions": 4
-        },
-        {
-            "name": "bones_2"
-        },
-        {
-            "name": "bones_3"
         }
     ]
 }
