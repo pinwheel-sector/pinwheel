@@ -38,7 +38,7 @@
           completed:
             - !type:SnapToGrid { }
           steps:
-            - material: Paper
+            - material: Cardboard
               amount: 10
               doAfter: 8
         - to: cardDoor
@@ -98,7 +98,7 @@
         - to: start
           completed:
             - !type:SpawnPrototype
-              prototype: SheetPaper1
+              prototype: MaterialCardboard1
               amount: 10
           steps:
             - tool: Anchoring

@@ -13,7 +13,7 @@
       state: idle
   - type: ToolRefinable
     refineResult:
-    - id: MaterialBananium1
+    - id: FoodMeatSpider
       amount: 1
   - type: MobThresholds
     thresholds:

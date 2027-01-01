@@ -296,25 +296,6 @@
         friction: 0.2
 
 - type: entity
-  name: reinforced shiv
-  parent: Shiv
-  id: ReinforcedShiv
-  description: A crude weapon fashioned from a piece of cloth and a reinforced glass shard.
-  components:
-  - type: Construction
-    graph: ReinforcedShiv
-    node: icon
-  - type: MeleeWeapon
-    attackRate: 1.5
-    damage:
-      types:
-        Slash: 7 #each "tier" grants an additional 2 damage
-  - type: Item
-    sprite: Objects/Weapons/Melee/reinforced_shiv.rsi
-  - type: Sprite
-    sprite: Objects/Weapons/Melee/reinforced_shiv.rsi
-
-- type: entity
   name: plasma shiv
   parent: Shiv
   id: PlasmaShiv

@@ -39,8 +39,3 @@
       - !type:PlaySoundBehavior
         sound:
           collection: gib
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          MaterialSheetMeat1:
-            min: 0
-            max: 1

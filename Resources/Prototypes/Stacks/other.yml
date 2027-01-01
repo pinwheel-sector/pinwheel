@@ -9,13 +9,6 @@
 
 - type: stack
   parent: BaseVerySmallStack
-  id: Gunpowder
-  name: stack-gunpowder
-  icon: { sprite: /Textures/Objects/Misc/reagent_fillings.rsi, state: powderpile }
-  spawn: MaterialGunpowder
-
-- type: stack
-  parent: BaseVerySmallStack
   id: ConveyorBeltStack
   name: stack-conveyor-belt
   icon: { sprite: /Textures/Structures/conveyor.rsi, state: conveyor_loose }

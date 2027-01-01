@@ -145,13 +145,13 @@
   table: !type:GroupSelector
     children:
     - id: SheetPlasteel
-    - id: SheetRGlass
+    - id: SheetGlass
 
 - type: entityTable
   id: RandomRareHighValueConstructionMaterialsTable
   table: !type:GroupSelector
     children:
-    - id: SheetRPGlass
+    - id: SheetPGlass
 
 ## High value materials
 - type: entityTable

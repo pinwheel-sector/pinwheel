@@ -1,0 +1,61 @@
+#BaseFurnitureTable
+
+- type: entity
+  abstract: true
+  parent:
+  - BaseStructure
+  id: BaseFurnitureTable
+  description: A solid surface on legs you put things on.
+  placement:
+    mode: SnapgridCenter
+  components:
+  # visual
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_steel.rsi
+    drawdepth: Objects
+  - type: Icon
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_steel.rsi
+    state: full
+
+  - type: SpriteFade
+  - type: Clickable
+
+  - type: Appearance
+
+  # physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 55
+        mask: [ TableMask ]
+        layer: [ TableLayer ]
+
+  - type: Transform
+    noRot: true
+
+  - type: PlaceableSurface
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepHull
+
+  # functional
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+
+  - type: PlacementReplacement
+    key: table
+
+  - type: Climbable
+  - type: Bonkable
+    bonkDamage:
+      types:
+        Blunt: 4
+
+  - type: Tag
+    tags:
+    - ForceFixRotations

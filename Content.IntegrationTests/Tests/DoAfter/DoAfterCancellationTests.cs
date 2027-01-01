@@ -45,23 +45,6 @@ public sealed class DoAfterCancellationTests : InteractionTest
     }
 
     [Test]
-    public async Task CancelWallConstruct()
-    {
-        await StartConstruction(Wall);
-        await InteractUsing(Steel, 5, awaitDoAfters: false);
-        await CancelDoAfters();
-
-        await InteractUsing(Steel, 5);
-        ClientAssertPrototype(Girder, Target);
-        await InteractUsing(Steel, 5, awaitDoAfters: false);
-        await CancelDoAfters();
-        AssertPrototype(Girder);
-
-        await InteractUsing(Steel, 5);
-        AssertPrototype(WallSolid);
-    }
-
-    [Test]
     public async Task CancelTilePry()
     {
         await SetTile(Floor);

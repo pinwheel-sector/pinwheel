@@ -35,31 +35,6 @@ public abstract partial class InteractionTest
     private Dictionary<Type, EntitySystem> _listenerCache = new();
 
     /// <summary>
-    /// Begin constructing an entity.
-    /// </summary>
-    protected async Task StartConstruction(string prototype, bool shouldSucceed = true)
-    {
-        var proto = ProtoMan.Index<ConstructionPrototype>(prototype);
-        Assert.That(proto.Type, Is.EqualTo(ConstructionType.Structure));
-
-        await Client.WaitPost(() =>
-        {
-            Assert.That(CConSys.TrySpawnGhost(proto, CEntMan.GetCoordinates(TargetCoords), Direction.South, out var clientTarget),
-                Is.EqualTo(shouldSucceed));
-
-            if (!shouldSucceed)
-                return;
-
-            var comp = CEntMan.GetComponent<ConstructionGhostComponent>(clientTarget!.Value);
-            Target = CEntMan.GetNetEntity(clientTarget.Value);
-            Assert.That(Target.Value.IsClientSide());
-            ConstructionGhostId = clientTarget.Value.GetHashCode();
-        });
-
-        await RunTicks(1);
-    }
-
-    /// <summary>
     /// Craft an item.
     /// </summary>
     protected async Task CraftItem(string prototype, bool shouldSucceed = true)

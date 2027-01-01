@@ -1,3 +1,4 @@
+# TODO: scrap prototypes should be moved next to their source materials - Pinwheel
 - type: entity
   parent: BaseItem
   id: BaseScrap

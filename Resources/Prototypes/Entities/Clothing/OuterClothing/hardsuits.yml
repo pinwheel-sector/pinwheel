@@ -175,9 +175,6 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitGoliath
-  - type: Construction
-    graph: HardsuitGoliath
-    node: hardsuitGoliath
   - type: Tag
     tags:
     - Hardsuit

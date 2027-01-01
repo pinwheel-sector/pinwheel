@@ -3,6 +3,9 @@ WeaponForceGunAdmin: null
 WeaponTetherGunAdmin: null
 WeaponLauncherMultipleRocket: null
 
+## knives
+ReinforcedShiv: Shiv
+
 ## toys
 FoamCrossbow: null
 WeaponRifleFoam: null

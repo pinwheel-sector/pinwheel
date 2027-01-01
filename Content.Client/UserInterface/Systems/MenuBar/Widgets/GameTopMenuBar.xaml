@@ -54,16 +54,6 @@
         AppendStyleClass="{x:Static style:StyleClass.ButtonSquare}"
         />
     <ui:MenuButton
-        Name="CraftingButton"
-        Access="Internal"
-        Icon="{xe:Tex '/Textures/Interface/hammer.svg.192dpi.png'}"
-        BoundKey = "{x:Static is:ContentKeyFunctions.OpenCraftingMenu}"
-        ToolTip="{Loc 'game-hud-open-crafting-menu-button-tooltip'}"
-        MinSize="42 64"
-        HorizontalExpand="True"
-        AppendStyleClass="{x:Static style:StyleClass.ButtonSquare}"
-        />
-    <ui:MenuButton
         Name="ActionButton"
         Access="Internal"
         Icon="{xe:Tex '/Textures/Interface/fist.svg.192dpi.png'}"

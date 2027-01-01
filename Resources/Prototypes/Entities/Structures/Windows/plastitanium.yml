@@ -130,7 +130,7 @@
           collection: WindowShatter
       - !type:SpawnEntitiesBehavior
         spawn:
-          ShardGlassReinforced:
+          ShardGlass:
             min: 1
             max: 2
           PartRodMetal:
@@ -226,7 +226,7 @@
           collection: WindowShatter
       - !type:SpawnEntitiesBehavior
         spawn:
-          ShardGlassReinforced:
+          ShardGlass:
             min: 1
             max: 2
           PartRodMetal:

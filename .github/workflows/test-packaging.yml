@@ -2,7 +2,7 @@ name: Test Packaging
 
 on:
   push:
-    branches: [ master, staging, stable ]
+    branches: [ master, staging, stable, structure-upheaval]
     paths:
       - '**.cs'
       - '**.csproj'

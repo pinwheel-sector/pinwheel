@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from https://github.com/discordia-space/CEV-Eris/blob/0b3ab17dbad632ddf738b63900ef8df1926bba47/icons/obj/tables.dmi",
+  "states": [
+    {
+      "name": "full"
+    },
+    {
+      "name": "smooth-00",
+      "directions": 4
+    },
+    {
+      "name": "smooth-01",
+      "directions": 4
+    },
+    {
+      "name": "smooth-02",
+      "directions": 4
+    },
+    {
+      "name": "smooth-03",
+      "directions": 4
+    },
+    {
+      "name": "smooth-04",
+      "directions": 4
+    },
+    {
+      "name": "smooth-05",
+      "directions": 4
+    },
+    {
+      "name": "smooth-06",
+      "directions": 4
+    },
+    {
+      "name": "smooth-07",
+      "directions": 4
+    }
+  ]
+}

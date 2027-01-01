@@ -72,7 +72,7 @@
 
         - to: TableReinforcedGlass
           steps:
-            - material: ReinforcedGlass
+            - material: Glass
               amount: 1
               doAfter: 1
 
@@ -84,7 +84,7 @@
 
         - to: TableBrass
           steps:
-            - material: Brass
+            - material: Steel
               amount: 1
               doAfter: 1
 
@@ -186,7 +186,7 @@
         - to: TableFrame
           completed:
             - !type:SpawnPrototype
-              prototype: SheetRGlass1
+              prototype: SheetGlass1
               amount: 1
           steps:
             - tool: Anchoring
@@ -210,7 +210,7 @@
         - to: TableFrame
           completed:
             - !type:SpawnPrototype
-              prototype: SheetBrass1
+              prototype: SheetSteel1
               amount: 1
           steps:
             - tool: Prying

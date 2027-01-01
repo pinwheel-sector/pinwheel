@@ -153,9 +153,6 @@
       types:
         Blunt: 0
     hidden: true
-  - type: Construction
-    graph: BananiumHorn
-    node: bananiumHorn
   - type: Tool
     useSound: *SoundBananiumHorn
 

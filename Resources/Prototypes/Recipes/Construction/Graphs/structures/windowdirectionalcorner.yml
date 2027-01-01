@@ -13,7 +13,7 @@
 
         - to: windowReinforcedDirectionalCorner
           steps:
-            - material: ReinforcedGlass
+            - material: Glass
               amount: 1
               doAfter: 3
 
@@ -25,7 +25,7 @@
 
         - to: plasmaReinforcedWindowDirectionalCorner
           steps:
-            - material: ReinforcedPlasmaGlass
+            - material: PlasmaGlass
               amount: 1
               doAfter: 3
 
@@ -37,7 +37,7 @@
 
         - to: uraniumReinforcedWindowDirectionalCorner
           steps:
-            - material: ReinforcedUraniumGlass
+            - material: UraniumGlass
               amount: 1
               doAfter: 3
 
@@ -62,7 +62,7 @@
         - to: start
           completed:
             - !type:GivePrototype
-              prototype: SheetRGlass1
+              prototype: SheetGlass1
               amount: 1
             - !type:DeleteEntity {}
           steps:
@@ -100,7 +100,7 @@
         - to: start
           completed:
             - !type:GivePrototype
-              prototype: SheetRPGlass1
+              prototype: SheetPGlass1
               amount: 1
             - !type:DeleteEntity {}
           steps:
@@ -138,7 +138,7 @@
         - to: start
           completed:
             - !type:GivePrototype
-              prototype: SheetRUGlass1
+              prototype: SheetUGlass1
               amount: 1
             - !type:DeleteEntity {}
           steps:

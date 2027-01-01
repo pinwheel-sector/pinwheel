@@ -45,9 +45,6 @@
   # required for cooking to work
   - type: InternalTemperature
   - type: Material
-  - type: PhysicalComposition
-    materialComposition:
-      Meaterial: 300
   - type: Tag
     tags:
     - Meat

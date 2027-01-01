@@ -14,7 +14,7 @@
   sprite: /Textures/Tiles/Glass/glass-reinf.png
   footstepSounds:
     collection: FootstepTile
-  itemDrop: SheetRGlass1
+  itemDrop: SheetGlass1
 
 - type: tile
   id: FloorGlassPlasma

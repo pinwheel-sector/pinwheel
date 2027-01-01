@@ -340,7 +340,7 @@
         orGroup: GiftPool
       - id: Ash
         orGroup: GiftPool
-      - id: Coal1
+      - id: FoodPacketRaisinsTrash
         orGroup: GiftPool
       - id: MiningDrill
         orGroup: GiftPool
@@ -375,15 +375,15 @@
   - type: SpawnItemsOnUse
     items:
       - id: PresentTrash
-      - id: Coal1
+      - id: FoodPacketRaisinsTrash
         orGroup: GiftPool
-      - id: Coal5
+      - id: FoodPacketRaisinsTrash
         prob: .4
         orGroup: GiftPool
-      - id: Coal10
+      - id: FoodPacketRaisinsTrash
         prob: .2
         orGroup: GiftPool
-      - id: Coal15
+      - id: FoodPacketRaisinsTrash
         prob: .1
         orGroup: GiftPool
     sound:

@@ -1,7 +1,0 @@
-- type: construction
-  parent: BaseClothing
-  id: ClothingOuterSuitIan
-  graph: ClothingOuterSuitIan
-  targetNode: suit
-  category: construction-category-misc
-  objectType: Item

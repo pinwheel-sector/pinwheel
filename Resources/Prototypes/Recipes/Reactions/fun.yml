@@ -170,22 +170,6 @@
       entity: ShardCrystalRandom
 
 - type: reaction
-  id: Gunpowder
-  impact: Low
-  quantized: true
-  minTemp: 374
-  reactants:
-    Potassium:
-      amount: 6
-    Sulfur:
-      amount: 2
-    Charcoal:
-      amount: 2
-  effects:
-    - !type:SpawnEntity
-      entity: MaterialGunpowder
-
-- type: reaction
   id: SolidifyGold
   impact: Low
   quantized: true
@@ -210,19 +194,6 @@
   effects:
   - !type:SpawnEntity
     entity: IngotSilver1
-
-- type: reaction
-  id: SolidifyBrass
-  impact: Low
-  quantized: true
-  reactants:
-    Brass:
-      amount: 10
-    FrostOil:
-      amount: 5
-  effects:
-  - !type:SpawnEntity
-    entity: SheetBrass1
 
 - type: reaction
   id: WehHewExplosion

@@ -60,9 +60,6 @@
     slots:
     - back
     - suitStorage
-  - type: Construction
-    graph: Spear
-    node: spear
   - type: MeleeChemicalInjector
     solution: melee
   - type: RefillableSolution
@@ -131,8 +128,6 @@
     damage:
       types:
         Piercing: 18
-  - type: Construction
-    graph: SpearReinforced
 
 - type: entity
   name: plasma spear
@@ -151,8 +146,6 @@
     damage:
       types:
         Piercing: 21
-  - type: Construction
-    graph: SpearPlasma
 
 - type: entity
   name: uranium spear
@@ -173,8 +166,6 @@
       types:
         Piercing: 12
         Radiation: 9
-  - type: Construction
-    graph: SpearUranium
 
 - type: entity
   name: bone spear
@@ -184,8 +175,6 @@
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/bone_spear.rsi
-  - type: Construction
-    graph: SpearBone
   - type: Destructible
     thresholds:
     - trigger:
@@ -194,7 +183,7 @@
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
-          MaterialBones1:
+          SheetSteel1:
             min: 1
             max: 2
 
@@ -215,5 +204,3 @@
     damage:
       types:
         Piercing: 25 #throw dmg enough to two-shot carp
-  - type: Construction
-    graph: SpearSharkMinnow

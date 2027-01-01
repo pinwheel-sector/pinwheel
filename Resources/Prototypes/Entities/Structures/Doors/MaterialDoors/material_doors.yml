@@ -194,7 +194,7 @@
           path: /Audio/Effects/poster_broken.ogg
       - !type:SpawnEntitiesBehavior
         spawn:
-          SheetPaper1: *BaseDoorSpawn
+          MaterialCardboard1: *BaseDoorSpawn
 
 - type: entity
   parent: [ BaseMaterialDoorNavMap, StructureHealthBarrierWeak ]

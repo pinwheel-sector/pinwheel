@@ -106,8 +106,6 @@
       refineResult:
       - id: FoodMeatSnake
         amount: 2
-      - id: UraniumOre1
-        amount: 1
       - id: ClothingShoesSnakeskinBoots
         amount: 1
         prob: 0.3

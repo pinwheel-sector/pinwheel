@@ -1,0 +1,620 @@
+# FurnitureTableFrame
+# FurnitureCounterFrame
+# FurnitureTableSteel
+# FurnitureTableWood
+# FurnitureTableGlass
+# FurnitureTablePlasma
+# FurnitureTableReinforced
+# FurnitureCounterWood
+# FurnitureCounterSteel
+# FurnitureCounterGlass
+# GraphTableFrame
+
+## frames
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - StructureHealthFurniture
+  id: FurnitureTableFrame
+  name: table frame
+  description: "A thin structural assembly made of steel.\nIt needs a layer of material overtop before it can be considered a table."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/frame_table.rsi
+  - type: IconSmooth
+    key: table_frame
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_frame ]
+      base: smooth-0
+
+  - type: Fixtures
+    fixtures: &FrameFixture
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+        mask: [ TableMask ]
+        layer: [ TableLayer ]
+        density: 30
+        hard: false
+
+  - type: PlacementReplacement
+    key: table
+  - type: Construction
+    graph: GraphTableFrame
+    node: NodeTableFrame
+  - type: Destructible
+    thresholds:
+    - trigger: &ThresholdFurniture
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - &SoundMetalBreak !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - &SpawnRods !type:SpawnEntitiesBehavior
+        spawn:
+          PartRodMetal1:
+            min: 0
+            max: 2
+
+- type: entity
+  parent:
+  - BaseStructureGirder
+  - StructureHealthFurniture
+  id: FurnitureCounterFrame
+  name: counter frame
+  description: "A thin structural assembly made of steel.\nIt needs a layer of material overtop before it can be considered a counter."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/frame_counter.rsi # TODO: this is using a placeholder
+  - type: IconSmooth
+    key: counter_frame
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ counter_frame ]
+      base: smooth-0
+
+  - type: Fixtures
+    fixtures: *FrameFixture
+
+  - type: PlacementReplacement
+    key: table
+
+  - type: Construction
+    graph: GraphTableFrame
+    node: NodeCounterFrame
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - *SoundMetalBreak
+      - *SpawnRods
+
+## tables
+- type: entity
+  parent:
+  - BaseFurnitureTable
+  - StructureHealthFurniture
+  id: FurnitureTableSteel
+  name: steel table
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_steel.rsi
+  - type: IconSmooth
+    key: table_steel
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_steel ]
+      base: smooth-0
+
+  - type: Construction
+    graph: GraphTableFrame
+    node: NodeTableSteel
+
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - &SoundMetalSlam !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+          params:
+            volume: -4
+      - &ChangeNodeFrame !type:ChangeConstructionNodeBehavior
+        node: NodeTableFrame
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 1
+
+- type: entity
+  parent:
+  - BaseFurnitureTable
+  - StructureHealthFurniture
+  id: FurnitureTableWood
+  name: wood table
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_wood.rsi
+  - type: IconSmooth
+    key: table_wood
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_wood ]
+      base: smooth-0
+
+  - type: Construction
+    graph: GraphTableFrame
+    node: NodeTableWood
+
+  - type: Damageable
+    damageModifierSet: WoodMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - &SoundWoodDestroy !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroyHeavy
+          params:
+            volume: -4
+      - *ChangeNodeFrame
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 0
+            max: 1
+
+- type: entity
+  parent:
+  - BaseFurnitureTable
+  - StructureHealthFurniture
+  id: FurnitureTableGlass
+  name: glass table
+  description: "A solid surface on legs you put things on.\nIt might not hold too much weight."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_glass.rsi
+  - type: IconSmooth
+    key: table_glass
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_glass ]
+      base: smooth-0
+
+  - type: Construction
+    graph: GraphTableFrame
+    node: NodeTableGlass
+
+  - type: Damageable
+    damageModifierSet: GlassMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - &SoundGlassBreak !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+          params:
+            volume: -4
+      - *ChangeNodeFrame
+      - !type:SpawnEntitiesBehavior
+          spawn:
+            ShardGlass:
+              min: 1
+              max: 1
+  - type: GlassTable
+    climberDamage:
+      types:
+        Slash: 15
+    tableDamage:
+      types:
+        Blunt: 60
+    tableMassLimit: 60
+
+- type: entity
+  parent:
+  - BaseFurnitureTable
+  - StructureHealthFurniture
+  id: FurnitureTablePlasma
+  name: plasma glass table
+  description: "A solid surface on legs you put things on.\nIt might not hold too much weight."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_plasma.rsi
+  - type: IconSmooth
+    key: table_plasma
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_plasma ]
+      base: smooth-0
+
+  - type: Construction
+    graph: GraphTableFrame
+    node: NodeTablePlasma
+
+  - type: Damageable
+    damageModifierSet: GlassPlasmaMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - *ChangeNodeFrame
+      - *SoundGlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassPlasma:
+            min: 1
+            max: 1
+  - type: GlassTable
+    climberDamage:
+      types:
+        Slash: 15
+    tableDamage:
+      types:
+        Blunt: 60
+    tableMassLimit: 60
+
+- type: entity
+  parent:
+  - BaseFurnitureTable
+  - StructureHealthFurniture
+  id: FurnitureTableReinforced
+  name: reinforced table
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/table_reinforced.rsi
+  - type: IconSmooth
+    key: table_reinforced
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ table_reinforced ]
+      base: smooth-0
+
+  - type: Construction
+    graph: GraphTableFrame
+    node: NodeTableReinforced
+
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - *ChangeNodeFrame
+      - *SoundMetalSlam
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetPlasteel1:
+            min: 0
+            max: 1
+ 
+##Counters 
+
+- type: entity
+  parent:
+  - BaseFurnitureTable
+  - StructureHealthFurniture
+  id: FurnitureCounterWood
+  name: wood counter
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/counter_wood.rsi
+  - type: IconSmooth
+    key: counter_wood
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ counter_wood ]
+      base: smooth-0
+
+  - type: Construction
+    graph: GraphTableFrame
+    node: NodeCounterWood
+
+  - type: Damageable
+    damageModifierSet: WoodMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - *SoundWoodDestroy
+      - &ChangeNodeFrameCounter !type:ChangeConstructionNodeBehavior
+        node: NodeCounterFrame
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 0
+            max: 1
+
+- type: entity
+  parent:
+  - BaseFurnitureTable
+  - StructureHealthFurniture
+  id: FurnitureCounterSteel
+  name: steel counter
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/counter_metal.rsi
+  - type: IconSmooth
+    key: counter_metal
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ counter_metal ]
+      base: smooth-0
+
+  - type: Construction
+    graph: GraphTableFrame
+    node: NodeCounterSteel
+
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - *SoundMetalSlam
+      - *ChangeNodeFrameCounter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 1
+
+- type: entity
+  parent:
+  - BaseFurnitureTable
+  - StructureHealthFurniture
+  id: FurnitureCounterGlass
+  name: glass counter
+  description: "A solid surface on legs you put things on.\nIt might not hold too much weight."
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Furniture/Tables/counter_glass.rsi # TODO
+  - type: IconSmooth
+    key: counter_glass
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ counter_glass ]
+      base: smooth-0
+
+  - type: Construction
+    graph: GraphTableFrame
+    node: NodeCounterGlass
+
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger: *ThresholdFurniture
+      behaviors:
+      - *SoundGlassBreak
+      - *ChangeNodeFrameCounter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 1
+  - type: GlassTable
+    climberDamage:
+      types:
+        Slash: 15
+    tableDamage:
+      types:
+        Blunt: 60
+    tableMassLimit: 60
+            
+## Construction
+- type: constructionGraph
+  id: GraphTableFrame
+  start: start
+  graph:
+    - node: start
+
+    ## frames
+    - node: NodeTableFrame
+      entity: FurnitureTableFrame
+      edges:
+        - to: start
+          completed:
+            - !type:GivePrototype
+              prototype: PartRodMetal1
+              amount: 2
+            - !type:DeleteEntity {}
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+        - to: NodeTableSteel
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Steel
+              amount: 1
+              doAfter: 2
+
+        - to: NodeTableWood
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: WoodPlank
+              amount: 1
+              doAfter: 2
+
+        - to: NodeTableReinforced
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Plasteel
+              amount: 1
+              doAfter: 2
+              
+        - to: NodeTableGlass
+          completed:
+           - !type:SnapToGrid
+             southRotation: true
+          steps:
+            - material: Glass
+              amount: 1
+              doAfter: 2   
+
+        - to: NodeTablePlasma
+          completed:
+           - !type:SnapToGrid
+             southRotation: true
+          steps:
+            - material: PlasmaGlass
+              amount: 1
+              doAfter: 2                     
+
+        - to: NodeCounterFrame
+          completed:
+            - !type:SnapToGrid
+              southRotation: false
+          steps:
+            - material: MetalRod
+              amount: 2
+              doAfter: 2
+
+    - node: NodeCounterFrame
+      entity: FurnitureCounterFrame
+      edges:
+        - to: NodeTableFrame
+          completed:
+            - !type:GivePrototype
+              prototype: PartRodMetal1
+              amount: 2
+          steps:
+            - tool: Screwing
+              doAfter: 3
+
+        - to: NodeCounterWood
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: WoodPlank
+              amount: 1
+              doAfter: 2
+
+        - to: NodeCounterSteel
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Steel
+              amount: 1
+              doAfter: 2
+
+        - to: NodeCounterGlass
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Glass
+              amount: 1
+              doAfter: 2
+
+    ## tables
+    - node: NodeTableSteel
+      entity: FurnitureTableSteel
+      edges:
+        - to: NodeTableFrame
+          completed:
+            - !type:GivePrototype
+              prototype: SheetSteel1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 3
+
+    - node: NodeTableWood
+      entity: FurnitureTableWood
+      edges:
+        - to: NodeTableFrame
+          completed:
+            - !type:GivePrototype
+              prototype: MaterialWoodPlank1
+              amount: 1
+          steps:
+            - tool: Prying
+              doAfter: 3
+
+    - node: NodeTableReinforced
+      entity: FurnitureTableReinforced
+      edges:
+        - to: NodeTableFrame
+          completed:
+            - !type:GivePrototype
+              prototype: SheetPlasteel1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 3
+
+    - node: NodeTableGlass
+      entity: FurnitureTableGlass
+      edges:
+        - to: NodeTableFrame
+          completed:
+            - !type:GivePrototype
+              prototype: SheetGlass1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 3
+
+    - node: NodeTablePlasma
+      entity: FurnitureTablePlasma
+      edges:
+        - to: NodeTableFrame
+          completed:
+            - !type:GivePrototype
+              prototype: SheetPGlass1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 3
+
+    ## counters
+    - node: NodeCounterWood
+      entity: FurnitureCounterWood
+      edges:
+        - to: NodeCounterFrame
+          completed:
+            - !type:GivePrototype
+              prototype: MaterialWoodPlank1
+              amount: 1
+          steps:
+            - tool: Prying
+              doAfter: 3
+
+    - node: NodeCounterSteel
+      entity: FurnitureCounterSteel
+      edges:
+        - to: NodeCounterFrame
+          completed:
+            - !type:GivePrototype
+              prototype: SheetSteel1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 3
+
+    - node: NodeCounterGlass
+      entity: FurnitureCounterGlass
+      edges:
+        - to: NodeCounterFrame
+          completed:
+            - !type:GivePrototype
+              prototype: SheetGlass1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 3

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprite by Peptide based on wooden table",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "full"
+    },
+    {
+      "name": "smooth-00",
+      "directions": 4
+    },
+    {
+      "name": "smooth-01",
+      "directions": 4
+    },
+    {
+      "name": "smooth-02",
+      "directions": 4
+    },
+    {
+      "name": "smooth-03",
+      "directions": 4
+    },
+    {
+      "name": "smooth-04",
+      "directions": 4
+    },
+    {
+      "name": "smooth-05",
+      "directions": 4
+    },
+    {
+      "name": "smooth-06",
+      "directions": 4
+    },
+    {
+      "name": "smooth-07",
+      "directions": 4
+    }
+  ]
+}

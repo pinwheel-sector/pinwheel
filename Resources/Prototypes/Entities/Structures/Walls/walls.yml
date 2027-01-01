@@ -241,7 +241,7 @@
       - *ChangeNodeGirder
       - !type:SpawnEntitiesBehavior
         spawn:
-          MaterialSheetMeat1: &BaseWallSpawn
+          SheetSteel1: &BaseWallSpawn
             min: 0
             max: 1
       - !type:PlaySoundBehavior

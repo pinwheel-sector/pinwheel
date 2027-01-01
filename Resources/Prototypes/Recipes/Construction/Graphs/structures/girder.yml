@@ -82,7 +82,7 @@
           conditions:
             - !type:EntityAnchored {}
           steps:
-            - material: Brass
+            - material: Steel
               amount: 2
             - tool: Welding
               doAfter: 20
@@ -118,7 +118,7 @@
           conditions:
             - !type:EntityAnchored {}
           steps:
-            - material: MeatSheets
+            - material: Steel
               amount: 2
               doAfter: 2
 
@@ -180,7 +180,7 @@
       - to: girder
         completed:
         - !type:GivePrototype
-          prototype: SheetBrass1
+          prototype: SheetSteel1
           amount: 2
         steps:
           - tool: Welding
@@ -222,7 +222,7 @@
         - to: girder
           completed:
             - !type:GivePrototype
-              prototype: MaterialSheetMeat1
+              prototype: SheetSteel1
               amount: 2
           steps:
             - tool: Prying
